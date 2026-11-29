@@ -435,10 +435,9 @@ summary::-webkit-details-marker {
   }
 }
 
-/* トップのヒーロー。使う緑はサイトのパレットだけ。
-   #1E7F46 = --color-primary。#34B268 = --color-brand（ロゴの緑）。
-   #299957 は #1E7F46 と #34B268 の中間。#6DAC87 は #1E7F46 を白へ 35%。
-   文字の下は #1E7F46 の膜。アクセントは --color-cta #FFF478。 */
+/* 緑の動く背景。default はフッター（明るい緑のまま）。
+   ヒーローだけ .green-field-calm。最も明るい端は #1E7F46、暗い端は #12512E。
+   アクセント文字は #FFF478。 */
 .green-field {
   background-color: #1e7f46;
   background-image: linear-gradient(
@@ -453,6 +452,54 @@ summary::-webkit-details-marker {
   background-position: 0% 40%;
   animation: hero-gradient-pan 16s ease-in-out infinite;
 }
+.green-field-calm {
+  background-color: #17663a;
+  background-image: linear-gradient(
+    115deg,
+    #1e7f46 0%,
+    #17663a 32%,
+    #145834 62%,
+    #12512e 100%
+  );
+}
+.green-field-calm .hero-grid {
+  background-image:
+    linear-gradient(to right, rgb(255 255 255 / 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(255 255 255 / 0.08) 1px, transparent 1px);
+}
+.green-field-calm .hero-circle-a { opacity: 0.2; }
+.green-field-calm .hero-circle-b { opacity: 0.13; }
+.green-field-calm .hero-circle-c { opacity: 0.22; }
+.green-field-calm .hero-circle-d {
+  background: #3e6e52;
+  opacity: 0.2;
+}
+.green-field-calm .hero-circle-e { opacity: 0.11; }
+.green-field-calm .hero-round-a {
+  border-color: #3e6e52;
+  opacity: 0.22;
+}
+.green-field-calm .hero-round-b {
+  background: #3e6e52;
+  opacity: 0.18;
+}
+.green-field-calm .hero-round-c { opacity: 0.18; }
+.green-field-calm .hero-hex-a { opacity: 0.18; }
+.green-field-calm .hero-hex-b {
+  color: #3e6e52;
+  opacity: 0.18;
+}
+.green-field-calm .hero-sweep {
+  background-image: linear-gradient(
+    105deg,
+    transparent 0%,
+    transparent 38%,
+    rgb(255 255 255 / 0.16) 50%,
+    transparent 62%,
+    transparent 100%
+  );
+}
+.green-field-calm .hero-wave { opacity: 0.16; }
 .hero-grid {
   background-image:
     linear-gradient(to right, rgb(255 255 255 / 0.14) 1px, transparent 1px),

@@ -9,12 +9,15 @@ import { useEffect, useRef, type ReactNode } from "react";
 export function AnimatedGreenBackground({
   scrim = "band",
   compact = false,
+  variant = "default",
   children,
 }: {
   /** band は中央の文字だけ。none は呼び出し側が文字の下に膜を置く。 */
   scrim?: "band" | "none";
   /** フッターは図形を少なくする。 */
   compact?: boolean;
+  /** calm はヒーローだけ。フッターは default の明るい緑のまま。 */
+  variant?: "default" | "calm";
   children?: ReactNode;
 }) {
   const root = useRef<HTMLDivElement>(null);
@@ -31,7 +34,11 @@ export function AnimatedGreenBackground({
   }, []);
 
   return (
-    <div ref={root} aria-hidden="true" className="green-field pointer-events-none absolute inset-0 overflow-hidden">
+    <div
+      ref={root}
+      aria-hidden="true"
+      className={`green-field pointer-events-none absolute inset-0 overflow-hidden${variant === "calm" ? " green-field-calm" : ""}`}
+    >
       <div className="hero-grid absolute inset-0" />
       <div className="hero-shapes absolute inset-0">
         <span className="hero-shape hero-shape-lg hero-circle hero-circle-a" />

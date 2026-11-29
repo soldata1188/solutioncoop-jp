@@ -79,4 +79,20 @@ export const caseCards: CaseCard[] = [
     width: 1200,
     height: 900,
   },
+  {
+    id: "doboku",
+    src: "/images/cases/doboku.webp",
+    alt: "掘削した地面に、鉄筋を立てた円形の基礎と木製の土留めが並ぶ土木工事の現場",
+    tag: "土木",
+    width: 1200,
+    height: 900,
+  },
+  {
+    id: "katawaku",
+    src: "/images/cases/katawaku.webp",
+    alt: "木製の型枠の内側に、格子状の鉄筋が組まれている様子",
+    tag: "型枠工事",
+    width: 1200,
+    height: 900,
+  },
 ];

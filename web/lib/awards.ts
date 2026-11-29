@@ -21,9 +21,6 @@ export type AwardCard = {
   };
 };
 
-// TODO: Bossから正式名称を受領後に差し替え
-export const AWARD_02_CAPTION_PENDING = "（名称確認中）";
-
 export const awardCards: AwardCard[] = [
   {
     id: "reiwa8-hyoshojo",
@@ -50,8 +47,8 @@ export const awardCards: AwardCard[] = [
   },
   {
     id: "award-02",
-    title: AWARD_02_CAPTION_PENDING,
-    caption: AWARD_02_CAPTION_PENDING,
+    title: "大阪府知事表彰状",
+    caption: "",
     image: {
       src: "/images/awards/award-02.webp",
       alt: "会議の様子",

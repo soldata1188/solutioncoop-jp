@@ -69,7 +69,7 @@ export function ConsultDesk({
   const CardHeading = headingLevel === "h1" ? "h2" : "h3";
   return (
     <div className="flex flex-col items-center text-center">
-      <p className="inline-flex max-w-full flex-col items-center rounded-control bg-primary px-6 py-3 text-white">
+      <p className="inline-flex max-w-full flex-col items-center rounded-control bg-primary-dark px-6 py-3 text-white">
         <span className="inline-flex items-center gap-2 text-base font-bold md:text-lg">
           <PeopleIcon />
           {CONSULT_CLAIMS.badgeJa}
@@ -87,7 +87,7 @@ export function ConsultDesk({
         <br className="md:hidden" />
         <Accent className="inline-block whitespace-nowrap md:inline">{CONSULT_CLAIMS.titleAccent}</Accent>
       </Heading>
-      <p className="mt-3 text-xs font-bold tracking-[0.18em] text-primary md:text-sm">{CONSULT_CLAIMS.hotlineEn}</p>
+      <p className="mt-3 text-xs font-bold tracking-[0.18em] text-primary-dark md:text-sm">{CONSULT_CLAIMS.hotlineEn}</p>
       <p className="mx-auto mt-5 max-w-[40rem] text-base font-bold leading-relaxed text-ink md:text-lg">{CONSULT_CLAIMS.leadJa}</p>
       <p className="mx-auto mt-1 max-w-[40rem] text-sm text-muted">{CONSULT_CLAIMS.leadEn}</p>
 
@@ -174,13 +174,13 @@ export function ConsultDesk({
             <PhoneIcon />
           </div>
           <div className="flex flex-1 flex-col px-5 py-6">
-            <CardHeading className="text-xl font-bold text-primary">電話で相談</CardHeading>
-            <p className="text-xs font-bold italic tracking-wide text-primary">CONSULT BY PHONE</p>
+            <CardHeading className="text-xl font-bold text-primary-dark">電話で相談</CardHeading>
+            <p className="text-xs font-bold italic tracking-wide text-primary-dark">CONSULT BY PHONE</p>
             <p className="mt-4 text-sm font-bold leading-relaxed text-ink">急いで話したいときは、この番号に電話してください。</p>
             <p className="mt-1 text-sm leading-relaxed text-muted">If you need to talk right away, please call this number.</p>
-            <p className={`mt-5 flex items-center justify-center text-3xl font-bold tracking-wide text-primary ${showQr ? "min-h-40" : ""}`}>{org.tel}</p>
+            <p className={`mt-5 flex items-center justify-center text-3xl font-bold tracking-wide text-primary-dark ${showQr ? "min-h-40" : ""}`}>{org.tel}</p>
             <div className="mt-auto pt-5">
-              <a href={TEL_HREF} className={`${btn} bg-primary text-white hover:bg-primary-dark`}>
+              <a href={TEL_HREF} className={`${btn} bg-primary-dark text-white hover:bg-primary-darker`}>
                 <span>今すぐ発信する</span>
                 <span className="text-xs tracking-wide">CALL NOW</span>
               </a>

@@ -136,7 +136,7 @@ export function HomeHero() {
           <Link
             href={CONTACT_HREF}
             prefetch={false}
-            className="relative flex min-h-16 w-full items-center justify-center rounded-control bg-primary px-3 py-3 text-center font-bold text-white no-underline transition-colors hover:bg-primary-dark sm:min-h-[4.5rem]"
+            className="relative flex min-h-16 w-full items-center justify-center rounded-control bg-primary-dark px-3 py-3 text-center font-bold text-white no-underline transition-colors hover:bg-primary-darker sm:min-h-[4.5rem]"
           >
             <span className="flex flex-col items-center leading-tight">
               <span className="text-[13px] sm:text-base">

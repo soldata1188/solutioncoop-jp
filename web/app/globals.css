@@ -1,27 +1,28 @@
 @import "tailwindcss";
 
 /*
- * カラートークン（最終ロゴ：緑 #34B268・淡い黄色 #FFF478 に合わせた緑基調のパレット）
- * ロゴの緑 #34B268 は白文字 2.72:1 のため、文字の背景には使わず装飾（ロゴ・細い線・大きな図形）のみ（brand）
+ * カラートークン。ブランドの緑は LINE 公式色 #06C755 と同じ色相。
+ * #06C755 は白文字 2.26:1 のため、白文字のボタン・フッター・リンク文字には使わない。
+ * 白文字と白地のリンクは primary-dark #048439（白 4.81:1、帯 #F7F8F7 で 4.52:1）。
  * コントラスト（WCAG 2.x）:
- *  白 / #1E7F46 (primary・ロゴと同じ色相) = 5.02:1。#1E7F46 / 白 = 5.02:1、/ #EEF8F1 = 4.63:1
- *  白 / #0F4D2A (primary-dark) = 9.93:1。#0F4D2A / #EEF8F1 = 9.14:1、/ #DDF1E4 = 8.3:1 前後
- *  白 / #0A3720 (primary-darker) = 13.29:1
- *  #222 / #FFF478 (cta・ロゴの O の淡い黄色) = 13.99:1、hover #FFF9B0 = 14.72:1。白文字は使用しません
- *  #6B5A00 (cta-text) / 白 = 6.80:1、/ #FFFBD1 = 6.47:1、/ #EEF8F1 = 6.26:1 → FAQ の「A」・ロードマップの「施行日」タグの文字（枠ボタンは primary-dark）
+ *  白 / #048439 = 4.81:1。#048439 / #F7F8F7 = 4.52:1、/ #F0FCF5 = 4.57:1
+ *  白 / #036C2E (primary-darker) = 6.59:1
+ *  #222 / #06C755 = 7.05:1（LINEボタンの黒文字）
+ *  #222 / #FFF478 = 13.99:1、hover #FFF9B0 = 14.72:1。白文字は使用しません
+ *  #6B5A00 (cta-text) / 白 = 6.80:1、/ #FFFBD1 = 6.47:1
  *  #777 / 白 = 4.48:1（AA未満）→ 本文の補足文字は #666（5.74:1）を使用し、#777 は区切り等の装飾のみ
- *  LINE の #06C755 とは明度差があり（#06C755 / #1E7F46 = 2.23:1）、ボタン同士が同じ色に見えないようにしています
  */
 @theme {
-  --color-brand: #34b268;
-  --color-primary: #1e7f46;
-  --color-primary-dark: #0f4d2a;
-  --color-primary-darker: #0a3720;
+  --color-brand: #06c755;
+  --color-primary: #06c755;
+  --color-primary-dark: #048439;
+  --color-primary-darker: #036c2e;
   --color-cta: #fff478;
   --color-cta-hover: #fff9b0;
   --color-cta-text: #6b5a00;
   --color-cta-tint: #fffbd1;
-  --color-pale: #eef8f1;
+  /* #06C755 を白へ 6%。チップとホバー地。 */
+  --color-pale: #f0fcf5;
   /* ヒーロー直下の帯と同じ薄いグレー。節の地色だけに使う。 */
   --color-strip: #f7f8f7;
   /* LINE公式アカウントへのボタン。#06C755 地に #222 文字（7.05:1）。白文字は 2.26:1 のため使用しません。hover は #2BD06B（#222 で 7.83:1） */
@@ -32,14 +33,13 @@
   /* Facebook / Messenger の青。#1877F2 は白文字・白地で 4.23:1（AA未満）のため #1666D2（5.43:1）、hover は #1257B0（6.96:1） */
   --color-fb: #1666d2;
   --color-fb-hover: #1257b0;
-  --color-pale-strong: #ddf1e4;
-  --color-pale-border: #a9ddbc;
-  --color-tab: #cbebd6;
-  --color-label: #daeadf;
-  /* カード枠・区切りの共通色。primary #1E7F46 を白へ 50%（sRGB）で混ぜた淡い緑。
-     25–35% は pale 地で 1px がほぼ消えるため、見える側へ寄せている。 */
-  --color-line: #8ebfa2;
-  --color-line-strong: #ccddd2;
+  --color-pale-strong: #d0f4df;
+  --color-pale-border: #87e4ad;
+  --color-tab: #b9efcf;
+  --color-label: #c1f1d4;
+  /* カード枠。#06C755 を白へ混ぜ、旧枠と同程度（白地で約 2.07:1）の見え方にする。 */
+  --color-line: #26ce6b;
+  --color-line-strong: #9ee9bd;
   --color-gray-ref: #777777;
   --color-ink: #222222;
   --color-body: #333333;
@@ -48,10 +48,10 @@
   --font-sans: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic UI", YuGothic, Meiryo, system-ui, sans-serif;
   --radius-site: 16px;
   --radius-control: 12px;
-  --shadow-card: 0 1px 3px rgb(15 77 42 / 0.08), 0 4px 12px rgb(0 0 0 / 0.04);
+  --shadow-card: 0 1px 3px rgb(4 132 57 / 0.08), 0 4px 12px rgb(0 0 0 / 0.04);
 }
 
-/* 見出しのポイント語句（「安心して任せられる理由」と同じ）。文字 #0F4D2A / 背景 #FFFBD1（9.14:1、WCAG AA） */
+/* 見出しのポイント語句。文字は primary-dark、背景は #FFFBD1。 */
 .accent {
   background-color: var(--color-cta-tint);
   color: var(--color-primary-dark);
@@ -209,7 +209,7 @@ body {
 }
 
 :focus-visible {
-  /* 淡い黄色＋濃い緑の二重リング。白地では濃い緑（13.29:1）、緑地では黄色（#FFF478 / #1E7F46 = 4.42:1、/ #0F4D2A = 8.73:1）が3:1以上 */
+  /* 淡い黄色＋濃い緑の二重リング。白地の緑は primary-darker。 */
   outline: 3px solid var(--color-cta);
   outline-offset: 2px;
   box-shadow: 0 0 0 5px var(--color-primary-darker);
@@ -315,7 +315,7 @@ summary::-webkit-details-marker {
     .card-lift:hover,
     html.motion [data-reveal].is-in:is(button, a.lift, .shadow-card, .card-lift):hover {
       transform: translateY(-3px);
-      box-shadow: 0 8px 18px rgb(15 77 42 / 0.12);
+      box-shadow: 0 8px 18px rgb(4 132 57 / 0.12);
     }
     html.motion ul.news-rows .news-tile::after {
       content: "";
@@ -323,7 +323,7 @@ summary::-webkit-details-marker {
       z-index: -1;
       inset: 0;
       border-radius: var(--radius-site);
-      box-shadow: 0 18px 36px rgb(15 77 42 / 0.16);
+      box-shadow: 0 18px 36px rgb(4 132 57 / 0.16);
       opacity: 0;
       pointer-events: none;
       transition: opacity 280ms cubic-bezier(0.2, 0.8, 0.2, 1);
@@ -431,30 +431,29 @@ summary::-webkit-details-marker {
   }
 }
 
-/* 緑の動く背景。default は以前の明るい緑。
-   ヒーローだけ .green-field-calm。暗い楕円の膜は置かない。
-   最も明るい端は #17683A、暗い端は #11562C。アクセント文字は #FFF478。 */
+/* 緑の動く背景。ヒーローは .green-field-calm。
+   白文字が載るため、最も明るい端も #048439（白 4.81:1）より明るくしない。アクセント文字は #FFF478。 */
 .green-field {
-  background-color: #1e7f46;
+  background-color: #048439;
   background-image: linear-gradient(
     115deg,
-    #1e7f46 0%,
-    #299957 22%,
-    #34b268 46%,
-    #6dac87 70%,
-    #1e7f46 100%
+    #048439 0%,
+    #036c2e 22%,
+    #025123 46%,
+    #036c2e 70%,
+    #048439 100%
   );
   background-size: 180% 180%;
   background-position: 0% 40%;
   animation: hero-gradient-pan 16s ease-in-out infinite;
 }
 .green-field-calm {
-  background-color: #17683a;
+  background-color: #048439;
   background-image: linear-gradient(
     115deg,
-    #17683a 0%,
-    #146033 48%,
-    #11562c 100%
+    #048439 0%,
+    #036c2e 48%,
+    #025123 100%
   );
 }
 .green-field-calm .hero-grid {
@@ -472,22 +471,22 @@ summary::-webkit-details-marker {
 .green-field-calm .hero-circle-b { opacity: 0.05; }
 .green-field-calm .hero-circle-c { opacity: 0.26; }
 .green-field-calm .hero-circle-d {
-  background: #4a8a62;
+  background: #06c755;
   opacity: 0.16;
 }
 .green-field-calm .hero-circle-e { opacity: 0.05; }
 .green-field-calm .hero-round-a {
-  border-color: #4a8a62;
+  border-color: #06c755;
   opacity: 0.26;
 }
 .green-field-calm .hero-round-b {
-  background: #4a8a62;
+  background: #06c755;
   opacity: 0.16;
 }
 .green-field-calm .hero-round-c { opacity: 0.22; }
 .green-field-calm .hero-hex-a { opacity: 0.22; }
 .green-field-calm .hero-hex-b {
-  color: #4a8a62;
+  color: #06c755;
   opacity: 0.16;
 }
 .green-field-calm .hero-sweep {
@@ -658,7 +657,7 @@ summary::-webkit-details-marker {
   bottom: 10%;
   width: 2.75rem;
   height: 2.75rem;
-  background: #6dac87;
+  background: #06c755;
   opacity: 0.25;
   animation: hero-drift-d 9s ease-in-out infinite;
 }
@@ -679,7 +678,7 @@ summary::-webkit-details-marker {
   bottom: -1.25rem;
   width: 10rem;
   height: 10rem;
-  border: 2px solid #6dac87;
+  border: 2px solid #06c755;
   opacity: 0.3;
   animation: hero-drift-e 10s ease-in-out infinite;
 }
@@ -688,7 +687,7 @@ summary::-webkit-details-marker {
   top: 34%;
   width: 5.5rem;
   height: 5.5rem;
-  background: #6dac87;
+  background: #06c755;
   opacity: 0.22;
   animation: hero-drift-f 7s ease-in-out infinite;
 }
@@ -719,7 +718,7 @@ summary::-webkit-details-marker {
   top: -1rem;
   width: 3.5rem;
   height: 3.5rem;
-  color: #6dac87;
+  color: #06c755;
   fill: currentColor;
   opacity: 0.24;
   animation: hero-drift-h 9s ease-in-out infinite;

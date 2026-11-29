@@ -3,7 +3,7 @@ import { awardCards, type AwardCard } from "@/lib/awards";
 function AwardFace({ item }: { item: AwardCard }) {
   if (!item.image) {
     return (
-      <div className="flex h-full flex-col items-center justify-center bg-primary px-5 py-8 text-center text-white">
+      <div className="flex h-full flex-col items-center justify-center bg-primary-dark px-5 py-8 text-center text-white">
         <p className="text-xl font-black leading-snug sm:text-2xl">{item.title}</p>
       </div>
     );

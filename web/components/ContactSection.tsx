@@ -33,7 +33,7 @@ export function ContactMethods() {
         <h3 className="mt-4 text-lg font-bold leading-snug text-ink">お電話でもご相談いただけます</h3>
         <p className="mt-3 text-sm leading-relaxed text-muted">受付時間：{repoFacts.hours}<br />FAX：{org.fax}</p>
         <div className={action}>
-          <a href={TEL_HREF} className={`${button} gap-2 bg-primary text-lg text-white hover:bg-primary-dark`}>
+          <a href={TEL_HREF} className={`${button} gap-2 bg-primary-dark text-lg text-white hover:bg-primary-darker`}>
             <PhoneIcon className="h-5 w-5" />
             {org.tel}
           </a>
@@ -45,7 +45,7 @@ export function ContactMethods() {
         <h3 className="mt-4 text-lg font-bold leading-snug text-ink">メール</h3>
         <p className="mt-3 text-[15px] leading-relaxed text-body">{MAIL_DESCRIPTION}</p>
         <div className={action}>
-          <a href={`mailto:${org.email}`} className={`${button} break-all border border-line bg-white text-base text-primary hover:bg-pale`}>
+          <a href={`mailto:${org.email}`} className={`${button} break-all border border-line bg-white text-base text-primary-dark hover:bg-pale`}>
             {org.email}
           </a>
         </div>

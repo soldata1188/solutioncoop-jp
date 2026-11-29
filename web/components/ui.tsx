@@ -27,10 +27,10 @@ const buttonBase =
   "lift relative inline-flex min-h-12 items-center justify-center gap-2.5 rounded-control px-8 font-bold leading-snug no-underline";
 
 const buttonVariants: Record<ButtonVariant, string> = {
-  // 主ボタン：#1E7F46 地に白文字（5.02:1）、hover #0F4D2A（9.93:1）
-  primary: "bg-primary text-white shadow-sm hover:bg-primary-dark",
+  // 主ボタン：primary-dark 地に白文字（4.81:1）、hover は primary-darker（6.59:1）
+  primary: "bg-primary-dark text-white shadow-sm hover:bg-primary-darker",
   outlineWhite: "border border-white bg-transparent text-white hover:bg-white hover:text-primary-dark",
-  // 白地＋濃い緑の枠（枠・文字とも #0F4D2A、9.93:1）
+  // 白地＋ primary-dark の枠と文字（白地 4.81:1）
   whiteCta: "border border-primary-dark bg-white text-primary-dark hover:bg-cta-tint",
   outlineCta: "border border-primary-dark bg-white text-primary-dark hover:bg-cta-tint",
   dark: "bg-primary-dark text-white hover:bg-primary-darker",
@@ -74,7 +74,7 @@ export function SquareDots({ className = "", tone = "pale" }: { className?: stri
   );
 }
 
-/** セクション見出し（中央揃え・太字・緑＋3つの四角）。#1E7F46（白地 5.02:1） */
+/** セクション見出し（中央揃え・太字）。 */
 export function SectionHeading({
   id,
   children,

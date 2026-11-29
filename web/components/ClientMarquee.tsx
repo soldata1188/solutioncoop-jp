@@ -65,13 +65,6 @@ export function ClientMarquee() {
   return (
     <section aria-labelledby="clients-title" className="overflow-x-hidden bg-white">
       <div className="mx-auto max-w-[932px] px-4 pt-14 text-center md:pt-[72px]">
-        <p aria-hidden="true" className="mb-4 flex items-center justify-center gap-3">
-          <span className="h-1.5 w-1.5 rounded-full bg-primary" />
-          <span className="h-1.5 w-1.5 rounded-full bg-primary" />
-          <span className="h-1.5 w-1.5 rounded-full bg-primary" />
-          <span className="h-1.5 w-1.5 rounded-full bg-primary" />
-          <span className="h-1.5 w-1.5 rounded-full bg-primary" />
-        </p>
         <img
           src="/images/partner-icon.svg"
           alt=""

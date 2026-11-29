@@ -3,9 +3,8 @@
 import { useEffect, useRef, useState } from "react";
 import { awardCards, type AwardCard } from "@/lib/awards";
 
+/** 1枚ずつ送る。2件以上でドットと前後ボタンが出る。 */
 function perView(): number {
-  if (window.matchMedia("(min-width: 1024px)").matches) return 3;
-  if (window.matchMedia("(min-width: 640px)").matches) return 2;
   return 1;
 }
 
@@ -34,7 +33,7 @@ function AwardFace({ item }: { item: AwardCard }) {
 export function AwardsBoard() {
   const scroller = useRef<HTMLUListElement>(null);
   const [page, setPage] = useState(0);
-  const [pages, setPages] = useState(1);
+  const [pages, setPages] = useState(() => Math.max(1, Math.ceil(awardCards.length / perView())));
   const single = awardCards.length <= 1;
 
   useEffect(() => {
@@ -77,14 +76,14 @@ export function AwardsBoard() {
         className={`flex w-full [scrollbar-width:none] [&::-webkit-scrollbar]:hidden ${single ? "justify-center" : "snap-x snap-mandatory overflow-x-auto"}`}
       >
         {awardCards.map((item) => (
-          <li key={item.id} className={single ? "w-full" : "box-border w-full shrink-0 snap-start px-2 sm:w-1/2 lg:w-[calc(100%/3)]"}>
+          <li key={item.id} className="box-border w-full shrink-0 snap-start px-2">
             <article className="flex h-full flex-col overflow-hidden rounded-site border border-line bg-white shadow-card">
               <div className="aspect-[4/3]">
                 <AwardFace item={item} />
               </div>
               <div className="flex flex-1 flex-col px-4 py-4 text-center">
                 <h3 className="text-base font-bold leading-snug text-ink sm:text-lg">{item.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-muted">{item.caption}</p>
+                {item.caption !== item.title ? <p className="mt-2 text-sm leading-relaxed text-muted">{item.caption}</p> : null}
               </div>
             </article>
           </li>

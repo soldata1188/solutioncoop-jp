@@ -78,6 +78,15 @@ export const caseCards: CaseCard[] = [
     height: 900,
   },
   {
+    id: "plastic-seikei",
+    src: "/images/cases/plastic-seikei.webp",
+    avifSrc: "/images/cases/plastic-seikei.avif",
+    alt: "射出成形機の操作盤を操作する作業者の後ろ姿",
+    tag: "プラスチック成形",
+    width: 1200,
+    height: 900,
+  },
+  {
     id: "doboku",
     src: "/images/cases/doboku.webp",
     alt: "掘削した地面に、鉄筋を立てた円形の基礎と木製の土留めが並ぶ土木工事の現場",

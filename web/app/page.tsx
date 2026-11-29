@@ -108,7 +108,7 @@ export default function Home() {
               表彰・受賞実績
             </h2>
             <p className="mx-auto mt-4 max-w-[580px] text-sm leading-relaxed text-muted md:text-[15px]">
-              地域社会への貢献として、確認できた表彰を掲載しています。
+              地域社会への貢献が評価され、いただいた表彰をご紹介します。
             </p>
           </div>
           <div className="mt-8">

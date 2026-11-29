@@ -65,9 +65,9 @@ export function HomeHero() {
     clientStat ? { count: clientStat.count, prefix: "", unit: clientStat.unit ?? "", label: clientStat.label } : null,
     termStat ? { count: termStat.count, prefix: "", unit: termStat.unit ?? "", label: termStat.label } : null,
     awardStat
-      ? { count: awardStat.count, prefix: awardStat.prefix ?? "", unit: awardStat.unit ?? "", label: awardStat.label }
+      ? { count: awardStat.count, prefix: awardStat.prefix ?? "", unit: awardStat.unit ?? "", label: awardStat.label, hold: true }
       : null,
-  ].filter((item): item is { count: number; prefix: string; unit: string; label: string } => item !== null);
+  ].filter((item): item is { count: number; prefix: string; unit: string; label: string; hold?: boolean } => item !== null);
 
   return (
     <>
@@ -115,7 +115,7 @@ export function HomeHero() {
               <li key={item.label} className="inline-flex items-baseline gap-1.5 whitespace-nowrap text-white/90">
                 <span className="hero-stat text-[1.65rem] font-black leading-none tracking-normal sm:text-[2rem]">
                   {item.prefix}
-                  <CountUp value={item.count} />
+                  {item.hold ? item.count : <CountUp value={item.count} />}
                   {item.unit}
                 </span>
                 <span className="text-xs font-medium text-white">{item.label}</span>

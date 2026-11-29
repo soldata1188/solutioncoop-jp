@@ -8,10 +8,13 @@ import { useEffect, useRef, type ReactNode } from "react";
  */
 export function AnimatedGreenBackground({
   scrim = "band",
+  compact = false,
   children,
 }: {
-  /** band は中央の文字を守る。full は幅いっぱいに文字があるとき。 */
-  scrim?: "band" | "full";
+  /** band は中央の文字だけ。none は呼び出し側が文字の下に膜を置く。 */
+  scrim?: "band" | "none";
+  /** フッターは図形を少なくする。 */
+  compact?: boolean;
   children?: ReactNode;
 }) {
   const root = useRef<HTMLDivElement>(null);
@@ -34,19 +37,23 @@ export function AnimatedGreenBackground({
         <span className="hero-shape hero-shape-lg hero-circle hero-circle-a" />
         <span className="hero-shape hero-circle hero-circle-b" />
         <span className="hero-shape hero-circle hero-circle-c" />
-        <span className="hero-shape hero-circle hero-circle-d" />
+        {compact ? null : <span className="hero-shape hero-circle hero-circle-d" />}
         <span className="hero-shape hero-round hero-round-a" />
-        <span className="hero-shape hero-round hero-round-b" />
+        {compact ? null : <span className="hero-shape hero-round hero-round-b" />}
         <svg className="hero-shape hero-shape-lg hero-hex hero-hex-a" viewBox="0 0 100 100">
-          <polygon points="50,4 93,28 93,72 50,96 7,72 7,28" fill="none" stroke="currentColor" strokeWidth="3" />
+          <polygon points="50,4 93,28 93,72 50,96 7,72 7,28" fill="none" stroke="currentColor" />
         </svg>
-        <svg className="hero-shape hero-hex hero-hex-b" viewBox="0 0 100 100">
-          <polygon points="50,6 92,28 92,72 50,94 8,72 8,28" />
-        </svg>
+        {compact ? null : (
+          <svg className="hero-shape hero-hex hero-hex-b" viewBox="0 0 100 100">
+            <polygon points="50,6 92,28 92,72 50,94 8,72 8,28" />
+          </svg>
+        )}
+        {compact ? null : <span className="hero-shape hero-circle hero-circle-e" />}
+        {compact ? null : <span className="hero-shape hero-round hero-round-c" />}
         <span className="hero-sweep absolute inset-0" />
       </div>
       {children}
-      <div className={`absolute inset-0 ${scrim === "full" ? "green-scrim-full" : "hero-scrim"}`} />
+      {scrim === "band" ? <div className="hero-scrim absolute inset-0" /> : null}
     </div>
   );
 }

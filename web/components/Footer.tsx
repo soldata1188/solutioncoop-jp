@@ -19,9 +19,10 @@ const textLink = "font-bold text-white underline-offset-4 hover:text-cta hover:u
 export function Footer() {
   return (
     <footer className="relative overflow-hidden text-white">
-      <AnimatedGreenBackground scrim="full" />
+      <AnimatedGreenBackground scrim="none" compact />
       <div className="relative z-10 mx-auto grid max-w-[1100px] items-center gap-6 px-4 py-8 md:grid-cols-2 md:gap-10">
-        <div className="flex flex-col items-center text-center md:items-start md:text-left">
+        <div className="relative flex flex-col items-center text-center md:items-start md:text-left">
+            <div aria-hidden="true" className="footer-scrim pointer-events-none absolute -inset-x-3 -inset-y-3" />
             <p className="inline-flex max-w-full flex-wrap items-center justify-center gap-2.5 text-[15px] font-bold text-white md:justify-start">
               <span className="inline-flex items-center bg-white p-1">
                 <LogoTile alt="ソリューション協同組合" heightClass="h-[22px]" />
@@ -41,7 +42,8 @@ export function Footer() {
           </address>
         </div>
 
-        <nav aria-label="フッターメニュー" className="md:justify-self-end">
+        <nav aria-label="フッターメニュー" className="relative md:justify-self-end">
+          <div aria-hidden="true" className="footer-scrim pointer-events-none absolute -inset-x-3 -inset-y-2" />
           <ul className="grid grid-cols-2 gap-x-3 md:gap-x-8">
             {footerLinks.map((item) => (
               <li key={item.href}>
@@ -55,10 +57,11 @@ export function Footer() {
       </div>
 
       <div className="relative z-10 border-t border-white/35 px-4 py-3 text-center text-sm leading-5 text-white">
-        <p>
+        <div aria-hidden="true" className="footer-scrim pointer-events-none absolute inset-x-0 inset-y-0" />
+        <p className="relative">
           <Chunks parts={sdgs.supportParts} />
         </p>
-        <p className="mt-1">© {org.name}</p>
+        <p className="relative mt-1">© {org.name}</p>
       </div>
     </footer>
   );

@@ -461,26 +461,25 @@ summary::-webkit-details-marker {
 }
 .hero-scrim {
   background: radial-gradient(
-    ellipse 148% 128% at 50% 44%,
-    #1e7f46 0%,
-    rgb(30 127 70 / 0.94) 60%,
-    rgb(30 127 70 / 0.28) 82%,
-    transparent 100%
+    ellipse 19rem 82% at 50% 50%,
+    rgb(12 68 38 / 0.78) 0%,
+    rgb(12 68 38 / 0.42) 58%,
+    transparent 76%
   );
 }
 @media (min-width: 768px) {
   .hero-scrim {
     background: radial-gradient(
-      ellipse 64% 124% at 50% 46%,
-      #1e7f46 0%,
-      rgb(30 127 70 / 0.96) 72%,
-      transparent 100%
+      ellipse 40rem 90% at 50% 48%,
+      rgb(12 68 38 / 0.72) 0%,
+      rgb(12 68 38 / 0.38) 62%,
+      transparent 78%
     );
   }
 }
-.green-scrim-full {
-  /* #1E7F46 を少し濃くした膜。淡い緑が透けても、小さい白文字とホバーの #FFF478 が AA を保つ。 */
-  background: rgb(23 100 56 / 0.9);
+.footer-scrim {
+  background: rgb(14 74 44 / 0.9);
+  border-radius: 12px;
 }
 .green-field.is-offscreen,
 .green-field.is-offscreen .hero-shape,
@@ -503,82 +502,101 @@ summary::-webkit-details-marker {
   border-radius: 9999px;
 }
 .hero-circle-a {
-  top: -3rem;
-  left: 4%;
-  width: 11rem;
-  height: 11rem;
-  border: 2px solid #6dac87;
-  opacity: 0.28;
+  top: -2.5rem;
+  left: -1.5rem;
+  width: 13.75rem;
+  height: 13.75rem;
+  border: 2px solid #fff;
+  opacity: 0.3;
   animation: hero-drift-a 11s ease-in-out infinite;
 }
 .hero-circle-b {
-  right: 5%;
-  bottom: 0.5rem;
-  width: 7rem;
-  height: 7rem;
-  background: #34b268;
-  opacity: 0.22;
+  right: 4%;
+  top: 16%;
+  width: 8.75rem;
+  height: 8.75rem;
+  background: #fff;
+  opacity: 0.2;
   animation: hero-drift-b 8s ease-in-out infinite;
 }
 .hero-circle-c {
-  top: 12%;
-  right: 18%;
-  width: 2.75rem;
-  height: 2.75rem;
+  right: 14%;
+  bottom: 8%;
+  width: 4.5rem;
+  height: 4.5rem;
   border: 2px solid #fff478;
   opacity: 0.3;
   animation: hero-drift-c 6s ease-in-out infinite;
 }
 .hero-circle-d {
-  bottom: 18%;
-  left: 12%;
-  width: 4.5rem;
-  height: 4.5rem;
-  background: #fff478;
-  opacity: 0.16;
+  left: 16%;
+  bottom: 10%;
+  width: 2.75rem;
+  height: 2.75rem;
+  background: #6dac87;
+  opacity: 0.25;
   animation: hero-drift-d 9s ease-in-out infinite;
 }
-.hero-round {
-  border-radius: 1.1rem;
-}
-.hero-round-a {
-  left: -1.5rem;
-  bottom: 8%;
+.hero-circle-e {
+  left: 34%;
+  top: -1.25rem;
   width: 6.5rem;
   height: 6.5rem;
-  border: 2px solid #34b268;
-  opacity: 0.26;
+  background: #fff;
+  opacity: 0.16;
+  animation: hero-drift-b 10s ease-in-out infinite reverse;
+}
+.hero-round {
+  border-radius: 1.25rem;
+}
+.hero-round-a {
+  right: -1.75rem;
+  bottom: -1.25rem;
+  width: 10rem;
+  height: 10rem;
+  border: 2px solid #6dac87;
+  opacity: 0.3;
   animation: hero-drift-e 10s ease-in-out infinite;
 }
 .hero-round-b {
-  top: 8%;
-  right: -1rem;
-  width: 3.25rem;
-  height: 3.25rem;
+  left: 6%;
+  top: 34%;
+  width: 5.5rem;
+  height: 5.5rem;
   background: #6dac87;
-  opacity: 0.2;
+  opacity: 0.22;
   animation: hero-drift-f 7s ease-in-out infinite;
+}
+.hero-round-c {
+  right: 11%;
+  top: 40%;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 2px solid #fff;
+  opacity: 0.28;
+  animation: hero-drift-c 8s ease-in-out infinite reverse;
 }
 .hero-hex {
   overflow: visible;
+  stroke-width: 2px;
 }
 .hero-hex-a {
-  top: 22%;
-  left: -2rem;
-  width: 8rem;
-  height: 8rem;
-  color: #fff478;
-  opacity: 0.24;
+  left: 22%;
+  bottom: -2.5rem;
+  width: 11rem;
+  height: 11rem;
+  color: #fff;
+  opacity: 0.28;
   animation: hero-drift-g 12s ease-in-out infinite;
 }
 .hero-hex-b {
-  right: 8%;
-  top: -1.5rem;
-  width: 4.25rem;
-  height: 4.25rem;
-  color: #34b268;
+  right: 26%;
+  top: -1rem;
+  width: 3.5rem;
+  height: 3.5rem;
+  color: #6dac87;
   fill: currentColor;
-  opacity: 0.2;
+  opacity: 0.24;
   animation: hero-drift-h 9s ease-in-out infinite;
 }
 .hero-sweep {

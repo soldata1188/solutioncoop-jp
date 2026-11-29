@@ -31,7 +31,7 @@ function CasePhoto({ item }: { item: CaseCard }) {
 }
 
 /**
- * 活動情報と同じページ送り。見出しは tag。説明があるカードだけ、その下に出す。
+ * 活動情報と同じページ送り。写真の下は見出し（tag）と業種（sub）だけ。
  */
 export function CasesBoard() {
   const scroller = useRef<HTMLUListElement>(null);
@@ -82,19 +82,11 @@ export function CasesBoard() {
             <article className="flex h-full flex-col overflow-hidden rounded-site border border-line bg-white shadow-card">
               <div className="relative aspect-[4/3] bg-pale">
                 <CasePhoto item={item} />
-                {item.imageNote ? (
-                  <span className="pointer-events-none absolute bottom-2 left-2 rounded-control border border-line bg-white px-1.5 py-0.5 text-xs font-bold text-ink">
-                    {item.imageNote}
-                  </span>
-                ) : null}
               </div>
               <div className="flex flex-1 flex-col px-4 py-4">
                 <h3 className="text-base font-bold leading-snug text-ink">{item.tag}</h3>
                 {item.sub ? (
                   <p className="mt-1 text-sm font-bold leading-snug text-primary-dark">{item.sub}</p>
-                ) : null}
-                {item.description ? (
-                  <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-muted">{item.description}</p>
                 ) : null}
               </div>
             </article>

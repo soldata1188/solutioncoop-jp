@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { AnimatedGreenBackground } from "@/components/AnimatedGreenBackground";
 import { LogoTile } from "@/components/Wordmark";
 import { org, fullAddress, sdgs, TEL_HREF, repoFacts } from "@/lib/site";
 import { Chunks, Phrases } from "./KeepWords";
@@ -17,8 +18,9 @@ const textLink = "font-bold text-white underline-offset-4 hover:text-cta hover:u
 
 export function Footer() {
   return (
-    <footer className="bg-primary-dark text-white">
-      <div className="mx-auto grid max-w-[1100px] items-center gap-6 px-4 py-8 md:grid-cols-2 md:gap-10">
+    <footer className="relative overflow-hidden text-white">
+      <AnimatedGreenBackground scrim="full" />
+      <div className="relative z-10 mx-auto grid max-w-[1100px] items-center gap-6 px-4 py-8 md:grid-cols-2 md:gap-10">
         <div className="flex flex-col items-center text-center md:items-start md:text-left">
             <p className="inline-flex max-w-full flex-wrap items-center justify-center gap-2.5 text-[15px] font-bold text-white md:justify-start">
               <span className="inline-flex items-center bg-white p-1">
@@ -52,7 +54,7 @@ export function Footer() {
         </nav>
       </div>
 
-      <div className="border-t border-white/35 px-4 py-3 text-center text-sm leading-5 text-white">
+      <div className="relative z-10 border-t border-white/35 px-4 py-3 text-center text-sm leading-5 text-white">
         <p>
           <Chunks parts={sdgs.supportParts} />
         </p>

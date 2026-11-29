@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
+import { AnimatedGreenBackground } from "@/components/AnimatedGreenBackground";
 import { Chunks, NoBreak } from "@/components/KeepWords";
 import { achievements, CONTACT_HREF } from "@/lib/site";
 
@@ -55,7 +56,7 @@ function CountUp({ value }: { value: number }) {
 }
 
 /**
- * トップのヒーロー。ブランド緑から明るいティール、空の青へ。
+ * トップのヒーロー。背景はサイトの緑。
  * 数字は site.ts に既にある確認済みの表記だけを出す。
  * CTA はバナーの外、直下の明るい帯に置く。
  */
@@ -70,28 +71,13 @@ export function HomeHero() {
 
   return (
     <>
-      <section data-hero className="hero-banner relative overflow-hidden text-white">
-        <div aria-hidden="true" className="hero-grid pointer-events-none absolute inset-0" />
-        <div aria-hidden="true" className="hero-shapes pointer-events-none absolute inset-0">
-          <span className="hero-shape hero-shape-lg hero-circle hero-circle-a" />
-          <span className="hero-shape hero-circle hero-circle-b" />
-          <span className="hero-shape hero-circle hero-circle-c" />
-          <span className="hero-shape hero-circle hero-circle-d" />
-          <span className="hero-shape hero-round hero-round-a" />
-          <span className="hero-shape hero-round hero-round-b" />
-          <svg className="hero-shape hero-shape-lg hero-hex hero-hex-a" viewBox="0 0 100 100">
-            <polygon points="50,4 93,28 93,72 50,96 7,72 7,28" fill="none" stroke="currentColor" strokeWidth="3" />
+      <section data-hero className="relative overflow-hidden text-white">
+        <AnimatedGreenBackground>
+          <svg className="hero-wave pointer-events-none absolute inset-x-0 bottom-0 h-14 w-[200%]" viewBox="0 0 2880 80" preserveAspectRatio="none">
+            <path d="M0 48 C 180 16 360 16 540 48 S 900 80 1080 48 S 1440 16 1440 48" fill="none" stroke="white" strokeWidth="1" />
+            <path d="M1440 48 C 1620 16 1800 16 1980 48 S 2340 80 2520 48 S 2880 16 2880 48" fill="none" stroke="white" strokeWidth="1" />
           </svg>
-          <svg className="hero-shape hero-hex hero-hex-b" viewBox="0 0 100 100">
-            <polygon points="50,6 92,28 92,72 50,94 8,72 8,28" />
-          </svg>
-          <span className="hero-sweep absolute inset-0" />
-        </div>
-        <svg aria-hidden="true" className="hero-wave pointer-events-none absolute inset-x-0 bottom-0 h-14 w-[200%]" viewBox="0 0 2880 80" preserveAspectRatio="none">
-          <path d="M0 48 C 180 16 360 16 540 48 S 900 80 1080 48 S 1440 16 1440 48" fill="none" stroke="white" strokeWidth="1" />
-          <path d="M1440 48 C 1620 16 1800 16 1980 48 S 2340 80 2520 48 S 2880 16 2880 48" fill="none" stroke="white" strokeWidth="1" />
-        </svg>
-        <div aria-hidden="true" className="hero-scrim pointer-events-none absolute inset-0" />
+        </AnimatedGreenBackground>
 
         <div className="relative z-10 mx-auto flex w-full max-w-[40rem] flex-col items-center px-4 py-9 text-center sm:py-11 md:py-12">
           <h1 className="w-full">

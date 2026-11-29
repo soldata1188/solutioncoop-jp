@@ -463,8 +463,14 @@ summary::-webkit-details-marker {
 }
 .green-field-calm .hero-grid {
   background-image:
-    linear-gradient(to right, rgb(255 255 255 / 0.1) 1px, transparent 1px),
-    linear-gradient(to bottom, rgb(255 255 255 / 0.1) 1px, transparent 1px);
+    linear-gradient(to right, rgb(255 255 255 / 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(255 255 255 / 0.04) 1px, transparent 1px);
+  -webkit-mask-image: radial-gradient(ellipse 78% 70% at 50% 46%, #000 0%, rgb(0 0 0 / 0.65) 36%, transparent 74%);
+  mask-image: radial-gradient(ellipse 78% 70% at 50% 46%, #000 0%, rgb(0 0 0 / 0.65) 36%, transparent 74%);
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
 }
 .green-field-calm .hero-circle-a { opacity: 0.24; }
 .green-field-calm .hero-circle-b { opacity: 0.16; }

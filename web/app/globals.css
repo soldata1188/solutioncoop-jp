@@ -59,19 +59,6 @@
   box-decoration-break: clone;
 }
 
-/* 取引企業数の大きい数字。マーカーは各行の下側だけ。隣の行の文字には被せない。 */
-.clients-headline {
-  line-height: 1.45;
-}
-.clients-headline .accent {
-  margin-block: 0;
-  padding: 0;
-  line-height: 1.5;
-  background: linear-gradient(transparent 60%, var(--color-cta-tint) 60%);
-  -webkit-box-decoration-break: clone;
-  box-decoration-break: clone;
-}
-
 html {
   -webkit-text-size-adjust: 100%;
   scroll-behavior: smooth;

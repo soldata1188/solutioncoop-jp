@@ -1,5 +1,5 @@
-import { clientCompaniesCount, clientPeopleCount, clientStripSubline, clientsHeadline, clientRowOne, clientRowTwo, type ClientCard } from "@/lib/clients";
-import { Accent, sectionTitleClass } from "@/components/ui";
+import { clientStripSubline, clientRowOne, clientRowTwo, type ClientCard } from "@/lib/clients";
+import { IconHandshake } from "@/components/LineIcons";
 
 /** 1列が画面より狭いと、半分だけ動かすループの端が空く。1920px まで埋まるよう同じ列を繰り返す。 */
 const LOOP_COPIES = 2;
@@ -58,18 +58,11 @@ export function ClientMarquee() {
           <span className="h-1.5 w-1.5 rounded-full bg-primary" />
           <span className="h-1.5 w-1.5 rounded-full bg-primary" />
         </p>
-        <h2 id="clients-title" className={`${sectionTitleClass} clients-headline`}>
-          {clientsHeadline.companiesLead}
-          <Accent className="mx-1 text-4xl font-black sm:text-6xl">{clientCompaniesCount}</Accent>
-          {clientsHeadline.companiesUnit}
-          {clientsHeadline.peopleLead}
-          <Accent className="mx-1 text-4xl font-black sm:text-6xl">{clientPeopleCount}</Accent>
-          {clientsHeadline.peopleUnit}
-        </h2>
-        <p className="mx-auto mt-3 max-w-[40rem] text-center text-[15px] leading-relaxed text-body sm:text-base">
+        <IconHandshake className="mx-auto mb-3 h-8 w-8 text-primary md:h-9 md:w-9" />
+        <h2 id="clients-title" className="mx-auto max-w-[40rem] text-balance text-xl font-bold leading-relaxed text-ink [word-break:auto-phrase] md:text-2xl">
           <span className="inline-block">{clientStripSubline.slice(0, clientStripSubline.indexOf("、") + 1)}</span>
           <span className="inline-block">{clientStripSubline.slice(clientStripSubline.indexOf("、") + 1)}</span>
-        </p>
+        </h2>
       </div>
       <div className="client-marquee mt-8 space-y-5 pb-14 outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary md:space-y-6 md:pb-[72px]" tabIndex={0}>
         <Row items={clientRowOne} />

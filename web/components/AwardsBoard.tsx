@@ -10,11 +10,23 @@ function perView(): number {
 }
 
 function AwardFace({ item }: { item: AwardCard }) {
+  if (!item.image) {
+    return (
+      <div className="flex h-full flex-col items-center justify-center bg-primary px-5 py-8 text-center text-white">
+        <p className="text-xl font-black leading-snug sm:text-2xl">{item.title}</p>
+      </div>
+    );
+  }
   return (
-    <div className="flex h-full flex-col items-center justify-center bg-primary px-5 py-8 text-center text-white">
-      <p className="text-sm font-bold tracking-wide">{item.year}</p>
-      <p className="mt-3 text-xl font-black leading-snug sm:text-2xl">{item.presenter}</p>
-    </div>
+    <img
+      src={item.image.src}
+      alt={item.image.alt}
+      width={item.image.width}
+      height={item.image.height}
+      loading="lazy"
+      decoding="async"
+      className="h-full w-full object-cover object-center"
+    />
   );
 }
 
@@ -65,14 +77,14 @@ export function AwardsBoard() {
         className={`flex w-full [scrollbar-width:none] [&::-webkit-scrollbar]:hidden ${single ? "justify-center" : "snap-x snap-mandatory overflow-x-auto"}`}
       >
         {awardCards.map((item) => (
-          <li key={item.id} className="box-border w-full shrink-0 px-2 sm:w-1/2 lg:w-[calc(100%/3)] snap-start">
+          <li key={item.id} className={single ? "w-full" : "box-border w-full shrink-0 snap-start px-2 sm:w-1/2 lg:w-[calc(100%/3)]"}>
             <article className="flex h-full flex-col overflow-hidden rounded-site border border-line bg-white shadow-card">
               <div className="aspect-[4/3]">
                 <AwardFace item={item} />
               </div>
               <div className="flex flex-1 flex-col px-4 py-4 text-center">
-                <h3 className="text-base font-bold leading-snug text-ink">{item.name}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-muted">{item.text}</p>
+                <h3 className="text-base font-bold leading-snug text-ink sm:text-lg">{item.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-muted">{item.caption}</p>
               </div>
             </article>
           </li>

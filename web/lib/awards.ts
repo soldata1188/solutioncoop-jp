@@ -1,31 +1,34 @@
 /**
- * ホームの表彰。出すのは、代表確認済みの一文だけ。
- * 出典: web/lib/site.ts の org.award（16行）と沿革（164行、confirmed: true）。
- * 表彰状・式の写真は、この表彰だと結び付く記載がないため付けない。
+ * ホームの表彰。
+ * 令和8年の知事表彰は代表確認済み（web/lib/site.ts の org.award と沿革）。
+ * 写真は代表から渡された式の一枚。日付・氏名・表彰の理由は書かない。
  *
- * 古い原稿には別の表彰がある。site.ts は「記載が食い違う、または未確認」としているので、ここには出さない。
- * - solutioncoop-app/components/home/OverviewSection.tsx: 令和8年5月 憲法記念日知事表彰、令和4年9月 大阪府知事表彰、令和元年9月 大阪府中小企業団体表彰
- * - index16.html: 令和元年9月 大阪府中小企業団体中央会、令和4年9月 大阪府知事表彰
- * - gino-jisshu.html: 令和4年（2022）大阪府知事表彰、大阪府中小企業団体中央会表彰（年の記載なし）
+ * 古い原稿の別の表彰は、記載が食い違うか未確認のため出さない。
  */
 export type AwardCard = {
   id: string;
-  /** 表彰の名前。出典の表記のまま */
-  name: string;
-  /** 年。出典の表記のまま */
-  year: string;
-  /** 表彰者。表彰名に含まれるときだけ */
-  presenter: string;
-  /** 出典の文 */
-  text: string;
+  /** カードの見出し */
+  title: string;
+  /** 見出しの下の一行 */
+  caption: string;
+  image?: {
+    src: string;
+    alt: string;
+    width: number;
+    height: number;
+  };
 };
 
 export const awardCards: AwardCard[] = [
   {
     id: "reiwa8-governor",
-    name: "大阪府知事表彰",
-    year: "令和8年（2026年）",
-    presenter: "大阪府知事",
-    text: "大阪府知事表彰を受賞",
+    title: "令和8年 大阪府知事表彰",
+    caption: "憲法施行記念式並びに表彰式",
+    image: {
+      src: "/images/awards/reiwa8-osaka-chiji.webp",
+      alt: "憲法施行記念式並びに表彰式の舞台。日の丸と大阪府の旗が掲げられ、演台で表彰状が手渡されている",
+      width: 1200,
+      height: 900,
+    },
   },
 ];

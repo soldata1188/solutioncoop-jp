@@ -1,7 +1,7 @@
 /**
  * ホームの表彰。
  * 令和8年の知事表彰は代表確認済み（web/lib/site.ts の org.award と沿革）。
- * 写真は代表から渡された式の一枚。日付・氏名・表彰の理由は書かない。
+ * 1枚目の写真は表彰状。日付と氏名は表彰状の記載（代表が確認）。
  *
  * 古い原稿の別の表彰は、記載が食い違うか未確認のため出さない。
  */
@@ -16,6 +16,8 @@ export type AwardCard = {
     alt: string;
     width: number;
     height: number;
+    /** object-position。顔と表彰状の両方が入る位置 */
+    position?: string;
   };
 };
 
@@ -23,6 +25,18 @@ export type AwardCard = {
 export const AWARD_02_CAPTION_PENDING = "（名称確認中）";
 
 export const awardCards: AwardCard[] = [
+  {
+    id: "reiwa8-hyoshojo",
+    title: "令和8年5月3日 大阪府知事表彰（理事長 新 雅志）",
+    caption: "多年産業の発展に尽力され、その功績顕著であることにより表彰",
+    image: {
+      src: "/images/awards/reiwa8-hyoshojo.webp",
+      alt: "大阪府知事からの表彰状を持つ理事長 新 雅志",
+      width: 1200,
+      height: 900,
+      position: "center",
+    },
+  },
   {
     id: "reiwa8-governor",
     title: "令和8年 大阪府知事表彰",

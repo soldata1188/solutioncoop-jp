@@ -24,7 +24,8 @@ function AwardFace({ item }: { item: AwardCard }) {
       height={item.image.height}
       loading="lazy"
       decoding="async"
-      className="h-full w-full object-cover object-center"
+      className="h-full w-full object-cover"
+      style={{ objectPosition: item.image.position ?? "center" }}
     />
   );
 }

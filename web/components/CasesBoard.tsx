@@ -31,7 +31,7 @@ function CasePhoto({ item }: { item: CaseCard }) {
 }
 
 /**
- * 活動情報と同じページ送り。カードの見出しは復元した tag だけ。新しい本文は足さない。
+ * 活動情報と同じページ送り。見出しは tag。説明があるカードだけ、その下に出す。
  */
 export function CasesBoard() {
   const scroller = useRef<HTMLUListElement>(null);
@@ -92,6 +92,9 @@ export function CasesBoard() {
                 <h3 className="text-base font-bold leading-snug text-ink">{item.tag}</h3>
                 {item.sub ? (
                   <p className="mt-1 text-sm font-bold leading-snug text-primary-dark">{item.sub}</p>
+                ) : null}
+                {item.description ? (
+                  <p className="mt-2 text-sm leading-relaxed text-muted">{item.description}</p>
                 ) : null}
               </div>
             </article>

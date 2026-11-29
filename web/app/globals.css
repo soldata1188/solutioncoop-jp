@@ -524,10 +524,6 @@ summary::-webkit-details-marker {
     );
   }
 }
-.footer-scrim {
-  background: rgb(14 74 44 / 0.9);
-  border-radius: 12px;
-}
 .green-field.is-offscreen,
 .green-field.is-offscreen .hero-shape,
 .green-field.is-offscreen .hero-sweep,

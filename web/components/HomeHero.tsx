@@ -72,10 +72,19 @@ export function HomeHero() {
     <>
       <section data-hero className="hero-banner relative overflow-hidden text-white">
         <div aria-hidden="true" className="hero-grid pointer-events-none absolute inset-0" />
-        <div aria-hidden="true" className="pointer-events-none absolute inset-0">
-          <span className="hero-shape hero-shape-a" />
-          <span className="hero-shape hero-shape-b" />
-          <span className="hero-shape hero-shape-c" />
+        <div aria-hidden="true" className="hero-shapes pointer-events-none absolute inset-0">
+          <span className="hero-shape hero-shape-lg hero-circle hero-circle-a" />
+          <span className="hero-shape hero-circle hero-circle-b" />
+          <span className="hero-shape hero-circle hero-circle-c" />
+          <span className="hero-shape hero-circle hero-circle-d" />
+          <span className="hero-shape hero-round hero-round-a" />
+          <span className="hero-shape hero-round hero-round-b" />
+          <svg className="hero-shape hero-shape-lg hero-hex hero-hex-a" viewBox="0 0 100 100">
+            <polygon points="50,4 93,28 93,72 50,96 7,72 7,28" fill="none" stroke="currentColor" strokeWidth="3" />
+          </svg>
+          <svg className="hero-shape hero-hex hero-hex-b" viewBox="0 0 100 100">
+            <polygon points="50,6 92,28 92,72 50,94 8,72 8,28" />
+          </svg>
           <span className="hero-sweep absolute inset-0" />
         </div>
         <svg aria-hidden="true" className="hero-wave pointer-events-none absolute inset-x-0 bottom-0 h-14 w-[200%]" viewBox="0 0 2880 80" preserveAspectRatio="none">

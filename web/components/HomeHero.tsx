@@ -72,7 +72,7 @@ export function HomeHero() {
   return (
     <>
       <section data-hero className="relative overflow-hidden text-white">
-        <AnimatedGreenBackground variant="calm">
+        <AnimatedGreenBackground variant="calm" scrim="none">
           <svg className="hero-wave pointer-events-none absolute inset-x-0 bottom-0 h-14 w-[200%]" viewBox="0 0 2880 80" preserveAspectRatio="none">
             <path d="M0 48 C 180 16 360 16 540 48 S 900 80 1080 48 S 1440 16 1440 48" fill="none" stroke="white" strokeWidth="1" />
             <path d="M1440 48 C 1620 16 1800 16 1980 48 S 2340 80 2520 48 S 2880 16 2880 48" fill="none" stroke="white" strokeWidth="1" />

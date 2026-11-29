@@ -422,69 +422,50 @@ summary::-webkit-details-marker {
   }
 }
 
-/* トップのヒーロー。緑のグラデーションと、端にだけ置く薄い丸。文字の上には重ねない。 */
+/* トップのヒーロー。深い緑から紺。模様は細く、薄い。 */
 .hero-banner {
-  background-color: #0f4d2a;
-  background-image: linear-gradient(120deg, #0a3720 0%, #1e7f46 38%, #0f4d2a 62%, #1e7f46 82%, #0a3720 100%);
-  background-size: 240% 240%;
-  background-position: 0% 50%;
-  animation: hero-gradient-pan 22s ease-in-out infinite;
+  background-color: #0f3b2e;
+  background-image: linear-gradient(118deg, #0f3b2e 0%, #16483c 46%, #12304a 100%);
+  background-size: 180% 180%;
+  background-position: 0% 40%;
+  animation: hero-gradient-pan 36s ease-in-out infinite;
 }
-.hero-blob {
-  position: absolute;
-  border-radius: 9999px;
-  filter: blur(28px);
-  opacity: 0.4;
-  will-change: transform;
+.hero-grid {
+  background-image:
+    linear-gradient(to right, rgb(255 255 255 / 0.09) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(255 255 255 / 0.09) 1px, transparent 1px);
+  background-size: 32px 32px;
 }
-.hero-blob-a {
-  top: -3.5rem;
-  left: -2rem;
-  width: 9rem;
-  height: 9rem;
-  background: #34b268;
-  animation: hero-float-a 16s ease-in-out infinite;
+.hero-wave {
+  opacity: 0.1;
+  animation: hero-wave-drift 28s linear infinite;
 }
-.hero-blob-b {
-  right: -2.5rem;
-  bottom: -3rem;
-  width: 8rem;
-  height: 8rem;
-  background: #8ebfa2;
-  animation: hero-float-b 19s ease-in-out infinite;
+.hero-rise {
+  animation: hero-rise 620ms ease both;
 }
-.hero-blob-c {
-  top: 20%;
-  right: 6%;
-  width: 5rem;
-  height: 5rem;
-  background: #fff478;
-  opacity: 0.22;
-  animation: hero-float-c 14s ease-in-out infinite;
+.hero-rise-2 {
+  animation-delay: 140ms;
+}
+.hero-rise-3 {
+  animation-delay: 260ms;
 }
 @keyframes hero-gradient-pan {
   0%,
-  100% { background-position: 0% 50%; }
-  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 40%; }
+  50% { background-position: 100% 60%; }
 }
-@keyframes hero-float-a {
-  0%,
-  100% { transform: translate3d(0, 0, 0); }
-  50% { transform: translate3d(18px, 14px, 0); }
+@keyframes hero-wave-drift {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-50%, 0, 0); }
 }
-@keyframes hero-float-b {
-  0%,
-  100% { transform: translate3d(0, 0, 0); }
-  50% { transform: translate3d(-16px, -12px, 0); }
-}
-@keyframes hero-float-c {
-  0%,
-  100% { transform: translate3d(0, 0, 0); opacity: 0.22; }
-  50% { transform: translate3d(-10px, 12px, 0); opacity: 0.35; }
+@keyframes hero-rise {
+  from { opacity: 0; transform: translate3d(0, 10px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
 }
 @media (prefers-reduced-motion: reduce) {
   .hero-banner,
-  .hero-blob {
+  .hero-wave,
+  .hero-rise {
     animation: none;
   }
 }

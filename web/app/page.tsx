@@ -133,7 +133,7 @@ export default function Home() {
       <section aria-labelledby="news" className="bg-strip">
         <div className="mx-auto max-w-[932px] px-4 py-14 md:py-[72px]">
           <div className="text-center">
-            <p lang="en" className="mb-3 flex items-center justify-center gap-3 text-sm font-bold tracking-[0.28em] text-primary">
+            <p lang="en" className="mb-3 flex items-center justify-center gap-3 text-sm font-bold tracking-[0.28em] text-primary-dark">
               <span aria-hidden="true" className="inline-block h-0.5 w-8 bg-primary" />
               ACTIVITIES
             </p>

@@ -5,7 +5,7 @@ import { Phrases } from "./KeepWords";
 import type { ReactNode } from "react";
 import { LinkButton, SquareDots, SquaresPattern, sectionTitleClassOnDark } from "./ui";
 
-/** 最後のCTA帯。本文サイズの白文字を置くため、背景は濃い緑 #0F4D2A（白文字 9.93:1） */
+/** 最後のCTA帯。本文サイズの白文字を置くため、背景は primary-dark（白文字 4.81:1）。 */
 export function CtaSection({ title }: { title?: ReactNode }) {
   return (
     <section aria-labelledby={title ? "cta-title" : undefined} data-reveal="" className="relative overflow-hidden bg-primary-dark text-white">

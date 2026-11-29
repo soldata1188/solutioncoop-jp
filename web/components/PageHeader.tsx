@@ -4,7 +4,7 @@ import { JsonLd } from "./JsonLd";
 import { breadcrumbJsonLd } from "@/lib/site";
 
 /**
- * 下層ページの見出し帯（緑 #1E7F46 ＋半透明の四角）。
+ * 下層ページの見出し帯（白文字が載る濃い緑＋半透明の四角）。
  * 帯の中は大きい白文字（タイトル）のみとし、本文サイズのリード文は白背景側に置いてコントラストを確保します。
  * path を渡すと、パンくずリスト（表示＋BreadcrumbList 構造化データ）を出力します。
  */
@@ -14,7 +14,7 @@ export function PageHeader({ title, lead, path, crumb, ancestors, leadAfter }: {
   const trail = path ? [...(ancestors ?? []), { name, path }] : [];
   return (
     <>
-      <div className="relative overflow-hidden bg-primary text-white">
+      <div className="relative overflow-hidden bg-primary-dark text-white">
         <SquaresPattern />
         <div className="relative mx-auto max-w-[812px] px-4 py-12 text-center md:py-14">
           <h1 className="text-[1.75rem] font-bold leading-snug md:text-[2.25rem]">{title}</h1>

@@ -7,7 +7,7 @@ const textLink = "font-bold text-white underline-offset-4 hover:text-cta hover:u
 
 export function Footer() {
   return (
-    <footer className="bg-[#17663A] text-white">
+    <footer className="bg-primary-dark text-white">
       <div className="mx-auto max-w-[1100px] px-4 py-8">
         <div className="flex flex-col items-center text-center md:items-start md:text-left">
             <p className="inline-flex max-w-full flex-wrap items-center justify-center gap-2.5 text-[15px] font-bold text-white md:justify-start">

@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import { IconChartDown, IconDocuments, IconGlobe, IconHandshake } from "@/components/LineIcons";
 import { HomeHero } from "@/components/HomeHero";
-import { Accent, Section, TabCard, buttonClass, sectionTitleClass } from "@/components/ui";
+import { Accent, Section, TabCard, sectionTitleClass } from "@/components/ui";
 import { ConsultDesk } from "@/components/ConsultDesk";
-import { consultMessengerHref, fullAddress } from "@/lib/site";
+import { consultMessengerHref, fullAddress, org } from "@/lib/site";
 import { StatsStrip } from "@/components/StatsStrip";
 import { NewsBoard } from "@/components/NewsBoard";
 import { CasesBoard } from "@/components/CasesBoard";
@@ -153,40 +153,67 @@ export default function Home() {
       <Section
         id="contact"
         title="お問い合わせ"
-        tone="pale"
+        tone="white"
         width="wide"
         lead="外国人材の受入れや育成就労制度について、お電話、メール、またはLINEにてご相談いただけます。"
       >
         <ContactMethods />
       </Section>
 
-      <Section id="access" title="アクセス" tone="white" width="wide">
-        <div className="grid items-center gap-8 md:grid-cols-2">
-          <div>
-            <address className="not-italic text-base leading-relaxed text-ink md:text-lg">{fullAddress}</address>
-            <a
-              href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(fullAddress)}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={buttonClass("primary", "mt-6 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-dark")}
-            >
-              Googleマップで開く
-            </a>
+      <section aria-labelledby="access" className="bg-pale">
+        <div className="mx-auto max-w-[932px] px-4 py-14 md:py-[72px]">
+          <div className="text-center">
+            <h2 id="access" className={sectionTitleClass}>
+              アクセス
+            </h2>
           </div>
-          <div className="overflow-hidden rounded-site border border-line bg-white shadow-card">
-            <div className="relative aspect-[4/3] md:aspect-[16/9]">
-              <iframe
-                src={`https://maps.google.com/maps?q=${encodeURIComponent(fullAddress)}&hl=ja&z=16&output=embed`}
-                loading="lazy"
-                referrerPolicy="no-referrer-when-downgrade"
-                title="ソリューション協同組合の地図"
-                allowFullScreen
-                className="absolute inset-0 h-full w-full border-0"
-              />
+          <div className="mt-8 rounded-site border border-line bg-white p-5 shadow-card md:p-8">
+            <div className="grid items-center gap-6 md:grid-cols-12 md:gap-8">
+              <div className="md:col-span-5">
+                <div className="flex items-start gap-3">
+                  <svg aria-hidden="true" viewBox="0 0 24 24" className="mt-0.5 h-5 w-5 shrink-0 text-primary" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M12 21s7-6.2 7-11a7 7 0 10-14 0c0 4.8 7 11 7 11z" />
+                    <circle cx="12" cy="10" r="2.5" />
+                  </svg>
+                  <div className="min-w-0">
+                    <p className="text-xs font-bold tracking-wide text-muted">所在地</p>
+                    <p className="mt-2 text-sm font-bold leading-relaxed text-ink">{org.name}</p>
+                    <address className="mt-3 not-italic text-base leading-relaxed text-body">
+                      <span className="block">〒{org.postalCode}</span>
+                      <span className="mt-1 block">{org.region}{org.locality}{org.street}</span>
+                    </address>
+                  </div>
+                </div>
+                <a
+                  href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(fullAddress)}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Googleマップで開く（新しいタブで開きます）"
+                  className="lift mt-6 inline-flex min-h-11 items-center justify-center gap-2 rounded-control border border-primary-dark bg-white px-5 text-sm font-bold text-primary-dark no-underline transition-colors hover:bg-primary-dark hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-dark motion-reduce:transition-none"
+                >
+                  Googleマップで開く
+                  <svg aria-hidden="true" viewBox="0 0 16 16" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M6 3.5H3.5A1.5 1.5 0 002 5v7.5A1.5 1.5 0 003.5 14H11a1.5 1.5 0 001.5-1.5V10" />
+                    <path d="M9 2h5v5M14 2L7.5 8.5" />
+                  </svg>
+                </a>
+              </div>
+              <div className="overflow-hidden rounded-site [filter:grayscale(0.4)_saturate(0.85)] transition-[filter] duration-300 hover:[filter:none] focus-within:[filter:none] motion-reduce:transition-none md:col-span-7">
+                <div className="relative aspect-[4/3] md:aspect-[16/10]">
+                  <iframe
+                    src={`https://maps.google.com/maps?q=${encodeURIComponent(fullAddress)}&hl=ja&z=16&output=embed`}
+                    loading="lazy"
+                    referrerPolicy="no-referrer-when-downgrade"
+                    title="ソリューション協同組合の地図"
+                    allowFullScreen
+                    className="absolute inset-0 h-full w-full border-0"
+                  />
+                </div>
+              </div>
             </div>
           </div>
         </div>
-      </Section>
+      </section>
     </>
   );
 }

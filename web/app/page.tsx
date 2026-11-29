@@ -54,7 +54,7 @@ export default function Home() {
       <StatsStrip />
 
       {/* 事例（未確定のため要確認枠のみ）。見出しと tag は ebf987b^ の原文。番号タブとメニュー項目は足さない。 */}
-      <section aria-labelledby="cases" className="bg-pale">
+      <section aria-labelledby="cases" className="bg-strip">
         <div className="mx-auto max-w-[932px] px-4 py-14 md:py-[72px]">
           <div className="text-center">
             <h2 id="cases" className={sectionTitleClass}>
@@ -101,7 +101,7 @@ export default function Home() {
 
       <ClientMarquee />
 
-      <section aria-labelledby="awards" className="bg-pale">
+      <section aria-labelledby="awards" className="bg-strip">
         <div className="mx-auto max-w-[932px] px-4 py-14 md:py-[72px]">
           <div className="text-center">
             <h2 id="awards" className={sectionTitleClass}>
@@ -130,7 +130,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section aria-labelledby="news" className="bg-pale">
+      <section aria-labelledby="news" className="bg-strip">
         <div className="mx-auto max-w-[932px] px-4 py-14 md:py-[72px]">
           <div className="text-center">
             <p lang="en" className="mb-3 flex items-center justify-center gap-3 text-sm font-bold tracking-[0.28em] text-primary">
@@ -160,7 +160,7 @@ export default function Home() {
         <ContactMethods />
       </Section>
 
-      <section aria-labelledby="access" className="bg-pale">
+      <section aria-labelledby="access" className="bg-strip">
         <div className="mx-auto max-w-[932px] px-4 py-14 md:py-[72px]">
           <div className="text-center">
             <h2 id="access" className={sectionTitleClass}>

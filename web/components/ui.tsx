@@ -174,7 +174,7 @@ export function Section({
     ? "lg:grid lg:grid-cols-2 lg:items-center lg:gap-10"
     : "lg:grid lg:grid-cols-[minmax(0,1fr)_320px] lg:items-center lg:gap-12";
   return (
-    <section aria-labelledby={title && id ? id : undefined} data-reveal={reveal ? "" : undefined} className={`${tone === "pale" ? "bg-pale" : "bg-white"} ${className}`}>
+    <section aria-labelledby={title && id ? id : undefined} data-reveal={reveal ? "" : undefined} className={`${tone === "pale" ? "bg-strip" : "bg-white"} ${className}`}>
       <div className={`mx-auto ${widths[width]} px-4 ${flushBottom ? "pt-14 md:pt-[72px]" : "py-14 md:py-[72px]"}`}>
         {heading && visual ? (
           <div className={visualGrid}>

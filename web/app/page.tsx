@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import { IconChartDown, IconDocuments, IconGlobe, IconHandshake } from "@/components/LineIcons";
 import { HomeHero } from "@/components/HomeHero";
-import { Accent, Section, TabCard, sectionTitleClass } from "@/components/ui";
+import { Accent, Section, TabCard, buttonClass, sectionTitleClass } from "@/components/ui";
 import { ConsultDesk } from "@/components/ConsultDesk";
-import { consultMessengerHref } from "@/lib/site";
+import { consultMessengerHref, fullAddress } from "@/lib/site";
 import { StatsStrip } from "@/components/StatsStrip";
 import { NewsBoard } from "@/components/NewsBoard";
 import { CasesBoard } from "@/components/CasesBoard";
@@ -158,6 +158,34 @@ export default function Home() {
         lead="外国人材の受入れや育成就労制度について、お電話、メール、またはLINEにてご相談いただけます。"
       >
         <ContactMethods />
+      </Section>
+
+      <Section id="access" title="アクセス" tone="white" width="wide">
+        <div className="grid items-center gap-8 md:grid-cols-2">
+          <div>
+            <address className="not-italic text-base leading-relaxed text-ink md:text-lg">{fullAddress}</address>
+            <a
+              href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(fullAddress)}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={buttonClass("primary", "mt-6 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-dark")}
+            >
+              Googleマップで開く
+            </a>
+          </div>
+          <div className="overflow-hidden rounded-site border border-line bg-white shadow-card">
+            <div className="relative aspect-[4/3] md:aspect-[16/9]">
+              <iframe
+                src={`https://maps.google.com/maps?q=${encodeURIComponent(fullAddress)}&hl=ja&z=16&output=embed`}
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+                title="ソリューション協同組合の地図"
+                allowFullScreen
+                className="absolute inset-0 h-full w-full border-0"
+              />
+            </div>
+          </div>
+        </div>
       </Section>
     </>
   );

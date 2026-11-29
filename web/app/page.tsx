@@ -3,7 +3,7 @@ import { IconChartDown, IconDocuments, IconGlobe, IconHandshake } from "@/compon
 import { HomeHero } from "@/components/HomeHero";
 import { Accent, Section, TabCard, sectionTitleClass } from "@/components/ui";
 import { ConsultDesk } from "@/components/ConsultDesk";
-import { consultMessengerHref, fullAddress, org } from "@/lib/site";
+import { consultMessengerHref, fullAddress } from "@/lib/site";
 import { StatsStrip } from "@/components/StatsStrip";
 import { NewsBoard } from "@/components/NewsBoard";
 import { CasesBoard } from "@/components/CasesBoard";
@@ -167,33 +167,15 @@ export default function Home() {
               アクセス
             </h2>
           </div>
-          <div className="relative mt-8">
-            <div className="h-[300px] md:h-[450px]">
-              <iframe
-                src={`https://maps.google.com/maps?q=${encodeURIComponent(fullAddress)}&hl=ja&z=16&output=embed`}
-                loading="lazy"
-                referrerPolicy="no-referrer-when-downgrade"
-                title="ソリューション協同組合の地図"
-                allowFullScreen
-                className="h-full w-full border-0"
-              />
-            </div>
-            <div className="mt-5 md:absolute md:bottom-5 md:left-5 md:z-10 md:mt-0 md:max-w-[17rem] md:bg-white md:px-4 md:py-3 md:shadow-sm">
-              <p className="text-sm font-bold leading-relaxed text-ink">{org.name}</p>
-              <address className="mt-1 not-italic text-sm leading-relaxed text-body">
-                <span className="block">〒{org.postalCode}</span>
-                <span className="block">{org.region}{org.locality}{org.street}</span>
-              </address>
-              <a
-                href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(fullAddress)}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Googleマップで開く（新しいタブで開きます）"
-                className="mt-1 inline-flex min-h-11 items-center text-sm font-bold text-primary-dark underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-dark md:min-h-0"
-              >
-                Googleマップで開く →
-              </a>
-            </div>
+          <div className="mt-8 h-[300px] md:h-[450px]">
+            <iframe
+              src={`https://maps.google.com/maps?q=${encodeURIComponent(fullAddress)}&hl=ja&z=16&output=embed`}
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+              title="ソリューション協同組合の地図"
+              allowFullScreen
+              className="h-full w-full border-0"
+            />
           </div>
         </div>
       </section>

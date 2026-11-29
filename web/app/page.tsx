@@ -167,49 +167,32 @@ export default function Home() {
               アクセス
             </h2>
           </div>
-          <div className="mt-8 rounded-site border border-line bg-white p-5 shadow-card md:p-8">
-            <div className="grid items-center gap-6 md:grid-cols-12 md:gap-8">
-              <div className="md:col-span-5">
-                <div className="flex items-start gap-3">
-                  <svg aria-hidden="true" viewBox="0 0 24 24" className="mt-0.5 h-5 w-5 shrink-0 text-primary" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                    <path d="M12 21s7-6.2 7-11a7 7 0 10-14 0c0 4.8 7 11 7 11z" />
-                    <circle cx="12" cy="10" r="2.5" />
-                  </svg>
-                  <div className="min-w-0">
-                    <p className="text-xs font-bold tracking-wide text-muted">所在地</p>
-                    <p className="mt-2 text-sm font-bold leading-relaxed text-ink">{org.name}</p>
-                    <address className="mt-3 not-italic text-base leading-relaxed text-body">
-                      <span className="block">〒{org.postalCode}</span>
-                      <span className="mt-1 block">{org.region}{org.locality}{org.street}</span>
-                    </address>
-                  </div>
-                </div>
-                <a
-                  href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(fullAddress)}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="Googleマップで開く（新しいタブで開きます）"
-                  className="lift mt-6 inline-flex min-h-11 items-center justify-center gap-2 rounded-control border border-primary-dark bg-white px-5 text-sm font-bold text-primary-dark no-underline transition-colors hover:bg-primary-dark hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-dark motion-reduce:transition-none"
-                >
-                  Googleマップで開く
-                  <svg aria-hidden="true" viewBox="0 0 16 16" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-                    <path d="M6 3.5H3.5A1.5 1.5 0 002 5v7.5A1.5 1.5 0 003.5 14H11a1.5 1.5 0 001.5-1.5V10" />
-                    <path d="M9 2h5v5M14 2L7.5 8.5" />
-                  </svg>
-                </a>
-              </div>
-              <div className="overflow-hidden rounded-site [filter:grayscale(0.4)_saturate(0.85)] transition-[filter] duration-300 hover:[filter:none] focus-within:[filter:none] motion-reduce:transition-none md:col-span-7">
-                <div className="relative aspect-[4/3] md:aspect-[16/10]">
-                  <iframe
-                    src={`https://maps.google.com/maps?q=${encodeURIComponent(fullAddress)}&hl=ja&z=16&output=embed`}
-                    loading="lazy"
-                    referrerPolicy="no-referrer-when-downgrade"
-                    title="ソリューション協同組合の地図"
-                    allowFullScreen
-                    className="absolute inset-0 h-full w-full border-0"
-                  />
-                </div>
-              </div>
+          <div className="relative mt-8">
+            <div className="h-[300px] md:h-[450px]">
+              <iframe
+                src={`https://maps.google.com/maps?q=${encodeURIComponent(fullAddress)}&hl=ja&z=16&output=embed`}
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+                title="ソリューション協同組合の地図"
+                allowFullScreen
+                className="h-full w-full border-0"
+              />
+            </div>
+            <div className="mt-5 md:absolute md:bottom-5 md:left-5 md:z-10 md:mt-0 md:max-w-[17rem] md:bg-white md:px-4 md:py-3 md:shadow-sm">
+              <p className="text-sm font-bold leading-relaxed text-ink">{org.name}</p>
+              <address className="mt-1 not-italic text-sm leading-relaxed text-body">
+                <span className="block">〒{org.postalCode}</span>
+                <span className="block">{org.region}{org.locality}{org.street}</span>
+              </address>
+              <a
+                href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(fullAddress)}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Googleマップで開く（新しいタブで開きます）"
+                className="mt-1 inline-flex min-h-11 items-center text-sm font-bold text-primary-dark underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-dark md:min-h-0"
+              >
+                Googleマップで開く →
+              </a>
             </div>
           </div>
         </div>

@@ -4,14 +4,24 @@ import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { caseCards, type CaseCard } from "@/lib/cases";
 
-/** 8枚。広い画面は4列、中間は2列、狭い画面は1列で、ページの端数が残らない。 */
+/** 1024px以上は3枚、768px以上は2枚、それより狭い画面は1枚（次のカードが少し見える）。 */
 function perView(): number {
-  if (window.matchMedia("(min-width: 1024px)").matches) return 4;
-  if (window.matchMedia("(min-width: 640px)").matches) return 2;
+  if (window.matchMedia("(min-width: 1024px)").matches) return 3;
+  if (window.matchMedia("(min-width: 768px)").matches) return 2;
   return 1;
 }
 
-const IMAGE_SIZES = "(min-width: 1024px) 220px, (min-width: 640px) 46vw, calc(100vw - 32px)";
+function stepWidth(el: HTMLElement): number {
+  if (perView() > 1) return Math.max(el.clientWidth, 1);
+  const card = el.querySelector("li");
+  return Math.max(card?.getBoundingClientRect().width ?? el.clientWidth, 1);
+}
+
+function caseCaption(item: CaseCard): string {
+  return item.sub ? `${item.tag}・${item.sub}` : item.tag;
+}
+
+const IMAGE_SIZES = "(min-width: 1024px) 300px, (min-width: 768px) 46vw, 85vw";
 
 function CasePhoto({ item }: { item: CaseCard }) {
   return (
@@ -31,7 +41,7 @@ function CasePhoto({ item }: { item: CaseCard }) {
 }
 
 /**
- * 活動情報と同じページ送り。見出しは tag。説明があるカードだけ、その下に出す。
+ * 写真の下は1行。広い画面は3枚ずつ、タブレットは2枚ずつ、狭い画面は1枚ずつ送る。
  */
 export function CasesBoard() {
   const scroller = useRef<HTMLUListElement>(null);
@@ -44,7 +54,7 @@ export function CasesBoard() {
     const sync = () => {
       const count = perView();
       const total = Math.max(1, Math.ceil(caseCards.length / count));
-      const width = Math.max(el.clientWidth, 1);
+      const width = stepWidth(el);
       const current = Math.round(el.scrollLeft / width);
       setPages(total);
       setPage(Math.min(Math.max(current, 0), total - 1));
@@ -65,7 +75,7 @@ export function CasesBoard() {
     const total = Math.max(1, Math.ceil(caseCards.length / perView()));
     const clamped = Math.min(Math.max(next, 0), total - 1);
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    el.scrollTo({ left: clamped * el.clientWidth, behavior: reduce ? "auto" : "smooth" });
+    el.scrollTo({ left: clamped * stepWidth(el), behavior: reduce ? "auto" : "smooth" });
     setPage(clamped);
   }
 
@@ -78,24 +88,15 @@ export function CasesBoard() {
         className="flex w-full snap-x snap-mandatory overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
       >
         {caseCards.map((item) => (
-          <li key={item.id} className="box-border w-full shrink-0 snap-start px-2 sm:w-1/2 lg:w-1/4">
+          <li key={item.id} className="box-border w-[85%] shrink-0 snap-start px-2 md:w-1/2 lg:w-1/3">
             <article className="flex h-full flex-col overflow-hidden rounded-site border border-line bg-white shadow-card">
               <div className="relative aspect-[4/3] bg-pale">
                 <CasePhoto item={item} />
-                {item.imageNote ? (
-                  <span className="pointer-events-none absolute bottom-2 left-2 rounded-control border border-line bg-white px-1.5 py-0.5 text-xs font-bold text-ink">
-                    {item.imageNote}
-                  </span>
-                ) : null}
               </div>
               <div className="flex flex-1 flex-col px-4 py-4">
-                <h3 className="text-base font-bold leading-snug text-ink">{item.tag}</h3>
-                {item.sub ? (
-                  <p className="mt-1 text-sm font-bold leading-snug text-primary-dark">{item.sub}</p>
-                ) : null}
-                {item.description ? (
-                  <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-muted">{item.description}</p>
-                ) : null}
+                <h3 title={caseCaption(item)} className="truncate text-base font-bold leading-snug text-ink">
+                  {caseCaption(item)}
+                </h3>
               </div>
             </article>
           </li>

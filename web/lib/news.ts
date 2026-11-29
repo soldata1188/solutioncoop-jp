@@ -9,8 +9,8 @@
 export type NewsItem = {
   /** ファイル名に使う識別子。公開URLには出しません */
   id: string;
-  /** ISO 8601。表示は日本時間の YYYY.MM.DD */
-  createdAt: string;
+  /** ISO 8601。確認できたときだけ。日付の無い活動写真には付けない */
+  createdAt?: string;
   /** 内容から読み取れるときだけ。無ければ出しません */
   label?: string;
   /** 任意。原文にある事実だけで短くした見出し */
@@ -36,6 +36,27 @@ export function newsSrcSet(item: { id: string; imageWidths?: readonly number[] }
 }
 
 export const newsItems: NewsItem[] = [
+  {
+    id: "activity-history",
+    shortTitle: "堺の歴史学習",
+    imageAlt: "歴史の展示の前に並ぶ実習生",
+    imageWidths: [320, 480, 640, 960],
+    text: "堺の歴史学習",
+  },
+  {
+    id: "activity-sumo",
+    shortTitle: "力士との交流",
+    imageAlt: "力士と並ぶ集合写真",
+    imageWidths: [320, 480, 640, 960],
+    text: "力士との交流",
+  },
+  {
+    id: "activity-traffic",
+    shortTitle: "交通安全講習",
+    imageAlt: "信号の絵を持って説明する人",
+    imageWidths: [320, 480, 640],
+    text: "交通安全講習",
+  },
   {
     id: "2124883354223005730",
     createdAt: "2026-11-23T15:10:44Z",

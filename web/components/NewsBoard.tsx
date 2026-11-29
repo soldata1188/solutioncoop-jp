@@ -40,7 +40,7 @@ function CardImage({ item }: { item: NewsItem }) {
 }
 
 /**
- * 8件の投稿だけをカードにする。newsPhotos は見出しと本文が無いのでここには出さない。
+ * newsItems だけをカードにする。newsPhotos は見出しと本文が無いのでここには出さない。
  * データ自体は lib/news.ts に残す。
  */
 export function NewsBoard() {
@@ -95,7 +95,9 @@ export function NewsBoard() {
               </div>
               <div className="flex flex-1 flex-col px-4 py-4">
                 <h3 className="text-base font-bold leading-snug text-ink">{item.shortTitle}</h3>
-                <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-muted">{firstSentence(item.text)}</p>
+                {firstSentence(item.text).replace(/。$/, "") !== (item.shortTitle ?? "") ? (
+                  <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-muted">{firstSentence(item.text)}</p>
+                ) : null}
               </div>
             </article>
           </li>

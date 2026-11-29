@@ -96,7 +96,7 @@ export const caseCards: CaseCard[] = [
     src: "/images/cases/katawaku.webp",
     alt: "木製の型枠の内側に、格子状の鉄筋が組まれている様子",
     tag: "型枠工事",
-    description: "実習生が型枠工事の現場で鉄筋を組む作業に従事し、受入れ先での就労に取り組んでいます。",
+    description: "実習生が型枠工事の現場で型枠の組立てなどの作業に従事し、受入れ先での就労に取り組んでいます。",
     width: 1200,
     height: 900,
   },

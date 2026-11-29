@@ -81,8 +81,14 @@ export function HomeHero() {
 
         <div className="relative z-10 mx-auto flex w-full max-w-[40rem] flex-col items-center px-4 py-9 text-center sm:py-11 md:py-12">
           <h1 className="w-full">
-            <span className="hero-in block text-[11px] font-bold leading-none tracking-[0.16em] text-white sm:text-sm sm:tracking-[0.2em]">
-              <Chunks parts={["技能実習生・", "育成就労・", "特定技能、"]} />
+            <span className="hero-kicker hero-in block text-[11px] font-bold leading-none tracking-[0.16em] text-white sm:text-sm sm:tracking-[0.2em]">
+              <span>
+                <span className="inline-block whitespace-nowrap">技能実習生・</span>
+                <wbr />
+                <span className="inline-block whitespace-nowrap">育成就労・</span>
+                <wbr />
+                <span className="inline-block whitespace-nowrap">特定技能<span className="hero-kicker-join">、</span></span>
+              </span>
             </span>
             <span className="mt-4 block text-[1.7rem] font-black leading-[1.35] tracking-tight text-white sm:mt-5 sm:text-4xl sm:leading-[1.25] md:text-[2.75rem]">
               <span className="hero-in hero-in-2 inline-block">
@@ -98,27 +104,27 @@ export function HomeHero() {
             </span>
           </h1>
 
-          <p className="hero-in hero-in-4 mt-5 max-w-[32rem] text-sm font-medium leading-[1.9] text-white/95 sm:mt-6 sm:text-base">
-            <span className="block">
+          <p className="hero-lead hero-in hero-in-4 mt-5 max-w-[32rem] text-sm font-medium leading-[1.9] text-white/95 sm:mt-6 sm:text-base">
+            <span className="hero-desc-line block">
               <span className="inline-block">実習生の受入れから</span>
-              <span className="inline-block">育成就労・特定技能への移行まで、</span>
+              <span className="hero-desc-more inline-block">育成就労・特定技能への移行まで、</span>
             </span>
-            <span className="mt-1 block">
-              <span className="inline-block">83社の実績とノウハウで、</span>
+            <span className="hero-desc-line mt-1 block">
+              <span className="hero-desc-more inline-block">83社の実績とノウハウで、</span>
               <span className="inline-block">貴社の外国人材活用を</span>
               <span className="inline-block">トータルサポートいたします。</span>
             </span>
           </p>
 
-          <ul className="hero-in hero-in-5 mt-6 flex max-w-full flex-wrap items-center justify-center gap-x-5 gap-y-3 sm:mt-7">
+          <ul className="hero-stats hero-in hero-in-5 mt-6 flex max-w-full flex-wrap items-center justify-center gap-x-5 gap-y-3 sm:mt-7">
             {indicators.map((item) => (
-              <li key={item.label} className="inline-flex items-baseline gap-1.5 whitespace-nowrap text-white/90">
+              <li key={item.label} className="inline-flex items-baseline gap-1.5 whitespace-nowrap text-white">
                 <span className="hero-stat text-[1.65rem] font-black leading-none tracking-normal sm:text-[2rem]">
                   {item.prefix}
                   {item.hold ? item.count : <CountUp value={item.count} />}
                   {item.unit}
                 </span>
-                <span className="text-xs font-medium text-white">{item.label}</span>
+                <span className="hero-stat-label text-xs font-medium text-white">{item.label}</span>
               </li>
             ))}
           </ul>

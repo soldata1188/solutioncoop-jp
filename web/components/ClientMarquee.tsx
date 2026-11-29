@@ -46,6 +46,21 @@ function Row({ items, reverse }: { items: readonly ClientCard[]; reverse?: boole
   );
 }
 
+const MARKED = "優良企業の皆さま";
+
+/** 指定した一節だけ下半分を薄い黄にする。文言は変えない。 */
+function markedPhrase(text: string) {
+  const at = text.indexOf(MARKED);
+  if (at < 0) return text;
+  return (
+    <>
+      {text.slice(0, at)}
+      <span className="phrase-marker whitespace-nowrap">{MARKED}</span>
+      {text.slice(at + MARKED.length)}
+    </>
+  );
+}
+
 /** ホームの受入れ企業名。実習生ブロックの直前に置く。 */
 export function ClientMarquee() {
   return (
@@ -60,7 +75,7 @@ export function ClientMarquee() {
         </p>
         <IconHandshake className="mx-auto mb-3 h-8 w-8 text-primary md:h-9 md:w-9" />
         <h2 id="clients-title" className="mx-auto max-w-[40rem] text-balance text-xl font-bold leading-relaxed text-ink [word-break:auto-phrase] md:text-2xl">
-          <span className="inline-block">{clientStripSubline.slice(0, clientStripSubline.indexOf("、") + 1)}</span>
+          <span className="inline-block">{markedPhrase(clientStripSubline.slice(0, clientStripSubline.indexOf("、") + 1))}</span>
           <span className="inline-block">{clientStripSubline.slice(clientStripSubline.indexOf("、") + 1)}</span>
         </h2>
       </div>

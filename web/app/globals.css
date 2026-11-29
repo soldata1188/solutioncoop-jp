@@ -59,6 +59,13 @@
   box-decoration-break: clone;
 }
 
+/* 見出しの一部だけ、文字色はそのまま下半分に薄い黄。 */
+.phrase-marker {
+  background: linear-gradient(transparent 60%, var(--color-cta-tint) 60%);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
 html {
   -webkit-text-size-adjust: 100%;
   scroll-behavior: smooth;

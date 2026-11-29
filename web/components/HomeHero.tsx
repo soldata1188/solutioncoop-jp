@@ -86,7 +86,7 @@ export function HomeHero() {
 
         <div className="relative z-10 mx-auto flex w-full max-w-[40rem] flex-col items-center px-4 py-9 text-center sm:py-11 md:py-12">
           <h1 className="w-full">
-            <span className="hero-in block text-[11px] font-bold leading-none tracking-[0.16em] text-white/80 sm:text-sm sm:tracking-[0.2em]">
+            <span className="hero-in block text-[11px] font-bold leading-none tracking-[0.16em] text-white sm:text-sm sm:tracking-[0.2em]">
               <Chunks parts={["技能実習生・", "育成就労・", "特定技能、"]} />
             </span>
             <span className="mt-4 block text-[1.7rem] font-black leading-[1.35] tracking-tight text-white sm:mt-5 sm:text-4xl sm:leading-[1.25] md:text-[2.75rem]">
@@ -123,7 +123,7 @@ export function HomeHero() {
                   <CountUp value={item.count} />
                   {item.unit}
                 </span>
-                <span className="text-xs font-medium">{item.label}</span>
+                <span className="text-xs font-medium text-white">{item.label}</span>
               </li>
             ))}
           </ul>

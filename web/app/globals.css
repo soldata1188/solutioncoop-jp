@@ -435,17 +435,19 @@ summary::-webkit-details-marker {
   }
 }
 
-/* トップのヒーロー。ブランド緑 #1E7F46 から明るいティール、空の青へ。
-   文字の下は暗いラジアルで、白文字と #FFD95A が AA を保つ。 */
+/* トップのヒーロー。使う緑はサイトのパレットだけ。
+   #1E7F46 = --color-primary。#34B268 = --color-brand（ロゴの緑）。
+   #299957 は #1E7F46 と #34B268 の中間。#6DAC87 は #1E7F46 を白へ 35%。
+   文字の下は #1E7F46 の膜。アクセントは --color-cta #FFF478。 */
 .hero-banner {
   background-color: #1e7f46;
   background-image: linear-gradient(
     115deg,
     #1e7f46 0%,
-    #12a38a 24%,
-    #1bb4c4 50%,
-    #3aa0d8 76%,
-    #14967a 100%
+    #299957 22%,
+    #34b268 46%,
+    #6dac87 70%,
+    #1e7f46 100%
   );
   background-size: 180% 180%;
   background-position: 0% 40%;
@@ -459,19 +461,19 @@ summary::-webkit-details-marker {
 }
 .hero-scrim {
   background: radial-gradient(
-    ellipse 150% 128% at 50% 42%,
-    rgb(4 46 40 / 0.58) 0%,
-    rgb(5 54 46 / 0.56) 62%,
-    rgb(10 90 78 / 0.1) 84%,
+    ellipse 148% 128% at 50% 44%,
+    #1e7f46 0%,
+    rgb(30 127 70 / 0.94) 60%,
+    rgb(30 127 70 / 0.28) 82%,
     transparent 100%
   );
 }
 @media (min-width: 768px) {
   .hero-scrim {
     background: radial-gradient(
-      ellipse 56% 120% at 50% 46%,
-      rgb(4 46 40 / 0.58) 0%,
-      rgb(5 54 46 / 0.55) 78%,
+      ellipse 64% 124% at 50% 46%,
+      #1e7f46 0%,
+      rgb(30 127 70 / 0.96) 72%,
       transparent 100%
     );
   }
@@ -494,7 +496,7 @@ summary::-webkit-details-marker {
   bottom: 0.85rem;
   width: 5.75rem;
   height: 5.75rem;
-  border: 1.5px solid rgb(186 255 236 / 0.9);
+  border: 1.5px solid #fff478;
   background: rgb(255 255 255 / 0.14);
   animation: hero-drift-b 16s ease-in-out infinite;
 }
@@ -503,7 +505,7 @@ summary::-webkit-details-marker {
   right: 22%;
   width: 2.6rem;
   height: 2.6rem;
-  border: 2px solid rgb(255 217 90 / 0.95);
+  border: 2px solid #fff478;
   animation: hero-drift-c 14s ease-in-out infinite;
 }
 .hero-sweep {
@@ -531,14 +533,15 @@ summary::-webkit-details-marker {
 .hero-in-4 { animation-delay: 290ms; }
 .hero-in-5 { animation-delay: 400ms; }
 .hero-accent {
-  color: #ffd95a;
-  background-image: linear-gradient(transparent 64%, rgb(255 243 176 / 0.96) 64%);
-  background-repeat: no-repeat;
-  -webkit-box-decoration-break: clone;
-  box-decoration-break: clone;
+  color: #fff478;
+  text-decoration-line: underline;
+  text-decoration-color: #fff;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.16em;
+  text-decoration-skip-ink: none;
 }
 .hero-stat {
-  color: #ffd95a;
+  color: #fff478;
   font-variant-numeric: tabular-nums;
 }
 .hero-count {

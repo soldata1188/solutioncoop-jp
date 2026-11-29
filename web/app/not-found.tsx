@@ -1,5 +1,11 @@
+import type { Metadata } from "next";
 import { Accent, LinkButton, Section } from "@/components/ui";
 import { LineButton } from "@/components/LineButton";
+
+export const metadata: Metadata = {
+  title: "ページが見つかりません",
+  robots: { index: false, follow: true },
+};
 
 export default function NotFound() {
   return (

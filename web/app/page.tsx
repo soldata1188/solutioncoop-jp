@@ -9,6 +9,7 @@ import { NewsBoard } from "@/components/NewsBoard";
 import { CasesBoard } from "@/components/CasesBoard";
 import { ContactMethods } from "@/components/ContactSection";
 import { ClientMarquee } from "@/components/ClientMarquee";
+import { AwardsBoard } from "@/components/AwardsBoard";
 import { pageMeta } from "@/lib/meta";
 
 export const metadata: Metadata = {
@@ -99,6 +100,22 @@ export default function Home() {
       </Section>
 
       <ClientMarquee />
+
+      <section aria-labelledby="awards" className="bg-pale">
+        <div className="mx-auto max-w-[932px] px-4 py-14 md:py-[72px]">
+          <div className="text-center">
+            <h2 id="awards" className={sectionTitleClass}>
+              表彰・受賞実績
+            </h2>
+            <p className="mx-auto mt-4 max-w-[580px] text-sm leading-relaxed text-muted md:text-[15px]">
+              地域社会への貢献として、確認できた表彰を掲載しています。
+            </p>
+          </div>
+          <div className="mt-8">
+            <AwardsBoard />
+          </div>
+        </div>
+      </section>
 
       <section aria-labelledby="for-workers" className="bg-white">
         <div className="mx-auto max-w-[932px] px-4 py-14 md:py-[72px]">

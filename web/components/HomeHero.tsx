@@ -1,65 +1,104 @@
+"use client";
+
 import Link from "next/link";
-import { preload } from "react-dom";
-import { Chunks } from "@/components/KeepWords";
-import { CONTACT_HREF } from "@/lib/site";
+import { useEffect, useRef, useState } from "react";
+import { AnimatedGreenBackground } from "@/components/AnimatedGreenBackground";
+import { Chunks, NoBreak } from "@/components/KeepWords";
+import { achievements, CONTACT_HREF } from "@/lib/site";
+
+function achievement(label: string) {
+  return achievements.find((item) => item.label === label);
+}
+
+const clientStat = achievement("受入れ企業数");
+const termStat = achievement("技能実習生受入れ実績");
+const awardStat = achievement("大阪府知事表彰");
+
+/** 表示中の数字。HTML の初期値は最終値。動きは画面に入ってから。 */
+function CountUp({ value }: { value: number }) {
+  const [shown, setShown] = useState(value);
+  const ref = useRef<HTMLSpanElement>(null);
+
+  useEffect(() => {
+    const node = ref.current;
+    if (!node) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let frame = 0;
+    let started = false;
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry?.isIntersecting || started) return;
+      started = true;
+      observer.disconnect();
+      const duration = 1000;
+      const start = performance.now();
+      const tick = (now: number) => {
+        const t = Math.min(1, (now - start) / duration);
+        const eased = 1 - (1 - t) ** 3;
+        setShown(Math.round(eased * value));
+        if (t < 1) frame = requestAnimationFrame(tick);
+      };
+      setShown(0);
+      frame = requestAnimationFrame(tick);
+    }, { threshold: 0.5 });
+    observer.observe(node);
+    return () => {
+      observer.disconnect();
+      cancelAnimationFrame(frame);
+    };
+  }, [value]);
+
+  const width = String(value).length >= 2 ? "min-w-[2ch]" : "min-w-[1ch]";
+  return (
+    <span ref={ref} data-count={value} className={`hero-count ${width}`}>
+      {shown}
+    </span>
+  );
+}
 
 /**
- * バナー原図は 2400×800。幅 1280 では高さ 427px を超えると左右が切れる。
- * モバイル（md 未満）は Boss の指示どおり左端に合わせて cover する。2x は実寸 2400 を選ばせる。
- */
-const HERO_SIZES = "(max-width: 767px) 1800px, 100vw";
-const HERO_AVIF =
-  "/images/hero/hero-illustration-1280.avif 1280w, /images/hero/hero-illustration-1600.avif 1600w, /images/hero/hero-illustration-2400.avif 2400w";
-const HERO_WEBP =
-  "/images/hero/hero-illustration-1280.webp 1280w, /images/hero/hero-illustration-1600.webp 1600w, /images/hero/hero-illustration-2400.webp 2400w";
-
-/**
- * トップのヒーロー。背景はバナー用イラスト第3稿（左が建設現場、右が工場、中央は緑の余白）。
- * 書き出し時に中央の緑にあった小さな赤い欠けを周囲の緑で埋めた以外、絵は変えていない。
- * 文字組は 05997ce のまま。1280 では中央の濃い緑に文字を置き、人物に重ねない。スクリムは重ねない。
- * モバイルは画像を左寄せ（object-left）。md 未満は見出し・リードを白い曇りガラスの枠に載せ、文字は #1a1a1a / ラベル #0B3D24。
- * md 以上は枠を display:contents で消す（色・配置は従来どおり）。
+ * トップのヒーロー。背景はサイトの緑。
+ * 数字は site.ts に既にある確認済みの表記だけを出す。
+ * CTA はバナーの外、直下の明るい帯に置く。
  */
 export function HomeHero() {
-  preload(HERO_AVIF, {
-    as: "image",
-    type: "image/avif",
-    imageSrcSet: HERO_AVIF,
-    imageSizes: HERO_SIZES,
-    fetchPriority: "high",
-  });
+  const indicators = [
+    clientStat ? { count: clientStat.count, prefix: "", unit: clientStat.unit ?? "", label: clientStat.label } : null,
+    termStat ? { count: termStat.count, prefix: "", unit: termStat.unit ?? "", label: termStat.label } : null,
+    awardStat
+      ? { count: awardStat.count, prefix: awardStat.prefix ?? "", unit: awardStat.unit ?? "", label: awardStat.label, hold: true }
+      : null,
+  ].filter((item): item is { count: number; prefix: string; unit: string; label: string; hold?: boolean } => item !== null);
 
   return (
-    <section data-hero className="relative overflow-hidden bg-[#056c49] text-white">
-      <picture className="pointer-events-none absolute inset-0 block">
-        <source type="image/avif" sizes={HERO_SIZES} srcSet={HERO_AVIF} />
-        <source type="image/webp" sizes={HERO_SIZES} srcSet={HERO_WEBP} />
-        <img
-          src="/images/hero/hero-illustration-1600.webp"
-          alt=""
-          width={2400}
-          height={800}
-          sizes={HERO_SIZES}
-          fetchPriority="high"
-          decoding="async"
-          className="h-full w-full object-cover object-left md:object-[44%_center]"
-        />
-      </picture>
+    <>
+      <section data-hero className="relative overflow-hidden text-white">
+        <AnimatedGreenBackground variant="calm" scrim="none">
+          <svg className="hero-wave pointer-events-none absolute inset-x-0 bottom-0 h-14 w-[200%]" viewBox="0 0 2880 80" preserveAspectRatio="none">
+            <path d="M0 48 C 180 16 360 16 540 48 S 900 80 1080 48 S 1440 16 1440 48" fill="none" stroke="white" strokeWidth="1" />
+            <path d="M1440 48 C 1620 16 1800 16 1980 48 S 2340 80 2520 48 S 2880 16 2880 48" fill="none" stroke="white" strokeWidth="1" />
+          </svg>
+        </AnimatedGreenBackground>
 
-      {/* 中央揃えで幅を濃い緑の余白に合わせ、人物に重ならないようにする */}
-      <div className="relative mx-auto flex w-full max-w-[36rem] flex-col items-center justify-center px-4 py-14 text-center sm:py-16 md:py-20">
-        {/* md 未満だけ曇りガラスの枠。ボタンは枠の外。md 以上は contents で箱を消す */}
-        <div className="w-full rounded-[16px] bg-white/50 px-3.5 py-5 backdrop-blur-[4px] [-webkit-backdrop-filter:blur(4px)] md:contents">
+        <div className="relative z-10 mx-auto flex w-full max-w-[40rem] flex-col items-center px-4 py-9 text-center sm:py-11 md:py-12">
           <h1 className="w-full">
-            <span className="block text-[11px] font-bold leading-none tracking-[0.14em] text-[#0B3D24] sm:text-sm sm:tracking-[0.2em] md:text-cta">
+            <span className="hero-in block text-[11px] font-bold leading-none tracking-[0.16em] text-white sm:text-sm sm:tracking-[0.2em]">
               <Chunks parts={["技能実習生・", "育成就労・", "特定技能、"]} />
             </span>
-            <span className="mt-4 block text-[1.65rem] font-black leading-[1.25] tracking-tight text-[#1a1a1a] sm:mt-5 sm:text-4xl sm:leading-[1.2] md:text-[2.75rem] md:text-white">
-              <Chunks parts={["外国人採用を", "適正な監理で支えます。"]} />
+            <span className="mt-4 block text-[1.7rem] font-black leading-[1.35] tracking-tight text-white sm:mt-5 sm:text-4xl sm:leading-[1.25] md:text-[2.75rem]">
+              <span className="hero-in hero-in-2 inline-block">
+                <NoBreak>外国人採用を</NoBreak>
+              </span>
+              <wbr />
+              <span className="hero-in hero-in-3 inline-block">
+                <NoBreak>
+                  <span className="hero-accent">適正な監理</span>
+                  で支えます。
+                </NoBreak>
+              </span>
             </span>
           </h1>
 
-          <p className="mt-6 max-w-[30rem] text-sm font-medium leading-[1.8] text-[#1a1a1a] sm:mt-7 sm:text-base md:text-white">
+          <p className="hero-in hero-in-4 mt-5 max-w-[32rem] text-sm font-medium leading-[1.9] text-white/95 sm:mt-6 sm:text-base">
             <span className="block">
               <span className="inline-block">実習生の受入れから</span>
               <span className="inline-block">育成就労・特定技能への移行まで、</span>
@@ -70,13 +109,28 @@ export function HomeHero() {
               <span className="inline-block">トータルサポートいたします。</span>
             </span>
           </p>
-        </div>
 
-        <div className="mt-8 grid w-full grid-cols-2 gap-3 sm:mt-10">
+          <ul className="hero-in hero-in-5 mt-6 flex max-w-full flex-wrap items-center justify-center gap-x-5 gap-y-3 sm:mt-7">
+            {indicators.map((item) => (
+              <li key={item.label} className="inline-flex items-baseline gap-1.5 whitespace-nowrap text-white/90">
+                <span className="hero-stat text-[1.65rem] font-black leading-none tracking-normal sm:text-[2rem]">
+                  {item.prefix}
+                  {item.hold ? item.count : <CountUp value={item.count} />}
+                  {item.unit}
+                </span>
+                <span className="text-xs font-medium text-white">{item.label}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section aria-label="お問い合わせ" className="bg-[#F7F8F7]">
+        <div className="mx-auto grid w-full max-w-xl grid-cols-1 gap-3 px-4 py-5 sm:grid-cols-2 sm:py-6">
           <Link
             href={CONTACT_HREF}
             prefetch={false}
-            className="relative flex min-h-16 items-center justify-center rounded-control bg-cta px-2 py-3 text-center font-black text-ink no-underline transition-colors hover:bg-cta-hover sm:min-h-[4.5rem]"
+            className="relative flex min-h-16 w-full items-center justify-center rounded-control bg-primary px-3 py-3 text-center font-bold text-white no-underline transition-colors hover:bg-primary-dark sm:min-h-[4.5rem]"
           >
             <span className="flex flex-col items-center leading-tight">
               <span className="text-[13px] sm:text-base">
@@ -84,14 +138,14 @@ export function HomeHero() {
               </span>
               <span className="mt-1 text-[11px] font-bold sm:text-xs">無料相談・お問い合わせ</span>
             </span>
-            <span aria-hidden="true" className="pointer-events-none absolute right-1.5 top-1/2 -translate-y-1/2 text-sm leading-none sm:right-3 sm:text-lg">
+            <span aria-hidden="true" className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-sm leading-none sm:text-lg">
               →
             </span>
           </Link>
           <Link
             href="/#for-workers"
             prefetch={false}
-            className="flex min-h-16 flex-col items-center justify-center rounded-control border border-white/80 bg-primary-darker/45 px-2 py-3 text-center font-black leading-tight text-white no-underline transition-colors hover:bg-primary-darker/60 sm:min-h-[4.5rem]"
+            className="flex min-h-16 w-full flex-col items-center justify-center rounded-control border border-primary-dark bg-white px-3 py-3 text-center font-bold leading-tight text-primary-dark no-underline transition-colors hover:bg-pale sm:min-h-[4.5rem]"
           >
             <span className="text-[13px] sm:text-base">24時間相談窓口</span>
             <span className="mt-1 text-[11px] font-bold sm:text-xs">
@@ -99,7 +153,7 @@ export function HomeHero() {
             </span>
           </Link>
         </div>
-      </div>
-    </section>
+      </section>
+    </>
   );
 }

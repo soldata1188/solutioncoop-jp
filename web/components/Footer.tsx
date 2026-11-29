@@ -7,7 +7,6 @@ import { Chunks, Phrases } from "./KeepWords";
 const footerLinks = [
   { href: "/#for-workers", label: "相談窓口" },
   { href: "/#news", label: "活動情報" },
-  { href: "/faq", label: "よくある質問" },
   { href: "/about", label: "組合概要" },
   { href: "/about#disclosure", label: "情報公開" },
   { href: "/privacy", label: "個人情報保護方針" },
@@ -17,7 +16,7 @@ const textLink = "font-bold text-white underline-offset-4 hover:text-cta hover:u
 
 export function Footer() {
   return (
-    <footer className="bg-primary-dark text-white">
+    <footer className="bg-[#17663A] text-white">
       <div className="mx-auto grid max-w-[1100px] items-center gap-6 px-4 py-8 md:grid-cols-2 md:gap-10">
         <div className="flex flex-col items-center text-center md:items-start md:text-left">
             <p className="inline-flex max-w-full flex-wrap items-center justify-center gap-2.5 text-[15px] font-bold text-white md:justify-start">

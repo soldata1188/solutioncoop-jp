@@ -19,6 +19,8 @@ export type CaseCard = {
   height: number;
   /** 仮画像のときだけ出す。実写真に差し替えたら外す */
   imageNote?: string;
+  /** 見出しの下の説明。無いカードは出さない */
+  description?: string;
 };
 
 export const caseCards: CaseCard[] = [
@@ -76,6 +78,25 @@ export const caseCards: CaseCard[] = [
     avifSrc: "/images/cases/tatami.avif",
     alt: "畳の製造ラインで作業する様子",
     tag: "製造業",
+    description: "実習生が製造の現場で作業に従事し、技能を身につけています。",
+    width: 1200,
+    height: 900,
+  },
+  {
+    id: "doboku",
+    src: "/images/cases/doboku.webp",
+    alt: "掘削した地面に、鉄筋を立てた円形の基礎と木製の土留めが並ぶ土木工事の現場",
+    tag: "土木",
+    description: "実習生が土木の現場で掘削や基礎の作業に従事しています。",
+    width: 1200,
+    height: 900,
+  },
+  {
+    id: "katawaku",
+    src: "/images/cases/katawaku.webp",
+    alt: "木製の型枠の内側に、格子状の鉄筋が組まれている様子",
+    tag: "型枠工事",
+    description: "実習生が型枠工事の現場で型枠の組立てなどに従事しています。",
     width: 1200,
     height: 900,
   },

@@ -4,13 +4,14 @@ import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { caseCards, type CaseCard } from "@/lib/cases";
 
+/** 8枚。広い画面は4列、中間は2列、狭い画面は1列で、ページの端数が残らない。 */
 function perView(): number {
-  if (window.matchMedia("(min-width: 1024px)").matches) return 3;
+  if (window.matchMedia("(min-width: 1024px)").matches) return 4;
   if (window.matchMedia("(min-width: 640px)").matches) return 2;
   return 1;
 }
 
-const IMAGE_SIZES = "(min-width: 1024px) 290px, (min-width: 640px) 46vw, calc(100vw - 32px)";
+const IMAGE_SIZES = "(min-width: 1024px) 220px, (min-width: 640px) 46vw, calc(100vw - 32px)";
 
 function CasePhoto({ item }: { item: CaseCard }) {
   return (
@@ -30,7 +31,7 @@ function CasePhoto({ item }: { item: CaseCard }) {
 }
 
 /**
- * 活動情報と同じページ送り。カードの見出しは復元した tag だけ。新しい本文は足さない。
+ * 活動情報と同じページ送り。見出しは tag。説明があるカードだけ、その下に出す。
  */
 export function CasesBoard() {
   const scroller = useRef<HTMLUListElement>(null);
@@ -77,7 +78,7 @@ export function CasesBoard() {
         className="flex w-full snap-x snap-mandatory overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
       >
         {caseCards.map((item) => (
-          <li key={item.id} className="box-border w-full shrink-0 snap-start px-2 sm:w-1/2 lg:w-[calc(100%/3)]">
+          <li key={item.id} className="box-border w-full shrink-0 snap-start px-2 sm:w-1/2 lg:w-1/4">
             <article className="flex h-full flex-col overflow-hidden rounded-site border border-line bg-white shadow-card">
               <div className="relative aspect-[4/3] bg-pale">
                 <CasePhoto item={item} />
@@ -91,6 +92,9 @@ export function CasesBoard() {
                 <h3 className="text-base font-bold leading-snug text-ink">{item.tag}</h3>
                 {item.sub ? (
                   <p className="mt-1 text-sm font-bold leading-snug text-primary-dark">{item.sub}</p>
+                ) : null}
+                {item.description ? (
+                  <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-muted">{item.description}</p>
                 ) : null}
               </div>
             </article>

@@ -58,7 +58,7 @@ export function ClientMarquee() {
           <span className="h-1.5 w-1.5 rounded-full bg-primary" />
           <span className="h-1.5 w-1.5 rounded-full bg-primary" />
         </p>
-        <h2 id="clients-title" className={sectionTitleClass}>
+        <h2 id="clients-title" className={`${sectionTitleClass} clients-headline`}>
           {clientsHeadline.companiesLead}
           <Accent className="mx-1 text-4xl font-black sm:text-6xl">{clientCompaniesCount}</Accent>
           {clientsHeadline.companiesUnit}

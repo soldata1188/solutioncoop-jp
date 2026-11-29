@@ -34,7 +34,7 @@ export function AwardsBoard() {
             </div>
             <div className="flex flex-1 flex-col px-4 py-4 text-center">
               <h3 className="text-base font-bold leading-snug text-ink sm:text-lg">{item.title}</h3>
-              {item.caption ? <p className="mt-2 text-sm leading-relaxed text-muted">{item.caption}</p> : null}
+              {item.caption ? <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-muted">{item.caption}</p> : null}
             </div>
           </article>
         </li>

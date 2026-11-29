@@ -94,7 +94,7 @@ export function CasesBoard() {
                   <p className="mt-1 text-sm font-bold leading-snug text-primary-dark">{item.sub}</p>
                 ) : null}
                 {item.description ? (
-                  <p className="mt-2 text-sm leading-relaxed text-muted">{item.description}</p>
+                  <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-muted">{item.description}</p>
                 ) : null}
               </div>
             </article>

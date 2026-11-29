@@ -2,8 +2,6 @@ import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
-import { MobileCallBar } from "@/components/MobileCallBar";
-import { BarRoute } from "@/components/BarRoute";
 import { JsonLd } from "@/components/JsonLd";
 import { RevealOnScroll } from "@/components/RevealOnScroll";
 import { SITE_URL, org, organizationJsonLd } from "@/lib/site";
@@ -32,7 +30,6 @@ export const viewport: Viewport = {
   themeColor: "#1e7f46",
   width: "device-width",
   initialScale: 1,
-  // iPhone のホームバー等の領域まで描画し、固定バーは env(safe-area-inset-bottom) で余白を確保
   viewportFit: "cover",
 };
 
@@ -55,9 +52,6 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           {children}
         </main>
         <Footer />
-        <BarRoute>
-          <MobileCallBar />
-        </BarRoute>
         <JsonLd data={organizationJsonLd} />
         <RevealOnScroll />
       </body>

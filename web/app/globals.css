@@ -435,9 +435,9 @@ summary::-webkit-details-marker {
   }
 }
 
-/* 緑の動く背景。default はフッター（明るい緑のまま）。
-   ヒーローだけ .green-field-calm。最も明るい端は #1E7F46、暗い端は #12512E。
-   アクセント文字は #FFF478。 */
+/* 緑の動く背景。default は以前の明るい緑。
+   ヒーローだけ .green-field-calm。最も明るい端は #1E7F46、暗い端は #176B3A。
+   #1E7F46 より明るい緑は置かない。アクセント文字は #FFF478。 */
 .green-field {
   background-color: #1e7f46;
   background-image: linear-gradient(
@@ -453,53 +453,52 @@ summary::-webkit-details-marker {
   animation: hero-gradient-pan 16s ease-in-out infinite;
 }
 .green-field-calm {
-  background-color: #17663a;
+  background-color: #176b3a;
   background-image: linear-gradient(
     115deg,
     #1e7f46 0%,
-    #17663a 32%,
-    #145834 62%,
-    #12512e 100%
+    #1a7540 48%,
+    #176b3a 100%
   );
 }
 .green-field-calm .hero-grid {
   background-image:
-    linear-gradient(to right, rgb(255 255 255 / 0.08) 1px, transparent 1px),
-    linear-gradient(to bottom, rgb(255 255 255 / 0.08) 1px, transparent 1px);
+    linear-gradient(to right, rgb(255 255 255 / 0.1) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(255 255 255 / 0.1) 1px, transparent 1px);
 }
-.green-field-calm .hero-circle-a { opacity: 0.2; }
-.green-field-calm .hero-circle-b { opacity: 0.13; }
-.green-field-calm .hero-circle-c { opacity: 0.22; }
+.green-field-calm .hero-circle-a { opacity: 0.24; }
+.green-field-calm .hero-circle-b { opacity: 0.16; }
+.green-field-calm .hero-circle-c { opacity: 0.26; }
 .green-field-calm .hero-circle-d {
-  background: #3e6e52;
-  opacity: 0.2;
+  background: #4a8a62;
+  opacity: 0.24;
 }
-.green-field-calm .hero-circle-e { opacity: 0.11; }
+.green-field-calm .hero-circle-e { opacity: 0.14; }
 .green-field-calm .hero-round-a {
-  border-color: #3e6e52;
-  opacity: 0.22;
+  border-color: #4a8a62;
+  opacity: 0.26;
 }
 .green-field-calm .hero-round-b {
-  background: #3e6e52;
-  opacity: 0.18;
+  background: #4a8a62;
+  opacity: 0.22;
 }
-.green-field-calm .hero-round-c { opacity: 0.18; }
-.green-field-calm .hero-hex-a { opacity: 0.18; }
+.green-field-calm .hero-round-c { opacity: 0.22; }
+.green-field-calm .hero-hex-a { opacity: 0.22; }
 .green-field-calm .hero-hex-b {
-  color: #3e6e52;
-  opacity: 0.18;
+  color: #4a8a62;
+  opacity: 0.22;
 }
 .green-field-calm .hero-sweep {
   background-image: linear-gradient(
     105deg,
     transparent 0%,
     transparent 38%,
-    rgb(255 255 255 / 0.16) 50%,
+    rgb(255 255 255 / 0.2) 50%,
     transparent 62%,
     transparent 100%
   );
 }
-.green-field-calm .hero-wave { opacity: 0.16; }
+.green-field-calm .hero-wave { opacity: 0.2; }
 .hero-grid {
   background-image:
     linear-gradient(to right, rgb(255 255 255 / 0.14) 1px, transparent 1px),

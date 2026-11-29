@@ -3,7 +3,7 @@ import { IconChartDown, IconDocuments, IconGlobe, IconHandshake } from "@/compon
 import { HomeHero } from "@/components/HomeHero";
 import { Accent, Section, TabCard, sectionTitleClass } from "@/components/ui";
 import { ConsultDesk } from "@/components/ConsultDesk";
-import { consultMessengerHref } from "@/lib/site";
+import { consultMessengerHref, fullAddress } from "@/lib/site";
 import { StatsStrip } from "@/components/StatsStrip";
 import { NewsBoard } from "@/components/NewsBoard";
 import { CasesBoard } from "@/components/CasesBoard";
@@ -54,7 +54,7 @@ export default function Home() {
       <StatsStrip />
 
       {/* 事例（未確定のため要確認枠のみ）。見出しと tag は ebf987b^ の原文。番号タブとメニュー項目は足さない。 */}
-      <section aria-labelledby="cases" className="bg-pale">
+      <section aria-labelledby="cases" className="bg-strip">
         <div className="mx-auto max-w-[932px] px-4 py-14 md:py-[72px]">
           <div className="text-center">
             <h2 id="cases" className={sectionTitleClass}>
@@ -101,7 +101,7 @@ export default function Home() {
 
       <ClientMarquee />
 
-      <section aria-labelledby="awards" className="bg-pale">
+      <section aria-labelledby="awards" className="bg-strip">
         <div className="mx-auto max-w-[932px] px-4 py-14 md:py-[72px]">
           <div className="text-center">
             <h2 id="awards" className={sectionTitleClass}>
@@ -130,7 +130,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section aria-labelledby="news" className="bg-pale">
+      <section aria-labelledby="news" className="bg-strip">
         <div className="mx-auto max-w-[932px] px-4 py-14 md:py-[72px]">
           <div className="text-center">
             <p lang="en" className="mb-3 flex items-center justify-center gap-3 text-sm font-bold tracking-[0.28em] text-primary">
@@ -153,12 +153,32 @@ export default function Home() {
       <Section
         id="contact"
         title="お問い合わせ"
-        tone="pale"
+        tone="white"
         width="wide"
         lead="外国人材の受入れや育成就労制度について、お電話、メール、またはLINEにてご相談いただけます。"
       >
         <ContactMethods />
       </Section>
+
+      <section aria-labelledby="access" className="bg-strip">
+        <div className="mx-auto max-w-[932px] px-4 py-14 md:py-[72px]">
+          <div className="text-center">
+            <h2 id="access" className={sectionTitleClass}>
+              アクセス
+            </h2>
+          </div>
+          <div className="mt-8 h-[300px] md:h-[450px]">
+            <iframe
+              src={`https://maps.google.com/maps?q=${encodeURIComponent(fullAddress)}&hl=ja&z=16&output=embed`}
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+              title="ソリューション協同組合の地図"
+              allowFullScreen
+              className="h-full w-full border-0"
+            />
+          </div>
+        </div>
+      </section>
     </>
   );
 }

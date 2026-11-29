@@ -1,5 +1,4 @@
-import { clientCompaniesCount, clientPeopleCount, clientStripSubline, clientsHeadline, clientRowOne, clientRowTwo, type ClientCard } from "@/lib/clients";
-import { Accent, sectionTitleClass } from "@/components/ui";
+import { clientStripSubline, clientRowOne, clientRowTwo, type ClientCard } from "@/lib/clients";
 
 /** 1列が画面より狭いと、半分だけ動かすループの端が空く。1920px まで埋まるよう同じ列を繰り返す。 */
 const LOOP_COPIES = 2;
@@ -46,30 +45,38 @@ function Row({ items, reverse }: { items: readonly ClientCard[]; reverse?: boole
   );
 }
 
+const MARKED = "優良企業の皆さま";
+
+/** 指定した一節だけ下半分を薄い黄にする。文言は変えない。 */
+function markedPhrase(text: string) {
+  const at = text.indexOf(MARKED);
+  if (at < 0) return text;
+  return (
+    <>
+      {text.slice(0, at)}
+      <span className="phrase-marker whitespace-nowrap">{MARKED}</span>
+      {text.slice(at + MARKED.length)}
+    </>
+  );
+}
+
 /** ホームの受入れ企業名。実習生ブロックの直前に置く。 */
 export function ClientMarquee() {
   return (
     <section aria-labelledby="clients-title" className="overflow-x-hidden bg-white">
       <div className="mx-auto max-w-[932px] px-4 pt-14 text-center md:pt-[72px]">
-        <p aria-hidden="true" className="mb-4 flex items-center justify-center gap-3">
-          <span className="h-1.5 w-1.5 rounded-full bg-primary" />
-          <span className="h-1.5 w-1.5 rounded-full bg-primary" />
-          <span className="h-1.5 w-1.5 rounded-full bg-primary" />
-          <span className="h-1.5 w-1.5 rounded-full bg-primary" />
-          <span className="h-1.5 w-1.5 rounded-full bg-primary" />
-        </p>
-        <h2 id="clients-title" className={`${sectionTitleClass} clients-headline`}>
-          {clientsHeadline.companiesLead}
-          <Accent className="mx-1 text-4xl font-black sm:text-6xl">{clientCompaniesCount}</Accent>
-          {clientsHeadline.companiesUnit}
-          {clientsHeadline.peopleLead}
-          <Accent className="mx-1 text-4xl font-black sm:text-6xl">{clientPeopleCount}</Accent>
-          {clientsHeadline.peopleUnit}
-        </h2>
-        <p className="mx-auto mt-3 max-w-[40rem] text-center text-[15px] leading-relaxed text-body sm:text-base">
-          <span className="inline-block">{clientStripSubline.slice(0, clientStripSubline.indexOf("、") + 1)}</span>
+        <img
+          src="/images/partner-icon.svg"
+          alt=""
+          width={120}
+          height={120}
+          aria-hidden="true"
+          className="mx-auto mb-3 h-24 w-24 md:h-[120px] md:w-[120px]"
+        />
+        <h2 id="clients-title" className="mx-auto max-w-[40rem] text-balance text-xl font-bold leading-relaxed text-ink [word-break:auto-phrase] md:text-2xl">
+          <span className="inline-block">{markedPhrase(clientStripSubline.slice(0, clientStripSubline.indexOf("、") + 1))}</span>
           <span className="inline-block">{clientStripSubline.slice(clientStripSubline.indexOf("、") + 1)}</span>
-        </p>
+        </h2>
       </div>
       <div className="client-marquee mt-8 space-y-5 pb-14 outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary md:space-y-6 md:pb-[72px]" tabIndex={0}>
         <Row items={clientRowOne} />

@@ -22,6 +22,8 @@
   --color-cta-text: #6b5a00;
   --color-cta-tint: #fffbd1;
   --color-pale: #eef8f1;
+  /* ヒーロー直下の帯と同じ薄いグレー。節の地色だけに使う。 */
+  --color-strip: #f7f8f7;
   /* LINE公式アカウントへのボタン。#06C755 地に #222 文字（7.05:1）。白文字は 2.26:1 のため使用しません。hover は #2BD06B（#222 で 7.83:1） */
   --color-linegreen: #06c755;
   --color-linegreen-hover: #2bd06b;
@@ -57,14 +59,8 @@
   box-decoration-break: clone;
 }
 
-/* 取引企業数の大きい数字。マーカーは各行の下側だけ。隣の行の文字には被せない。 */
-.clients-headline {
-  line-height: 1.45;
-}
-.clients-headline .accent {
-  margin-block: 0;
-  padding: 0;
-  line-height: 1.5;
+/* 見出しの一部だけ、文字色はそのまま下半分に薄い黄。 */
+.phrase-marker {
   background: linear-gradient(transparent 60%, var(--color-cta-tint) 60%);
   -webkit-box-decoration-break: clone;
   box-decoration-break: clone;
@@ -409,8 +405,8 @@ summary::-webkit-details-marker {
   ul.list-disc li,
   main section.mb-8,
   main section.mb-8 :is(h2, p, li, div, span),
-  main section.border-l.bg-pale,
-  main section.border-l.bg-pale :is(h2, p, div, span) {
+  main section.border-l.bg-strip,
+  main section.border-l.bg-strip :is(h2, p, div, span) {
     text-align: left;
   }
 }

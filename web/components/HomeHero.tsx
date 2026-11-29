@@ -131,7 +131,7 @@ export function HomeHero() {
         </div>
       </section>
 
-      <section aria-label="お問い合わせ" className="bg-[#F7F8F7]">
+      <section aria-label="お問い合わせ" className="bg-strip">
         <div className="mx-auto grid w-full max-w-xl grid-cols-1 gap-3 px-4 py-5 sm:grid-cols-2 sm:py-6">
           <Link
             href={CONTACT_HREF}

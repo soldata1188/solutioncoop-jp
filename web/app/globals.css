@@ -435,50 +435,152 @@ summary::-webkit-details-marker {
   }
 }
 
-/* トップのヒーロー。深い緑から紺。模様は細く、薄い。 */
+/* トップのヒーロー。ブランド緑 #1E7F46 から明るいティール、空の青へ。
+   文字の下は暗いラジアルで、白文字と #FFD95A が AA を保つ。 */
 .hero-banner {
-  background-color: #0f3b2e;
-  background-image: linear-gradient(118deg, #0f3b2e 0%, #16483c 46%, #12304a 100%);
+  background-color: #1e7f46;
+  background-image: linear-gradient(
+    115deg,
+    #1e7f46 0%,
+    #12a38a 24%,
+    #1bb4c4 50%,
+    #3aa0d8 76%,
+    #14967a 100%
+  );
   background-size: 180% 180%;
   background-position: 0% 40%;
-  animation: hero-gradient-pan 36s ease-in-out infinite;
+  animation: hero-gradient-pan 16s ease-in-out infinite;
 }
 .hero-grid {
   background-image:
-    linear-gradient(to right, rgb(255 255 255 / 0.09) 1px, transparent 1px),
-    linear-gradient(to bottom, rgb(255 255 255 / 0.09) 1px, transparent 1px);
-  background-size: 32px 32px;
+    linear-gradient(to right, rgb(255 255 255 / 0.14) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(255 255 255 / 0.14) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+.hero-scrim {
+  background: radial-gradient(
+    ellipse 150% 128% at 50% 42%,
+    rgb(4 46 40 / 0.58) 0%,
+    rgb(5 54 46 / 0.56) 62%,
+    rgb(10 90 78 / 0.1) 84%,
+    transparent 100%
+  );
+}
+@media (min-width: 768px) {
+  .hero-scrim {
+    background: radial-gradient(
+      ellipse 56% 120% at 50% 46%,
+      rgb(4 46 40 / 0.58) 0%,
+      rgb(5 54 46 / 0.55) 78%,
+      transparent 100%
+    );
+  }
+}
+.hero-shape {
+  position: absolute;
+  display: block;
+  border-radius: 9999px;
+}
+.hero-shape-a {
+  top: -2.75rem;
+  left: 5%;
+  width: 9.5rem;
+  height: 9.5rem;
+  border: 2px solid rgb(255 255 255 / 0.78);
+  animation: hero-drift-a 18s ease-in-out infinite;
+}
+.hero-shape-b {
+  right: 6%;
+  bottom: 0.85rem;
+  width: 5.75rem;
+  height: 5.75rem;
+  border: 1.5px solid rgb(186 255 236 / 0.9);
+  background: rgb(255 255 255 / 0.14);
+  animation: hero-drift-b 16s ease-in-out infinite;
+}
+.hero-shape-c {
+  top: 0.85rem;
+  right: 22%;
+  width: 2.6rem;
+  height: 2.6rem;
+  border: 2px solid rgb(255 217 90 / 0.95);
+  animation: hero-drift-c 14s ease-in-out infinite;
+}
+.hero-sweep {
+  background-image: linear-gradient(
+    105deg,
+    transparent 0%,
+    transparent 38%,
+    rgb(255 255 255 / 0.32) 50%,
+    transparent 62%,
+    transparent 100%
+  );
+  background-repeat: no-repeat;
+  background-size: 220% 100%;
+  animation: hero-sweep 15s linear infinite;
 }
 .hero-wave {
-  opacity: 0.1;
-  animation: hero-wave-drift 28s linear infinite;
+  opacity: 0.28;
+  animation: hero-wave-drift 18s linear infinite;
 }
-.hero-rise {
-  animation: hero-rise 620ms ease both;
+.hero-in {
+  animation: hero-rise 640ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
-.hero-rise-2 {
-  animation-delay: 140ms;
+.hero-in-2 { animation-delay: 90ms; }
+.hero-in-3 { animation-delay: 180ms; }
+.hero-in-4 { animation-delay: 290ms; }
+.hero-in-5 { animation-delay: 400ms; }
+.hero-accent {
+  color: #ffd95a;
+  background-image: linear-gradient(transparent 64%, rgb(255 243 176 / 0.96) 64%);
+  background-repeat: no-repeat;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
 }
-.hero-rise-3 {
-  animation-delay: 260ms;
+.hero-stat {
+  color: #ffd95a;
+  font-variant-numeric: tabular-nums;
+}
+.hero-count {
+  display: inline-block;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
 }
 @keyframes hero-gradient-pan {
   0%,
-  100% { background-position: 0% 40%; }
-  50% { background-position: 100% 60%; }
+  100% { background-position: 0% 30%; }
+  50% { background-position: 100% 70%; }
 }
 @keyframes hero-wave-drift {
   from { transform: translate3d(0, 0, 0); }
   to { transform: translate3d(-50%, 0, 0); }
 }
+@keyframes hero-drift-a {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(32px, 20px, 0); }
+}
+@keyframes hero-drift-b {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(-26px, -18px, 0); }
+}
+@keyframes hero-drift-c {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(18px, 24px, 0); }
+}
+@keyframes hero-sweep {
+  from { background-position: 140% 0; }
+  to { background-position: -140% 0; }
+}
 @keyframes hero-rise {
-  from { opacity: 0; transform: translate3d(0, 10px, 0); }
+  from { opacity: 0; transform: translate3d(0, 12px, 0); }
   to { opacity: 1; transform: translate3d(0, 0, 0); }
 }
 @media (prefers-reduced-motion: reduce) {
   .hero-banner,
   .hero-wave,
-  .hero-rise {
+  .hero-shape,
+  .hero-sweep,
+  .hero-in {
     animation: none;
   }
 }

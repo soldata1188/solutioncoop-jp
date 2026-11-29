@@ -1,5 +1,8 @@
+"use client";
+
 import Link from "next/link";
-import { Chunks } from "@/components/KeepWords";
+import { useEffect, useRef, useState } from "react";
+import { Chunks, NoBreak } from "@/components/KeepWords";
 import { achievements, CONTACT_HREF } from "@/lib/site";
 
 function achievement(label: string) {
@@ -10,40 +13,97 @@ const clientStat = achievement("受入れ企業数");
 const termStat = achievement("技能実習生受入れ実績");
 const awardStat = achievement("大阪府知事表彰");
 
+/** 表示中の数字。HTML の初期値は最終値。動きは画面に入ってから。 */
+function CountUp({ value }: { value: number }) {
+  const [shown, setShown] = useState(value);
+  const ref = useRef<HTMLSpanElement>(null);
+
+  useEffect(() => {
+    const node = ref.current;
+    if (!node) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let frame = 0;
+    let started = false;
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry?.isIntersecting || started) return;
+      started = true;
+      observer.disconnect();
+      const duration = 1000;
+      const start = performance.now();
+      const tick = (now: number) => {
+        const t = Math.min(1, (now - start) / duration);
+        const eased = 1 - (1 - t) ** 3;
+        setShown(Math.round(eased * value));
+        if (t < 1) frame = requestAnimationFrame(tick);
+      };
+      setShown(0);
+      frame = requestAnimationFrame(tick);
+    }, { threshold: 0.5 });
+    observer.observe(node);
+    return () => {
+      observer.disconnect();
+      cancelAnimationFrame(frame);
+    };
+  }, [value]);
+
+  const width = String(value).length >= 2 ? "min-w-[2ch]" : "min-w-[1ch]";
+  return (
+    <span ref={ref} data-count={value} className={`hero-count ${width}`}>
+      {shown}
+    </span>
+  );
+}
+
 /**
- * トップのヒーロー。背景は深い緑から紺へのグラデーション。
+ * トップのヒーロー。ブランド緑から明るいティール、空の青へ。
  * 数字は site.ts に既にある確認済みの表記だけを出す。
  * CTA はバナーの外、直下の明るい帯に置く。
  */
 export function HomeHero() {
   const indicators = [
-    clientStat ? { value: `${clientStat.count}${clientStat.unit ?? ""}`, label: clientStat.label } : null,
-    termStat ? { value: `${termStat.count}${termStat.unit ?? ""}`, label: termStat.label } : null,
+    clientStat ? { count: clientStat.count, prefix: "", unit: clientStat.unit ?? "", label: clientStat.label } : null,
+    termStat ? { count: termStat.count, prefix: "", unit: termStat.unit ?? "", label: termStat.label } : null,
     awardStat
-      ? { value: `${awardStat.prefix ?? ""}${awardStat.count}${awardStat.unit ?? ""}`, label: awardStat.label }
+      ? { count: awardStat.count, prefix: awardStat.prefix ?? "", unit: awardStat.unit ?? "", label: awardStat.label }
       : null,
-  ].filter((item): item is { value: string; label: string } => item !== null);
+  ].filter((item): item is { count: number; prefix: string; unit: string; label: string } => item !== null);
 
   return (
     <>
       <section data-hero className="hero-banner relative overflow-hidden text-white">
         <div aria-hidden="true" className="hero-grid pointer-events-none absolute inset-0" />
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0">
+          <span className="hero-shape hero-shape-a" />
+          <span className="hero-shape hero-shape-b" />
+          <span className="hero-shape hero-shape-c" />
+          <span className="hero-sweep absolute inset-0" />
+        </div>
         <svg aria-hidden="true" className="hero-wave pointer-events-none absolute inset-x-0 bottom-0 h-14 w-[200%]" viewBox="0 0 2880 80" preserveAspectRatio="none">
           <path d="M0 48 C 180 16 360 16 540 48 S 900 80 1080 48 S 1440 16 1440 48" fill="none" stroke="white" strokeWidth="1" />
           <path d="M1440 48 C 1620 16 1800 16 1980 48 S 2340 80 2520 48 S 2880 16 2880 48" fill="none" stroke="white" strokeWidth="1" />
         </svg>
+        <div aria-hidden="true" className="hero-scrim pointer-events-none absolute inset-0" />
 
         <div className="relative z-10 mx-auto flex w-full max-w-[40rem] flex-col items-center px-4 py-9 text-center sm:py-11 md:py-12">
-          <h1 className="hero-rise w-full">
-            <span className="block text-[11px] font-bold leading-none tracking-[0.16em] text-white/80 sm:text-sm sm:tracking-[0.2em]">
+          <h1 className="w-full">
+            <span className="hero-in block text-[11px] font-bold leading-none tracking-[0.16em] text-white/80 sm:text-sm sm:tracking-[0.2em]">
               <Chunks parts={["技能実習生・", "育成就労・", "特定技能、"]} />
             </span>
             <span className="mt-4 block text-[1.7rem] font-black leading-[1.35] tracking-tight text-white sm:mt-5 sm:text-4xl sm:leading-[1.25] md:text-[2.75rem]">
-              <Chunks parts={["外国人採用を", "適正な監理で支えます。"]} />
+              <span className="hero-in hero-in-2 inline-block">
+                <NoBreak>外国人採用を</NoBreak>
+              </span>
+              <wbr />
+              <span className="hero-in hero-in-3 inline-block">
+                <NoBreak>
+                  <span className="hero-accent">適正な監理</span>
+                  で支えます。
+                </NoBreak>
+              </span>
             </span>
           </h1>
 
-          <p className="hero-rise hero-rise-2 mt-5 max-w-[32rem] text-sm font-medium leading-[1.9] text-white/95 sm:mt-6 sm:text-base">
+          <p className="hero-in hero-in-4 mt-5 max-w-[32rem] text-sm font-medium leading-[1.9] text-white/95 sm:mt-6 sm:text-base">
             <span className="block">
               <span className="inline-block">実習生の受入れから</span>
               <span className="inline-block">育成就労・特定技能への移行まで、</span>
@@ -55,10 +115,14 @@ export function HomeHero() {
             </span>
           </p>
 
-          <ul className="hero-rise hero-rise-3 mt-6 flex max-w-full flex-wrap items-center justify-center gap-x-5 gap-y-2 sm:mt-7">
+          <ul className="hero-in hero-in-5 mt-6 flex max-w-full flex-wrap items-center justify-center gap-x-5 gap-y-3 sm:mt-7">
             {indicators.map((item) => (
               <li key={item.label} className="inline-flex items-baseline gap-1.5 whitespace-nowrap text-white/90">
-                <span className="text-sm font-bold tracking-normal text-white sm:text-base">{item.value}</span>
+                <span className="hero-stat text-[1.65rem] font-black leading-none tracking-normal sm:text-[2rem]">
+                  {item.prefix}
+                  <CountUp value={item.count} />
+                  {item.unit}
+                </span>
                 <span className="text-xs font-medium">{item.label}</span>
               </li>
             ))}

@@ -17,21 +17,36 @@ function markedPhrase(text: string) {
   );
 }
 
+/** 「として」の途中で改行しない。文字は足さない。 */
+function partnerLine(text: string) {
+  const glue = "パートナーとして";
+  const at = text.indexOf(glue);
+  if (at < 0) return text;
+  return (
+    <>
+      {text.slice(0, at)}
+      <span className="whitespace-nowrap">{glue}</span>
+      {text.slice(at + glue.length)}
+    </>
+  );
+}
+
 function CompanyTile({ item }: { item: ClientCard }) {
   return (
-    <li className="flex min-h-24 flex-col items-center justify-center rounded-site border border-line bg-white px-3 py-3 text-center">
+    <li className="flex h-[72px] items-center justify-center rounded-site border border-line bg-white px-2">
       {item.logoSrc ? (
         <img
           src={item.logoSrc}
-          alt=""
+          alt={item.name}
           width={item.logoWidth}
           height={item.logoHeight}
           loading="lazy"
           decoding="async"
-          className="h-10 w-auto max-w-full object-contain"
+          className="h-10 w-auto max-w-[120px] object-contain"
         />
-      ) : null}
-      <p className="mt-2 text-xs font-medium leading-snug text-ink">{item.name}</p>
+      ) : (
+        <p className="truncate text-xs font-medium leading-snug text-ink">{item.name}</p>
+      )}
     </li>
   );
 }
@@ -47,11 +62,12 @@ export function ClientMarquee() {
           width={120}
           height={120}
           aria-hidden="true"
+          loading="lazy"
           className="mx-auto mb-3 h-24 w-24 md:h-[120px] md:w-[120px]"
         />
-        <h2 id="clients-title" className="mx-auto max-w-[40rem] text-balance text-xl font-bold leading-relaxed text-ink [word-break:auto-phrase] md:text-2xl">
-          <span className="inline-block">{markedPhrase(clientStripSubline.slice(0, clientStripSubline.indexOf("、") + 1))}</span>
-          <span className="inline-block">{clientStripSubline.slice(clientStripSubline.indexOf("、") + 1)}</span>
+        <h2 id="clients-title" className="mx-auto max-w-[40rem] text-xl font-bold leading-relaxed text-ink [word-break:auto-phrase] md:text-2xl">
+          <span className="block">{markedPhrase(clientStripSubline.slice(0, clientStripSubline.indexOf("、") + 1))}</span>
+          <span className="block text-balance">{partnerLine(clientStripSubline.slice(clientStripSubline.indexOf("、") + 1))}</span>
         </h2>
       </div>
       <ul className="mx-auto mt-8 grid max-w-[932px] grid-cols-2 gap-3 px-4 pb-14 sm:grid-cols-3 md:grid-cols-4 md:pb-[72px]">

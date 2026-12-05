@@ -19,8 +19,8 @@ function AwardPhoto({ item }: { item: AwardCard }) {
 function AwardCopy({ item, heading }: { item: AwardCard; heading: "h3" | "p" }) {
   const Title = heading;
   return (
-    <div className="flex flex-1 flex-col px-4 py-4 text-center">
-      {item.label ? <p className="text-sm font-bold leading-snug text-primary-dark">{item.label}</p> : null}
+    <div className="px-4 py-4 text-center">
+      {item.label ? <p className="text-xs font-medium leading-snug text-primary-dark">{item.label}</p> : null}
       {item.title ? <Title className={`${item.label ? "mt-1" : ""} text-base font-bold leading-snug text-ink sm:text-lg`}>{item.title}</Title> : null}
       {item.caption ? <p className={`${item.title || item.label ? "mt-2" : ""} text-sm leading-relaxed text-muted`}>{item.caption}</p> : null}
     </div>
@@ -33,7 +33,7 @@ export function AwardsBoard() {
   return (
     <div className="grid items-start gap-4 md:grid-cols-5">
       {main ? (
-        <article className="flex h-full flex-col overflow-hidden rounded-site border border-line bg-white shadow-card md:col-span-3">
+        <article className="overflow-hidden rounded-site border border-line bg-white shadow-card md:col-span-3">
           <div className="aspect-[4/3]">
             <AwardPhoto item={main} />
           </div>
@@ -41,7 +41,7 @@ export function AwardsBoard() {
         </article>
       ) : null}
       {secondary ? (
-        <article className="flex h-full flex-col overflow-hidden rounded-site border border-line bg-white shadow-card md:col-span-2">
+        <article className="overflow-hidden rounded-site border border-line bg-white shadow-card md:col-span-2">
           <div className="aspect-[4/3]">
             <AwardPhoto item={secondary} />
           </div>

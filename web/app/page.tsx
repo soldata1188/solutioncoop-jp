@@ -147,7 +147,7 @@ export default function Home() {
         <ContactMethods />
       </Section>
 
-      <section aria-labelledby="for-workers" className="bg-white">
+      <section id="for-workers" aria-labelledby="for-workers-heading" className="border-t border-line bg-white">
         <div className="mx-auto max-w-[932px] px-4 py-14 md:py-[72px]">
           <ConsultDesk
             lineQr=""

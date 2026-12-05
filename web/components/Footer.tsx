@@ -49,7 +49,7 @@ export function Footer() {
         <p className="mt-1">
           © {org.name}
           <span aria-hidden="true" className="mx-1.5">·</span>
-          <Link href="/privacy" prefetch={false} className={`text-xs font-medium ${textLink}`}>
+          <Link href="/privacy" prefetch={false} className={`inline-flex min-h-11 items-center text-xs font-medium ${textLink}`}>
             個人情報保護方針
           </Link>
         </p>

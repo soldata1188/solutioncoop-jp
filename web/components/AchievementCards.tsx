@@ -1,11 +1,37 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { achievements, achievementsHeading } from "@/lib/site";
 import { Accent, sectionTitleClass } from "@/components/ui";
 
 /** ホームに出すのは先頭3枚。後ろの3枚は site.ts に残し、ここでは描かない。 */
 const homeAchievements = achievements.slice(0, 3);
+
+/** 折り返しで「多く」が行頭に残らないよう、直前の語と一体にする。文字は足さない。 */
+function keepPhrase(text: string) {
+  const glue = ["人材が多く在籍しています。", "高く、多くの"];
+  const nodes: ReactNode[] = [];
+  let rest = text;
+  let key = 0;
+  while (rest.length > 0) {
+    const hit = glue
+      .map((phrase) => ({ phrase, at: rest.indexOf(phrase) }))
+      .filter((item) => item.at >= 0)
+      .sort((a, b) => a.at - b.at)[0];
+    if (!hit) {
+      nodes.push(rest);
+      break;
+    }
+    if (hit.at > 0) nodes.push(rest.slice(0, hit.at));
+    nodes.push(
+      <span key={key++} className="whitespace-nowrap">
+        {hit.phrase}
+      </span>,
+    );
+    rest = rest.slice(hit.at + hit.phrase.length);
+  }
+  return nodes;
+}
 
 /**
  * ホームの実績3枚。文言は最終値のまま描き、動きを減らす設定では数えない。
@@ -80,32 +106,28 @@ export function AchievementCards() {
           })}
         </h2>
       </div>
-      <ul ref={rootRef} className="grid grid-cols-1 items-stretch gap-4 sm:grid-cols-3">
+      <ul ref={rootRef} className="grid grid-cols-1 gap-2 sm:grid-cols-3 sm:gap-4">
         {homeAchievements.map((item, i) => (
-          <li key={item.label} className="flex h-full flex-col items-center rounded-site border border-line bg-white px-4 py-6 text-center">
-            <span className="inline-flex max-w-full items-center justify-center rounded-control bg-primary-dark px-4 py-1.5 text-sm font-bold leading-snug text-white">
+          <li key={item.label} className="grid grid-cols-[4.75rem_1fr] items-center gap-x-3 rounded-site border border-line bg-white px-3 py-2 sm:flex sm:flex-col sm:items-center sm:px-3 sm:py-3">
+            <span className="col-start-2 row-start-1 flex h-8 w-fit items-center whitespace-nowrap rounded-control bg-primary-dark px-3 text-xs font-bold leading-none text-white sm:col-auto sm:mx-auto">
               {item.label}
             </span>
-            <p className="mt-6 flex items-end justify-center text-primary-dark">
+            <p data-stat-number className="col-start-1 row-start-1 row-span-2 flex items-end justify-center text-primary-dark sm:row-auto sm:mt-2">
               {item.prefix ? <span className="mb-1 text-xl font-bold sm:text-2xl">{item.prefix}</span> : null}
-              <span className="text-6xl font-bold leading-none tabular-nums sm:text-7xl" style={{ minWidth: `${String(item.count).length}ch` }}>
+              <span className="text-[30px] font-bold leading-none tabular-nums sm:text-7xl" style={{ minWidth: `${String(item.count).length}ch` }}>
                 {live ? nums[i] : item.count}
               </span>
-              {item.unit ? <span className="mb-1 ml-0.5 text-base font-bold sm:text-lg">{item.unit}</span> : null}
+              {item.unit ? <span className="mb-0.5 ml-0.5 text-xs font-bold sm:mb-1 sm:text-lg">{item.unit}</span> : null}
             </p>
             {item.description && item.description.length > 0 ? (
-              <p className="mt-4 max-w-full text-center text-sm leading-relaxed text-muted">
-                {item.description.map((line, index) => (
-                  <span key={line}>
-                    {index > 0 ? <br /> : null}
-                    {line}
-                  </span>
-                ))}
+              <p className="col-start-2 row-start-2 text-balance text-xs leading-relaxed text-muted sm:mt-2 sm:text-center">
+                {keepPhrase(item.description.join(""))}
               </p>
             ) : null}
           </li>
         ))}
       </ul>
+      <p className="mt-4 text-center text-xs leading-relaxed text-muted">※令和8年3月31日時点、当組合調べ</p>
     </div>
   );
 }

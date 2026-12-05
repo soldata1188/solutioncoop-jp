@@ -108,7 +108,7 @@ export default function Home() {
               表彰・受賞実績
             </h2>
             <p className="mx-auto mt-4 max-w-[580px] text-sm leading-relaxed text-muted md:text-[15px]">
-              地域社会への貢献が評価され、いただいた表彰をご紹介します。
+              いただいた表彰をご紹介します。
             </p>
           </div>
           <div className="mt-8">
@@ -117,20 +117,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section aria-labelledby="for-workers" className="bg-white">
-        <div className="mx-auto max-w-[932px] px-4 py-14 md:py-[72px]">
-          <ConsultDesk
-            lineQr=""
-            messengerQr=""
-            messengerHref={consultMessengerHref()}
-            headingLevel="h2"
-            showQr={false}
-            columns="sm"
-          />
-        </div>
-      </section>
-
-      <section aria-labelledby="news" className="bg-strip">
+      <section aria-labelledby="news" className="bg-white">
         <div className="mx-auto max-w-[932px] px-4 py-14 md:py-[72px]">
           <div className="text-center">
             <p lang="en" className="mb-3 flex items-center justify-center gap-3 text-sm font-bold tracking-[0.28em] text-primary-dark">
@@ -153,12 +140,25 @@ export default function Home() {
       <Section
         id="contact"
         title="お問い合わせ"
-        tone="white"
+        tone="pale"
         width="wide"
         lead="外国人材の受入れや育成就労制度について、お電話、メール、またはLINEにてご相談いただけます。"
       >
         <ContactMethods />
       </Section>
+
+      <section id="for-workers" aria-labelledby="for-workers-heading" className="border-t border-line bg-white">
+        <div className="mx-auto max-w-[932px] px-4 py-14 md:py-[72px]">
+          <ConsultDesk
+            lineQr=""
+            messengerQr=""
+            messengerHref={consultMessengerHref()}
+            headingLevel="h2"
+            showQr={false}
+            columns="sm"
+          />
+        </div>
+      </section>
 
       <section aria-labelledby="access" className="bg-strip">
         <div className="mx-auto max-w-[932px] px-4 py-14 md:py-[72px]">

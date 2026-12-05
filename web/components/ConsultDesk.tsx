@@ -26,10 +26,10 @@ function FacebookIcon() {
   );
 }
 
-function LineMark() {
+function ChannelIcon({ tone, children }: { tone: string; children: ReactNode }) {
   return (
-    <span aria-hidden="true" className="flex h-14 w-14 items-center justify-center rounded-site bg-linegreen text-sm font-bold text-ink">
-      LINE
+    <span aria-hidden="true" className={`flex size-14 shrink-0 items-center justify-center rounded-full ${tone}`}>
+      {children}
     </span>
   );
 }
@@ -82,10 +82,16 @@ export function ConsultDesk({
         {CONSULT_CLAIMS.pillJa} / {CONSULT_CLAIMS.pillEn}
       </p>
 
-      <Heading id={headingLevel === "h2" ? "for-workers" : undefined} className={`mt-6 ${sectionTitleClass}`}>
-        <span className="inline-block whitespace-nowrap md:inline">{CONSULT_CLAIMS.titlePrefix}</span>
-        <br className="md:hidden" />
-        <Accent className="inline-block whitespace-nowrap md:inline">{CONSULT_CLAIMS.titleAccent}</Accent>
+      <Heading id={headingLevel === "h2" ? "for-workers-heading" : undefined} className={`mt-6 ${sectionTitleClass}`}>
+        {headingLevel === "h2" ? (
+          "実習生・外国人材の方へ"
+        ) : (
+          <>
+            <span className="inline-block whitespace-nowrap md:inline">{CONSULT_CLAIMS.titlePrefix}</span>
+            <br className="md:hidden" />
+            <Accent className="inline-block whitespace-nowrap md:inline">{CONSULT_CLAIMS.titleAccent}</Accent>
+          </>
+        )}
       </Heading>
       <p className="mt-3 text-xs font-bold tracking-[0.18em] text-primary-dark md:text-sm">{CONSULT_CLAIMS.hotlineEn}</p>
       <p className="mx-auto mt-5 max-w-[40rem] text-base font-bold leading-relaxed text-ink md:text-lg">{CONSULT_CLAIMS.leadJa}</p>
@@ -101,6 +107,53 @@ export function ConsultDesk({
         ))}
       </ul>
 
+      {!showQr ? (
+        <ul className="mt-8 grid w-full grid-cols-1 gap-3">
+          <li className="flex min-h-[110px] items-center gap-3 rounded-site border border-line bg-white px-3 py-3">
+            <ChannelIcon tone="bg-fb">
+              <FacebookIcon />
+            </ChannelIcon>
+            <div className="min-w-0 flex-1 text-left">
+              <CardHeading className="text-base font-bold leading-snug text-ink">Facebookで相談</CardHeading>
+              {messengerReady ? (
+                <a href={messengerHref} target="_blank" rel="noopener noreferrer" className="mt-2 inline-flex min-h-11 w-full items-center justify-center rounded-control bg-fb px-3 text-sm font-bold text-white no-underline hover:bg-fb-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-dark">
+                  Messengerを開く
+                  <span className="sr-only">（新しいタブで開きます）</span>
+                </a>
+              ) : (
+                <button type="button" disabled aria-disabled="true" className="mt-2 inline-flex min-h-11 w-full cursor-not-allowed items-center justify-center rounded-control bg-fb px-3 text-sm font-bold text-white opacity-60">
+                  Messengerを開く
+                </button>
+              )}
+            </div>
+          </li>
+          <li className="flex min-h-[110px] items-center gap-3 rounded-site border border-line bg-white px-3 py-3">
+            <ChannelIcon tone="bg-linegreen">
+              <span className="text-xs font-bold text-ink">LINE</span>
+            </ChannelIcon>
+            <div className="min-w-0 flex-1 text-left">
+              <CardHeading className="text-base font-bold leading-snug text-ink">LINEで相談</CardHeading>
+              <a href={LINE_URL} target="_blank" rel="noopener noreferrer" className="mt-2 inline-flex min-h-11 w-full items-center justify-center rounded-control bg-linegreen px-3 text-sm font-bold text-ink no-underline hover:bg-linegreen-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-dark">
+                LINE 友だち登録へ
+                <span className="sr-only">（新しいタブで開きます）</span>
+              </a>
+            </div>
+          </li>
+          <li className="flex min-h-[110px] items-center gap-3 rounded-site border border-line bg-white px-3 py-3">
+            <ChannelIcon tone="bg-pale">
+              <PhoneIcon />
+            </ChannelIcon>
+            <div className="min-w-0 flex-1 text-left">
+              <CardHeading className="text-base font-bold leading-snug text-ink">電話で相談</CardHeading>
+              <a href={TEL_HREF} className="mt-2 inline-flex min-h-11 w-full flex-col items-center justify-center rounded-control bg-primary-dark px-3 py-1 text-center text-sm font-bold leading-tight text-white no-underline hover:bg-primary-darker focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-dark">
+                <span>今すぐ発信する</span>
+                <span className="text-xs font-bold">{org.tel}</span>
+              </a>
+            </div>
+          </li>
+        </ul>
+      ) : null}
+      {showQr ? (
       <ul className={`mt-10 grid grid-cols-1 items-stretch gap-4 ${columns === "sm" ? "sm:grid-cols-3" : "lg:grid-cols-3"}`}>
         <li className="card-lift flex h-full flex-col overflow-hidden rounded-site border border-line bg-white text-center">
           <div className="flex h-28 items-center justify-center bg-[#e7f1ff]">
@@ -145,7 +198,9 @@ export function ConsultDesk({
 
         <li className="card-lift flex h-full flex-col overflow-hidden rounded-site border border-line bg-white text-center">
           <div className="flex h-28 items-center justify-center bg-[#e7f9ee]">
-            <LineMark />
+            <span aria-hidden="true" className="flex h-14 w-14 items-center justify-center rounded-site bg-linegreen text-sm font-bold text-ink">
+              LINE
+            </span>
           </div>
           <div className="flex flex-1 flex-col px-5 py-6">
             <CardHeading className="text-xl font-bold text-linegreen-text">LINEで相談</CardHeading>
@@ -188,6 +243,7 @@ export function ConsultDesk({
           </div>
         </li>
       </ul>
+      ) : null}
     </div>
   );
 }

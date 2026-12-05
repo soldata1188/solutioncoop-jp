@@ -81,7 +81,7 @@ export function HomeHero() {
 
         <div className="relative z-10 mx-auto flex w-full max-w-[40rem] flex-col items-center px-4 py-9 text-center sm:py-11 md:py-12">
           <h1 className="w-full">
-            <span className="hero-kicker hero-in block text-[11px] font-bold leading-none tracking-[0.16em] text-white sm:text-sm sm:tracking-[0.2em]">
+            <span className="hero-kicker hero-in block text-xs font-bold leading-none tracking-[0.16em] text-white sm:text-sm sm:tracking-[0.2em]">
               <span>
                 <span className="inline-block whitespace-nowrap">技能実習生・</span>
                 <wbr />
@@ -142,7 +142,7 @@ export function HomeHero() {
               <span className="text-[13px] sm:text-base">
                 <Chunks parts={["受入れを", "検討する"]} />
               </span>
-              <span className="mt-1 text-[11px] font-bold sm:text-xs">無料相談・お問い合わせ</span>
+              <span className="mt-1 text-xs font-bold">無料相談・お問い合わせ</span>
             </span>
             <span aria-hidden="true" className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-sm leading-none sm:text-lg">
               →
@@ -154,7 +154,7 @@ export function HomeHero() {
             className="flex min-h-16 w-full flex-col items-center justify-center rounded-control border border-primary-dark bg-white px-3 py-3 text-center font-bold leading-tight text-primary-dark no-underline transition-colors hover:bg-pale sm:min-h-[4.5rem]"
           >
             <span className="text-[13px] sm:text-base">24時間相談窓口</span>
-            <span className="mt-1 text-[11px] font-bold sm:text-xs">
+            <span className="mt-1 text-xs font-bold">
               <Chunks parts={["実習生・", "外国人材の方はこちら"]} />
             </span>
           </Link>

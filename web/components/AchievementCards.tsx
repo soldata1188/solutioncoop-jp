@@ -80,21 +80,21 @@ export function AchievementCards() {
           })}
         </h2>
       </div>
-      <ul ref={rootRef} className="grid grid-cols-1 items-stretch gap-4 sm:grid-cols-3">
+      <ul ref={rootRef} className="grid grid-cols-3 items-stretch gap-2 sm:gap-4">
         {homeAchievements.map((item, i) => (
-          <li key={item.label} className="flex h-full flex-col items-center rounded-site border border-line bg-white px-4 py-6 text-center">
-            <span className="inline-flex max-w-full items-center justify-center rounded-control bg-primary-dark px-4 py-1.5 text-sm font-bold leading-snug text-white">
+          <li key={item.label} className="flex h-full flex-col items-center rounded-site border border-line bg-white px-2 py-4 text-center sm:px-4 sm:py-6">
+            <span className="inline-flex max-w-full items-center justify-center rounded-control bg-primary-dark px-2 py-1.5 text-xs font-bold leading-snug text-white sm:px-4 sm:text-sm">
               {item.label}
             </span>
-            <p className="mt-6 flex items-end justify-center text-primary-dark">
+            <p className="mt-4 flex items-end justify-center text-primary-dark sm:mt-6">
               {item.prefix ? <span className="mb-1 text-xl font-bold sm:text-2xl">{item.prefix}</span> : null}
-              <span className="text-6xl font-bold leading-none tabular-nums sm:text-7xl" style={{ minWidth: `${String(item.count).length}ch` }}>
+              <span className="text-[30px] font-bold leading-none tabular-nums sm:text-7xl" style={{ minWidth: `${String(item.count).length}ch` }}>
                 {live ? nums[i] : item.count}
               </span>
-              {item.unit ? <span className="mb-1 ml-0.5 text-base font-bold sm:text-lg">{item.unit}</span> : null}
+              {item.unit ? <span className="mb-0.5 ml-0.5 text-xs font-bold sm:mb-1 sm:text-lg">{item.unit}</span> : null}
             </p>
             {item.description && item.description.length > 0 ? (
-              <p className="mt-4 max-w-full text-center text-sm leading-relaxed text-muted">
+              <p className="mt-3 max-w-full text-center text-xs leading-relaxed text-muted sm:mt-4 sm:text-sm">
                 {item.description.map((line, index) => (
                   <span key={line}>
                     {index > 0 ? <br /> : null}
@@ -106,6 +106,7 @@ export function AchievementCards() {
           </li>
         ))}
       </ul>
+      <p className="mt-4 text-center text-xs leading-relaxed text-muted">※令和8年3月31日時点、当組合調べ</p>
     </div>
   );
 }

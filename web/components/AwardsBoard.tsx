@@ -1,13 +1,7 @@
 import { awardCards, type AwardCard } from "@/lib/awards";
 
-function AwardFace({ item }: { item: AwardCard }) {
-  if (!item.image) {
-    return (
-      <div className="flex h-full flex-col items-center justify-center bg-primary-dark px-5 py-8 text-center text-white">
-        <p className="text-xl font-black leading-snug sm:text-2xl">{item.title}</p>
-      </div>
-    );
-  }
+function AwardPhoto({ item }: { item: AwardCard }) {
+  if (!item.image) return null;
   return (
     <img
       src={item.image.src}
@@ -22,23 +16,38 @@ function AwardFace({ item }: { item: AwardCard }) {
   );
 }
 
-/** 3枚を並べる。768px では2列にすると1枚余るので1列。1024px 以上で横並び。 */
-export function AwardsBoard() {
+function AwardCopy({ item, heading }: { item: AwardCard; heading: "h3" | "p" }) {
+  const Title = heading;
   return (
-    <ul aria-label="表彰・受賞実績" className="grid grid-cols-1 gap-4 lg:grid-cols-3">
-      {awardCards.map((item) => (
-        <li key={item.id}>
-          <article className="flex h-full flex-col overflow-hidden rounded-site border border-line bg-white shadow-card">
-            <div className="aspect-[4/3]">
-              <AwardFace item={item} />
-            </div>
-            <div className="flex flex-1 flex-col px-4 py-4 text-center">
-              <h3 className="text-base font-bold leading-snug text-ink sm:text-lg">{item.title}</h3>
-              {item.caption ? <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-muted">{item.caption}</p> : null}
-            </div>
-          </article>
-        </li>
-      ))}
-    </ul>
+    <div className="flex flex-1 flex-col px-4 py-4 text-center">
+      {item.label ? <p className="text-sm font-bold leading-snug text-primary-dark">{item.label}</p> : null}
+      {item.title ? <Title className={`${item.label ? "mt-1" : ""} text-base font-bold leading-snug text-ink sm:text-lg`}>{item.title}</Title> : null}
+      {item.caption ? <p className={`${item.title || item.label ? "mt-2" : ""} text-sm leading-relaxed text-muted`}>{item.caption}</p> : null}
+    </div>
+  );
+}
+
+/** 表彰状を主、式の写真を副にする。 */
+export function AwardsBoard() {
+  const [main, secondary] = awardCards;
+  return (
+    <div className="grid items-start gap-4 md:grid-cols-5">
+      {main ? (
+        <article className="flex h-full flex-col overflow-hidden rounded-site border border-line bg-white shadow-card md:col-span-3">
+          <div className="aspect-[4/3]">
+            <AwardPhoto item={main} />
+          </div>
+          <AwardCopy item={main} heading="h3" />
+        </article>
+      ) : null}
+      {secondary ? (
+        <article className="flex h-full flex-col overflow-hidden rounded-site border border-line bg-white shadow-card md:col-span-2">
+          <div className="aspect-[4/3]">
+            <AwardPhoto item={secondary} />
+          </div>
+          <AwardCopy item={secondary} heading="p" />
+        </article>
+      ) : null}
+    </div>
   );
 }

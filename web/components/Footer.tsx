@@ -64,16 +64,16 @@ function MailIcon() {
 export function Footer() {
   return (
     <footer className="bg-primary-dark text-white [&_a]:!text-left [&_address]:!text-left [&_li]:!text-left [&_p]:!text-left">
-      <div className="mx-auto max-w-[1100px] px-4 py-10">
-        <div className="flex flex-col gap-8 lg:flex-row lg:items-start lg:gap-12">
+      <div className="mx-auto max-w-[1100px] px-4 py-6">
+        <div className="flex flex-col gap-5 lg:flex-row lg:items-start lg:gap-10">
           <div className="min-w-0 lg:w-[60%]">
             <p className="flex items-center gap-3 text-xl font-bold leading-tight text-white sm:text-2xl">
-              <span className="inline-flex shrink-0 items-center rounded-lg bg-white p-1.5">
-                <LogoTile alt={org.name} heightClass="h-12" />
+              <span className="inline-flex h-9 shrink-0 items-center rounded-md bg-white px-1.5 sm:h-10">
+                <LogoTile alt={org.name} heightClass="h-7 sm:h-8" />
               </span>
               <span aria-hidden="true">{org.name}</span>
             </p>
-            <div className="mt-5 flex flex-col gap-4 text-sm leading-6">
+            <div className="mt-3 flex flex-col gap-2 text-sm leading-5">
               <p className="flex items-start gap-3">
                 <span className="mt-0.5">
                   <MapPinIcon />
@@ -85,7 +85,7 @@ export function Footer() {
                   <PhoneIcon />
                   <span>
                     TEL：
-                    <a className={`inline-flex min-h-11 items-center text-lg font-bold ${textLink}`} href={TEL_HREF}>
+                    <a className={`-my-3 inline-flex min-h-11 items-center text-lg font-bold leading-none ${textLink}`} href={TEL_HREF}>
                       {org.tel}
                     </a>
                   </span>
@@ -105,7 +105,7 @@ export function Footer() {
                 <MailIcon />
                 <span>
                   メール：
-                  <a className={`inline-flex min-h-11 items-center font-bold ${textLink}`} href={`mailto:${org.email}`}>
+                  <a className={`-my-3 inline-flex min-h-11 items-center font-bold leading-none ${textLink}`} href={`mailto:${org.email}`}>
                     {org.email}
                   </a>
                 </span>
@@ -117,7 +117,7 @@ export function Footer() {
             <ul className="grid grid-flow-col grid-cols-2 grid-rows-3 gap-x-6">
               {nav.map((item) => (
                 <li key={item.href} className="min-w-0">
-                  <Link href={item.href} prefetch={false} className={`inline-flex min-h-11 items-center gap-1.5 text-sm ${textLink}`}>
+                  <Link href={item.href} prefetch={false} className={`-my-2 inline-flex min-h-11 items-center gap-1.5 text-sm leading-none ${textLink}`}>
                     <span aria-hidden="true">›</span>
                     {item.label}
                   </Link>
@@ -129,16 +129,16 @@ export function Footer() {
       </div>
 
       <div className="border-t border-white/35">
-        <div className="mx-auto max-w-[1100px] px-4 py-4">
-          <p className="text-sm leading-6">
+        <div className="mx-auto max-w-[1100px] px-4 py-2.5">
+          <p className="text-sm leading-5">
             <Chunks parts={sdgs.supportParts} />
           </p>
-          <p className="mt-2 text-xs leading-5">
+          <p className="mt-1 text-xs leading-none">
             © {org.name}
             <span aria-hidden="true" className="mx-1.5">
               ·
             </span>
-            <Link href="/privacy" prefetch={false} className={`inline-flex min-h-11 items-center text-xs font-medium ${textLink}`}>
+            <Link href="/privacy" prefetch={false} className={`-my-3 inline-flex min-h-11 items-center text-xs font-medium leading-none ${textLink}`}>
               個人情報保護方針
             </Link>
           </p>

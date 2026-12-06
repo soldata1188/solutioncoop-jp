@@ -41,7 +41,7 @@ function CasePhoto({ item }: { item: CaseCard }) {
 }
 
 /**
- * 写真の下は1行。広い画面は3枚ずつ、タブレットは2枚ずつ、狭い画面は1枚ずつ送る。
+ * 写真の下は2行まで。広い画面は3枚ずつ、タブレットは2枚ずつ、狭い画面は1枚ずつ送る。
  */
 export function CasesBoard() {
   const scroller = useRef<HTMLUListElement>(null);
@@ -94,7 +94,7 @@ export function CasesBoard() {
                 <CasePhoto item={item} />
               </div>
               <div className="flex flex-1 flex-col px-4 py-4">
-                <h3 title={caseCaption(item)} className="truncate text-base font-bold leading-snug text-ink">
+                <h3 title={caseCaption(item)} className="line-clamp-2 text-base font-bold leading-snug text-ink">
                   {caseCaption(item)}
                 </h3>
               </div>
@@ -108,30 +108,19 @@ export function CasesBoard() {
           aria-label="前の受入れ事例"
           disabled={page <= 0}
           onClick={() => go(page - 1)}
-          className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-primary bg-white text-xl leading-none text-primary-dark focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-dark disabled:cursor-not-allowed disabled:opacity-40"
+          className="inline-flex size-11 shrink-0 items-center justify-center rounded-full border border-primary bg-white text-xl leading-none text-primary-dark focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-dark disabled:cursor-not-allowed disabled:opacity-40"
         >
           ‹
         </button>
-        <div className="flex items-center gap-1" role="group" aria-label="受入れ事例のページ">
-          {Array.from({ length: pages }, (_, index) => (
-            <button
-              key={index}
-              type="button"
-              aria-label={`${index + 1}ページ目`}
-              aria-current={index === page ? "true" : undefined}
-              onClick={() => go(index)}
-              className="inline-flex h-5 w-5 items-center justify-center focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-dark"
-            >
-              <span aria-hidden="true" className={`h-2.5 w-2.5 rounded-full ${index === page ? "bg-primary-dark" : "border border-primary bg-white"}`} />
-            </button>
-          ))}
-        </div>
+        <p className="min-w-14 text-center text-sm font-bold tabular-nums text-ink" aria-live="polite">
+          {page + 1} / {pages}
+        </p>
         <button
           type="button"
           aria-label="次の受入れ事例"
           disabled={page >= pages - 1}
           onClick={() => go(page + 1)}
-          className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-primary bg-white text-xl leading-none text-primary-dark focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-dark disabled:cursor-not-allowed disabled:opacity-40"
+          className="inline-flex size-11 shrink-0 items-center justify-center rounded-full border border-primary bg-white text-xl leading-none text-primary-dark focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-dark disabled:cursor-not-allowed disabled:opacity-40"
         >
           ›
         </button>

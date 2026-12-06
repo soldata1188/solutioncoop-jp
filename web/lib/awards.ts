@@ -48,7 +48,7 @@ export const awardCards: AwardCard[] = [
   {
     id: "award-02",
     title: "大阪府知事表彰状",
-    caption: "令和8年5月3日、理事長 新 雅志が受賞しました。",
+    caption: "令和4年9月9日、理事長 新 雅志が受賞しました。",
     image: {
       src: "/images/awards/award-02.webp",
       alt: "会議の様子",

@@ -109,30 +109,19 @@ export function NewsBoard() {
           aria-label="前の活動情報"
           disabled={page <= 0}
           onClick={() => go(page - 1)}
-          className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-primary bg-white text-xl leading-none text-primary-dark focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-dark disabled:cursor-not-allowed disabled:opacity-40"
+          className="inline-flex size-11 shrink-0 items-center justify-center rounded-full border border-primary bg-white text-xl leading-none text-primary-dark focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-dark disabled:cursor-not-allowed disabled:opacity-40"
         >
           ‹
         </button>
-        <div className="flex items-center gap-1" role="group" aria-label="活動情報のページ">
-          {Array.from({ length: pages }, (_, index) => (
-            <button
-              key={index}
-              type="button"
-              aria-label={`${index + 1}ページ目`}
-              aria-current={index === page ? "true" : undefined}
-              onClick={() => go(index)}
-              className="inline-flex h-5 w-5 items-center justify-center focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-dark"
-            >
-              <span aria-hidden="true" className={`h-2.5 w-2.5 rounded-full ${index === page ? "bg-primary-dark" : "border border-primary bg-white"}`} />
-            </button>
-          ))}
-        </div>
+        <p className="min-w-14 text-center text-sm font-bold tabular-nums text-ink" aria-live="polite">
+          {page + 1} / {pages}
+        </p>
         <button
           type="button"
           aria-label="次の活動情報"
           disabled={page >= pages - 1}
           onClick={() => go(page + 1)}
-          className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-primary bg-white text-xl leading-none text-primary-dark focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-dark disabled:cursor-not-allowed disabled:opacity-40"
+          className="inline-flex size-11 shrink-0 items-center justify-center rounded-full border border-primary bg-white text-xl leading-none text-primary-dark focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-dark disabled:cursor-not-allowed disabled:opacity-40"
         >
           ›
         </button>

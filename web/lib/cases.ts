@@ -26,7 +26,6 @@ export const caseCards: CaseCard[] = [
     avifSrc: "/images/cases/machining-guidance.avif",
     alt: "金属加工の現場で実習指導を行う様子",
     tag: "大阪府・工業製品製造業",
-    sub: "機械金属加工",
     width: 1200,
     height: 900,
   },

@@ -1,58 +1,148 @@
+import type { ReactNode } from "react";
 import Link from "next/link";
 import { LogoTile } from "@/components/Wordmark";
 import { org, fullAddress, sdgs, TEL_HREF, repoFacts, nav } from "@/lib/site";
 import { Chunks } from "./KeepWords";
 
-const textLink = "font-bold text-white underline-offset-4 hover:text-cta hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white";
+const textLink =
+  "font-bold text-white underline-offset-4 hover:text-cta hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white";
+
+function OutlineIcon({ children }: { children: ReactNode }) {
+  return (
+    <svg aria-hidden="true" viewBox="0 0 24 24" className="size-5 shrink-0" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+      {children}
+    </svg>
+  );
+}
+
+function MapPinIcon() {
+  return (
+    <OutlineIcon>
+      <path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z" />
+      <circle cx="12" cy="10" r="2.2" />
+    </OutlineIcon>
+  );
+}
+
+function PhoneIcon() {
+  return (
+    <OutlineIcon>
+      <path d="M8 3.5h2.6l1.3 3.3-2 1.1a12 12 0 0 0 5.2 5.2l1.1-2 3.3 1.3V16a2 2 0 0 1-2.2 2A14.5 14.5 0 0 1 6 6.7 2 2 0 0 1 8 3.5z" />
+    </OutlineIcon>
+  );
+}
+
+function PrinterIcon() {
+  return (
+    <OutlineIcon>
+      <path d="M7 8V3.8h10V8" />
+      <path d="M6 17h12v-6H6v6z" />
+      <path d="M6 14H4.2A1.2 1.2 0 0 1 3 12.8v-2.6A1.2 1.2 0 0 1 4.2 9H6" />
+      <path d="M18 14h1.8a1.2 1.2 0 0 0 1.2-1.2v-2.6A1.2 1.2 0 0 0 19.8 9H18" />
+    </OutlineIcon>
+  );
+}
+
+function ClockIcon() {
+  return (
+    <OutlineIcon>
+      <circle cx="12" cy="12" r="8" />
+      <path d="M12 8v4.5l2.8 1.8" />
+    </OutlineIcon>
+  );
+}
+
+function MailIcon() {
+  return (
+    <OutlineIcon>
+      <rect x="3.5" y="5.5" width="17" height="13" rx="1.5" />
+      <path d="M4 7l8 6 8-6" />
+    </OutlineIcon>
+  );
+}
 
 export function Footer() {
   return (
-    <footer className="bg-primary-dark text-white">
-      <div className="mx-auto max-w-[1100px] px-4 py-8">
-        <div className="flex flex-col items-center text-center md:items-start md:text-left">
-            <p className="inline-flex max-w-full flex-wrap items-center justify-center gap-2.5 text-[15px] font-bold text-white md:justify-start">
-              <span className="inline-flex items-center bg-white p-1">
-                <LogoTile alt="ソリューション協同組合" heightClass="h-[22px]" />
+    <footer className="bg-primary-dark text-white [&_a]:!text-left [&_address]:!text-left [&_li]:!text-left [&_p]:!text-left">
+      <div className="mx-auto max-w-[1100px] px-4 py-10">
+        <div className="flex flex-col gap-8 lg:flex-row lg:items-start lg:gap-12">
+          <div className="min-w-0 lg:w-[60%]">
+            <p className="flex items-center gap-3 text-xl font-bold leading-tight text-white sm:text-2xl">
+              <span className="inline-flex shrink-0 items-center rounded-lg bg-white p-1.5">
+                <LogoTile alt={org.name} heightClass="h-12" />
               </span>
               <span aria-hidden="true">{org.name}</span>
             </p>
-          <address className="mt-3 not-italic text-sm leading-6 text-white">
-            {fullAddress}
-            <br />
-            TEL：<a className={`inline-flex min-h-11 items-center md:min-h-0 ${textLink}`} href={TEL_HREF}>{org.tel}</a>
-            <br />
-            受付時間：{repoFacts.hours}
-            <br />
-            FAX：{org.fax}
-            <br />
-            メール：<a className={`inline-flex min-h-11 items-center md:min-h-0 ${textLink}`} href={`mailto:${org.email}`}>{org.email}</a>
-          </address>
-        </div>
+            <div className="mt-5 flex flex-col gap-4 text-sm leading-6">
+              <p className="flex items-start gap-3">
+                <span className="mt-0.5">
+                  <MapPinIcon />
+                </span>
+                <span>{fullAddress}</span>
+              </p>
+              <div className="flex flex-wrap items-center gap-x-6 gap-y-1">
+                <p className="flex items-center gap-3">
+                  <PhoneIcon />
+                  <span>
+                    TEL：
+                    <a className={`inline-flex min-h-11 items-center text-lg font-bold ${textLink}`} href={TEL_HREF}>
+                      {org.tel}
+                    </a>
+                  </span>
+                </p>
+                <p className="flex items-center gap-3 font-normal">
+                  <PrinterIcon />
+                  <span>FAX：{org.fax}</span>
+                </p>
+              </div>
+              <p className="flex items-start gap-3">
+                <span className="mt-0.5">
+                  <ClockIcon />
+                </span>
+                <span>受付時間：{repoFacts.hours}</span>
+              </p>
+              <p className="flex items-center gap-3">
+                <MailIcon />
+                <span>
+                  メール：
+                  <a className={`inline-flex min-h-11 items-center font-bold ${textLink}`} href={`mailto:${org.email}`}>
+                    {org.email}
+                  </a>
+                </span>
+              </p>
+            </div>
+          </div>
 
-        <nav aria-label="フッターメニュー" className="mt-6">
-          <ul className="grid grid-cols-3 gap-x-1 lg:flex lg:items-center lg:justify-evenly lg:gap-x-4">
-            {nav.map((item) => (
-              <li key={item.href} className="min-w-0">
-                <Link href={item.href} prefetch={false} className={`flex min-h-11 items-center justify-center whitespace-nowrap px-0.5 text-[13px] lg:px-2 lg:text-sm ${textLink}`}>
-                  {item.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </nav>
+          <nav aria-label="フッターメニュー" className="min-w-0 lg:w-[40%]">
+            <ul className="grid grid-flow-col grid-cols-2 grid-rows-3 gap-x-6">
+              {nav.map((item) => (
+                <li key={item.href} className="min-w-0">
+                  <Link href={item.href} prefetch={false} className={`inline-flex min-h-11 items-center gap-1.5 text-sm ${textLink}`}>
+                    <span aria-hidden="true">›</span>
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        </div>
       </div>
 
-      <div className="border-t border-white/35 px-4 py-3 text-center text-sm leading-5 text-white">
-        <p>
-          <Chunks parts={sdgs.supportParts} />
-        </p>
-        <p className="mt-1">
-          © {org.name}
-          <span aria-hidden="true" className="mx-1.5">·</span>
-          <Link href="/privacy" prefetch={false} className={`text-xs font-medium ${textLink}`}>
-            個人情報保護方針
-          </Link>
-        </p>
+      <div className="border-t border-white/35">
+        <div className="mx-auto max-w-[1100px] px-4 py-4">
+          <p className="text-sm leading-6">
+            <Chunks parts={sdgs.supportParts} />
+          </p>
+          <p className="mt-2 text-xs leading-5">
+            © {org.name}
+            <span aria-hidden="true" className="mx-1.5">
+              ·
+            </span>
+            <Link href="/privacy" prefetch={false} className={`inline-flex min-h-11 items-center text-xs font-medium ${textLink}`}>
+              個人情報保護方針
+            </Link>
+          </p>
+        </div>
       </div>
     </footer>
   );

@@ -22,7 +22,7 @@ export default function TopicsPage() {
 
   return (
     <main id="top" className="topics-page bg-strip">
-      <div className="mx-auto max-w-[1120px]">
+      <div className="mx-auto max-w-[1120px] text-left">
         <TopicsMasthead date={topicEditionDate()} />
         <TopicTabs />
         <div className="grid items-start gap-4 px-4 py-5 sm:px-6 lg:grid-cols-[minmax(0,1fr)_280px]">

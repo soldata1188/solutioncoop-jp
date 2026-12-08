@@ -54,7 +54,8 @@ export default async function TopicArticlePage({ params }: { params: Promise<Par
   return (
     <main className="topics-page bg-strip">
       <JsonLd data={jsonLd} />
-      <article className="mx-auto max-w-[40em] px-4 py-6 sm:px-6 sm:py-8">
+      <div className="mx-auto max-w-[1120px] px-4 py-6 text-left sm:px-6 sm:py-8">
+      <article className="max-w-[40em]">
         <nav aria-label="パンくず">
           <ol className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[13px] text-muted">
             <li>
@@ -146,7 +147,7 @@ export default async function TopicArticlePage({ params }: { params: Promise<Par
           </div>
         </details>
       </article>
-      <section className="mx-auto max-w-[40em] px-4 pb-10 sm:px-6" aria-labelledby="related-topics">
+      <section className="max-w-[40em] pb-10" aria-labelledby="related-topics">
         <h2 id="related-topics" className="text-[18px] font-bold text-ink">
           関連記事
         </h2>
@@ -169,6 +170,7 @@ export default async function TopicArticlePage({ params }: { params: Promise<Par
           ))}
         </ul>
       </section>
+      </div>
       <TopicAgoScript />
     </main>
   );

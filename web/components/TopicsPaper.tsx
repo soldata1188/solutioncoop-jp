@@ -35,25 +35,21 @@ const leadTitle = "topic-clamp text-[20px] font-bold leading-snug text-ink sm:te
 
 export function TopicsMasthead({ date }: { date: string }) {
   return (
-    <header className="bg-white px-4 py-4 sm:px-6">
-      <div className="flex flex-wrap items-end justify-between gap-3">
-        <div className="min-w-0">
-          <h1 className="text-[26px] font-bold leading-tight tracking-tight text-ink sm:text-[32px]">{TOPIC_SECTION}</h1>
-          <p className="mt-1 max-w-[40rem] text-[14px] leading-relaxed text-body">
-            官公庁が公表した内容の要約です。組合の活動報告は
-            <Link href="/news" className="mx-1 font-bold text-primary-dark underline underline-offset-2">
-              活動情報
-            </Link>
-            に掲載しています。
-          </p>
-        </div>
-        <p className="text-[13px] text-muted">
-          掲載日{" "}
-          <time dateTime={date} className="font-bold text-ink">
-            {topicDateLabel(date)}
-          </time>
-        </p>
-      </div>
+    <header className="bg-white px-4 py-4 text-left sm:px-6">
+      <h1 className="text-[26px] font-bold leading-tight text-ink sm:text-[32px]">{TOPIC_SECTION}</h1>
+      <p className="mt-1 max-w-[40rem] text-[14px] leading-relaxed text-body">
+        官公庁が公表した内容の要約です。組合の活動報告は
+        <Link href="/news" className="mx-1 font-bold text-primary-dark underline underline-offset-2">
+          活動情報
+        </Link>
+        に掲載しています。
+      </p>
+      <p className="mt-2 text-[13px] text-muted">
+        掲載日{" "}
+        <time dateTime={date} className="font-bold text-ink">
+          {topicDateLabel(date)}
+        </time>
+      </p>
     </header>
   );
 }

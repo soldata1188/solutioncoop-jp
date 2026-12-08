@@ -824,3 +824,29 @@ summary::-webkit-details-marker {
   }
 }
 
+/* 外国人材ニュースだけ。日本語はシステム書体。均等割り付けはしない。 */
+.topics-page {
+  font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", Meiryo, sans-serif;
+  text-align: start;
+  line-break: strict;
+  word-break: normal;
+  overflow-wrap: break-word;
+}
+@supports (word-break: auto-phrase) {
+  .topics-page {
+    word-break: auto-phrase;
+  }
+}
+.topics-page .topic-url {
+  overflow-wrap: anywhere;
+  word-break: break-all;
+}
+.topics-page .topic-clamp {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  word-break: normal;
+  text-wrap: wrap;
+}
+

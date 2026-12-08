@@ -9,6 +9,7 @@ import {
   topicsByCategory,
   type TopicArticle,
   type TopicCategory,
+  type TopicCeo,
 } from "@/lib/topics";
 
 /** 白文字とのコントラストはいずれも 4.5:1 以上 */
@@ -27,6 +28,8 @@ export const TOPIC_OFFICIAL_SOURCES = [
 ] as const;
 
 const AI_CAPTION = "イメージ画像（AI生成）";
+const cardTitle = "topic-clamp text-[18px] font-bold leading-snug text-ink";
+const leadTitle = "topic-clamp text-[20px] font-bold leading-snug text-ink sm:text-[22px]";
 
 export function TopicsMasthead({ date }: { date: string }) {
   return (
@@ -213,14 +216,14 @@ export function TopicCluster({
   priority?: boolean;
 }) {
   return (
-    <section className="rounded-2xl bg-white p-4 shadow-sm ring-1 ring-black/[0.06] sm:p-5">
+    <section className="rounded-xl border border-black/10 bg-white p-4">
       <article id={isCategoryAnchor(lead) ? `topic-${lead.category}` : undefined} className="scroll-mt-32">
-        <Link href={`/topics/${lead.id}`} className="flex flex-col gap-3 no-underline md:flex-row md:items-start">
-          <span className="order-2 min-w-0 flex-1 md:order-1">
+        <Link href={`/topics/${lead.id}`} className="grid grid-cols-1 items-start gap-4 no-underline md:grid-cols-[minmax(0,1fr)_240px]">
+          <span className="order-2 min-w-0 md:order-1">
             <span className="text-[12px] font-bold" style={{ color: CATEGORY_COLOR[lead.category] }}>
               {lead.category}
             </span>
-            <span className="mt-1 block text-[20px] font-bold leading-snug text-ink sm:text-[22px]">{lead.title}</span>
+            <span className={`mt-1 block ${leadTitle}`}>{lead.title}</span>
             <TopicByline article={lead} />
           </span>
           <span className="order-1 md:order-2">
@@ -229,15 +232,15 @@ export function TopicCluster({
         </Link>
       </article>
       {related.length > 0 ? (
-        <ul className="mt-2 border-t border-black/10">
+        <ul className="mt-4 border-t border-black/10">
           {related.map((article) => (
             <li key={article.id} id={isCategoryAnchor(article) ? `topic-${article.category}` : undefined} className="scroll-mt-32 border-b border-black/10 last:border-b-0">
-              <Link href={`/topics/${article.id}`} className="flex items-start gap-3 py-3 no-underline">
-                <span className="min-w-0 flex-1">
+              <Link href={`/topics/${article.id}`} className="grid grid-cols-[minmax(0,1fr)_92px] items-start gap-4 py-4 no-underline">
+                <span className="min-w-0">
                   <span className="text-[12px] font-bold" style={{ color: CATEGORY_COLOR[article.category] }}>
                     {article.category}
                   </span>
-                  <span className="mt-0.5 block text-[15px] font-bold leading-snug text-ink">{article.title}</span>
+                  <span className={`mt-1 block ${cardTitle}`}>{article.title}</span>
                   <TopicByline article={article} />
                 </span>
                 <TopicMedia article={article} variant="square" />
@@ -252,17 +255,17 @@ export function TopicCluster({
 
 export function TopicsLatest({ articles }: { articles: TopicArticle[] }) {
   return (
-    <section className="rounded-2xl bg-white p-4 shadow-sm ring-1 ring-black/[0.06]" aria-labelledby="topic-latest">
+    <section className="rounded-xl border border-black/10 bg-white p-4" aria-labelledby="topic-latest">
       <h2 id="topic-latest" className="text-[16px] font-bold text-ink">
         最新
       </h2>
       <ol className="mt-2">
         {articles.map((article, index) => (
           <li key={article.id} className="border-b border-black/10 last:border-b-0">
-            <Link href={`/topics/${article.id}`} className="flex min-h-11 items-start gap-3 py-3 no-underline">
-              <span className="w-6 shrink-0 text-[14px] font-bold text-muted">{index + 1}</span>
+            <Link href={`/topics/${article.id}`} className="grid grid-cols-[1.5rem_minmax(0,1fr)] items-start gap-3 py-3 no-underline">
+              <span className="text-[14px] font-bold leading-snug text-muted">{index + 1}</span>
               <span className="min-w-0">
-                <span className="block text-[14px] font-bold leading-snug text-ink">{article.title}</span>
+                <span className={`block ${cardTitle}`}>{article.title}</span>
                 <TopicByline article={article} />
               </span>
             </Link>
@@ -275,7 +278,7 @@ export function TopicsLatest({ articles }: { articles: TopicArticle[] }) {
 
 export function TopicsSourceBox() {
   return (
-    <section className="rounded-2xl bg-white p-4 shadow-sm ring-1 ring-black/[0.06]" aria-labelledby="topic-sources">
+    <section className="rounded-xl border border-black/10 bg-white p-4" aria-labelledby="topic-sources">
       <h2 id="topic-sources" className="text-[16px] font-bold text-ink">
         主な出典
       </h2>
@@ -284,7 +287,7 @@ export function TopicsSourceBox() {
           <li key={source.url} className="border-b border-black/10 last:border-b-0">
             <a
               href={source.url}
-              className="flex min-h-11 items-center text-[14px] font-bold text-primary-dark underline-offset-2 hover:underline"
+              className="topic-url flex min-h-11 items-center text-[14px] font-bold text-primary-dark underline-offset-2 hover:underline"
               rel="noopener noreferrer"
               target="_blank"
             >
@@ -319,4 +322,42 @@ export function TopicAgoScript() {
 
 export function topicCategoryColor(category: TopicCategory): string {
   return CATEGORY_COLOR[category];
+}
+
+export function TopicCeoBox({ ceo }: { ceo: TopicCeo }) {
+  return (
+    <section className="rounded-xl border border-black/10 bg-white p-4" aria-label="社長向けの要点">
+      {ceo.points.length > 0 ? (
+        <div>
+          <h2 className="text-[16px] font-bold text-ink">要点</h2>
+          <ul className="mt-2 list-disc space-y-2 pl-5 text-[16px] leading-[1.8] text-body">
+            {ceo.points.map((point) => (
+              <li key={point}>{point}</li>
+            ))}
+          </ul>
+        </div>
+      ) : null}
+      {ceo.impact ? (
+        <div className="mt-5">
+          <h2 className="text-[16px] font-bold text-ink">企業への影響</h2>
+          <p className="mt-2 text-[16px] leading-[1.8] text-body">{ceo.impact}</p>
+        </div>
+      ) : null}
+      {ceo.actions.length > 0 ? (
+        <div className="mt-5">
+          <h2 className="text-[16px] font-bold text-ink">対応が必要なこと・期限</h2>
+          <ul className="mt-2 space-y-3 text-[16px] leading-[1.8] text-body">
+            {ceo.actions.map((action) => (
+              <li key={`${action.text}-${action.deadline ?? ""}`}>
+                {action.text}
+                {action.deadline ? (
+                  <span className="ml-2 inline-block rounded bg-cta-tint px-1.5 py-0.5 font-bold text-ink">{action.deadline}</span>
+                ) : null}
+              </li>
+            ))}
+          </ul>
+        </div>
+      ) : null}
+    </section>
+  );
 }

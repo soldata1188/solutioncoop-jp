@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { JsonLd } from "@/components/JsonLd";
-import { TopicAgoScript, TopicByline, TopicMedia, topicCategoryColor } from "@/components/TopicsPaper";
+import { TopicAgoScript, TopicByline, TopicCeoBox, TopicMedia, topicCategoryColor } from "@/components/TopicsPaper";
 import { pageMeta } from "@/lib/meta";
 import { SITE_URL, org } from "@/lib/site";
 import { TOPIC_SECTION, relatedTopics, topicById, topicArticles, topicDateLabel, topicImageAlt } from "@/lib/topics";
@@ -51,9 +51,9 @@ export default async function TopicArticlePage({ params }: { params: Promise<Par
   };
 
   return (
-    <main className="bg-strip">
+    <main className="topics-page bg-strip">
       <JsonLd data={jsonLd} />
-      <article className="mx-auto max-w-[680px] px-4 py-6 sm:px-6 sm:py-8">
+      <article className="mx-auto max-w-[40em] px-4 py-6 sm:px-6 sm:py-8">
         <nav aria-label="パンくず">
           <ol className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[13px] text-muted">
             <li>
@@ -69,7 +69,7 @@ export default async function TopicArticlePage({ params }: { params: Promise<Par
             </li>
           </ol>
         </nav>
-        <h1 className="mt-4 text-[28px] font-bold leading-snug text-ink sm:text-[34px]">{article.title}</h1>
+        <h1 className="mt-4 text-[28px] font-bold leading-snug text-ink [text-wrap:wrap] sm:text-[32px]">{article.title}</h1>
         <div className="mt-3 border-b border-black/10 pb-3">
           <TopicByline article={article} />
           <p className="mt-1 text-[12px] leading-relaxed text-muted">出典の公表日 {article.sourcePublished}</p>
@@ -77,19 +77,38 @@ export default async function TopicArticlePage({ params }: { params: Promise<Par
         <div className="mt-5">
           <TopicMedia article={article} variant="wide" priority full />
         </div>
-        <div className="mt-6 space-y-5">
-          <p className="text-[17px] leading-[1.95] text-body">{article.lead}</p>
+        {article.ceo ? (
+          <div className="mt-6">
+            <TopicCeoBox ceo={article.ceo} />
+          </div>
+        ) : null}
+        <div className="mt-6 rounded-xl border border-black/10 bg-white p-4">
+          <h2 className="text-[16px] font-bold text-ink">出典</h2>
+          <ul className="mt-3 space-y-4 text-[15px] leading-[1.8]">
+            {article.sources.map((source) => (
+              <li key={source.url}>
+                <a href={source.url} className="font-bold text-primary-dark underline underline-offset-2" rel="noopener noreferrer" target="_blank">
+                  {source.name}
+                </a>
+                <span className="topic-url mt-1 block text-[12px] text-muted">{source.url}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div className="mt-8 max-w-[40em] space-y-4">
+          <h2 className="text-[18px] font-bold text-ink">詳細</h2>
+          <p className="text-[16px] leading-[1.8] text-body">{article.lead}</p>
           {article.blocks.map((block) => {
             if (block.kind === "h") {
               return (
-                <h2 key={block.text} className="pt-2 text-[20px] font-bold text-ink">
+                <h3 key={block.text} className="pt-2 text-[16px] font-bold text-ink">
                   {block.text}
-                </h2>
+                </h3>
               );
             }
             if (block.kind === "ul") {
               return (
-                <ul key={block.items[0]} className="list-disc space-y-3 pl-5 text-[17px] leading-[1.95] text-body">
+                <ul key={block.items[0]} className="list-disc space-y-2 pl-5 text-[16px] leading-[1.8] text-body">
                   {block.items.map((item) => (
                     <li key={item}>{item}</li>
                   ))}
@@ -97,40 +116,27 @@ export default async function TopicArticlePage({ params }: { params: Promise<Par
               );
             }
             return (
-              <p key={block.text} className="text-[17px] leading-[1.95] text-body">
+              <p key={block.text} className="text-[16px] leading-[1.8] text-body">
                 {block.text}
               </p>
             );
           })}
         </div>
-        <div className="mt-10 rounded-2xl border-l-8 bg-white p-5 shadow-sm ring-1 ring-black/[0.06]" style={{ borderLeftColor: topicCategoryColor(article.category) }}>
-          <h2 className="text-[18px] font-bold text-ink">出典</h2>
-          <ul className="mt-4 space-y-4 text-[14px] leading-relaxed">
-            {article.sources.map((source) => (
-              <li key={source.url}>
-                <a href={source.url} className="font-bold text-primary-dark underline underline-offset-2" rel="noopener noreferrer" target="_blank">
-                  {source.name}
-                </a>
-                <span className="mt-1 block break-all text-[12px] text-muted">{source.url}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
-        <p className="mt-4 text-[13px] leading-relaxed text-muted">{article.note}</p>
+        <p className="mt-4 text-[13px] leading-[1.8] text-muted">{article.note}</p>
       </article>
-      <section className="mx-auto max-w-[680px] px-4 pb-10 sm:px-6" aria-labelledby="related-topics">
+      <section className="mx-auto max-w-[40em] px-4 pb-10 sm:px-6" aria-labelledby="related-topics">
         <h2 id="related-topics" className="text-[18px] font-bold text-ink">
           関連記事
         </h2>
-        <ul className="mt-3 overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-black/[0.06]">
+        <ul className="mt-3 grid gap-4">
           {related.map((item) => (
-            <li key={item.id} className="border-b border-black/10 last:border-b-0">
-              <Link href={`/topics/${item.id}`} className="flex items-start gap-3 p-4 no-underline">
-                <span className="min-w-0 flex-1">
+            <li key={item.id} className="rounded-xl border border-black/10 bg-white">
+              <Link href={`/topics/${item.id}`} className="grid grid-cols-[minmax(0,1fr)_92px] items-start gap-4 p-4 no-underline">
+                <span className="min-w-0">
                   <span className="text-[12px] font-bold" style={{ color: topicCategoryColor(item.category) }}>
                     {item.category}
                   </span>
-                  <span className="mt-1 block text-[16px] font-bold leading-snug text-ink">{item.title}</span>
+                  <span className="topic-clamp mt-1 block text-[16px] font-bold leading-snug text-ink">{item.title}</span>
                   <span className="mt-1 block text-[12px] text-muted">
                     掲載日 <time dateTime={item.publishedAt}>{topicDateLabel(item.publishedAt)}</time>
                   </span>

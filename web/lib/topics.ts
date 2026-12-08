@@ -14,7 +14,17 @@
  * 4. title、lead、blocks、sources、note は原稿の文言をそのまま入れる。出典URLも原稿のまま。
  * 5. イラストを載せるときは image（16:9 の webp）、imageSquare（正方形の webp、省略可）、imageAlt を足す。
  *    無い記事はカテゴリの図版に戻る。画像が無いとき JSON-LD と og:image には記事画像を足さない。
- * 6. web で npm run build すると、/topics と /topics/<id>、サイトマップに載ります。
+ * 6. 社長向けの短い要約を載せるときは ceo を足す。無い記事ではその枠を出さない。本文は ceo に書かない。
+ *    後から入れる JSON は記事 id をキーにし、値は ceo オブジェクトそのもの。
+ *    {
+ *      "<id>": {
+ *        "points": ["要点1", "要点2", "要点3"],
+ *        "impact": "企業への影響",
+ *        "actions": [{ "text": "対応", "deadline": "2026年12月15日" }]
+ *      }
+ *    }
+ *    points は3つ。actions は0件以上。deadline は任意で、画面では日付として強調する。
+ * 7. web で npm run build すると、/topics と /topics/<id>、サイトマップに載ります。
  */
 
 export const TOPIC_SECTION = "外国人材ニュース";
@@ -29,6 +39,22 @@ export type TopicBlock =
   | { kind: "ul"; items: string[] };
 
 export type TopicSource = { name: string; url: string };
+
+/** 社長向けの短い枠。法務の原稿をそのまま入れる。こちらでは文を作らない。 */
+export type TopicCeoAction = {
+  text: string;
+  /** 期限の表記。原稿どおり。画面では強調する */
+  deadline?: string;
+};
+
+export type TopicCeo = {
+  /** ちょうど3点 */
+  points: [string, string, string];
+  /** 企業への影響 */
+  impact: string;
+  /** 対応が必要なこと。期限がある項目だけ deadline を付ける */
+  actions: TopicCeoAction[];
+};
 
 export type TopicArticle = {
   id: string;
@@ -50,6 +76,8 @@ export type TopicArticle = {
   imageSquarePosition?: string;
   /** image か imageSquare があるときの代替テキスト */
   imageAlt?: string;
+  /** 社長向けの要点。無いときは枠を出さない */
+  ceo?: TopicCeo;
 };
 
 export const topicArticles: TopicArticle[] = [

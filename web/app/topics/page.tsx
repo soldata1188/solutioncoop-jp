@@ -21,20 +21,20 @@ export default function TopicsPage() {
   const groups = clusters(topicArticles);
 
   return (
-    <main id="top" className="bg-strip">
+    <main id="top" className="topics-page bg-strip">
       <div className="mx-auto max-w-[1120px]">
         <TopicsMasthead date={topicEditionDate()} />
         <TopicTabs />
-        <div className="grid gap-6 px-4 py-5 sm:px-6 lg:grid-cols-[minmax(0,1fr)_300px] lg:items-start">
+        <div className="grid items-start gap-4 px-4 py-5 sm:px-6 lg:grid-cols-[minmax(0,1fr)_280px]">
           <div>
-            <h2 className="mb-3 text-[18px] font-bold text-ink">トップニュース</h2>
-            <div className="space-y-4">
+            <h2 className="mb-4 text-[18px] font-bold leading-snug text-ink">トップニュース</h2>
+            <div className="grid gap-4">
               {groups.map((group, index) => (
                 <TopicCluster key={group.lead.id} lead={group.lead} related={group.related} priority={index === 0} />
               ))}
             </div>
           </div>
-          <aside className="space-y-4 lg:sticky lg:top-32">
+          <aside className="grid gap-4 lg:sticky lg:top-32">
             <TopicsLatest articles={topicArticles} />
             <TopicsSourceBox />
           </aside>

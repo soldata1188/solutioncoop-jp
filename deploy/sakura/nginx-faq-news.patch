@@ -1,0 +1,68 @@
+--- a/deploy/sakura/nginx.conf.example
++++ b/deploy/sakura/nginx.conf.example
+@@ -60,23 +60,29 @@
+ 
+     include /etc/nginx/snippets/solutioncoop-security-headers.conf;
+ 
+-    # /news/ và /contact/ đi một bước tới đích. Các URL có dấu / cuối khác bỏ dấu /.
+-    rewrite ^/(?!news/$|contact/$|for-workers/$)(.+)/$ /$1 permanent;
+-
+-    # よくある質問のURLは公開ページが無い。トップへの 301 は使わない。
+-    location = /faq      { return 410; }
+-    location = /faq/     { return 410; }
+-    location = /faq.html { return 410; }
++    # /faq/ và /news/ do location = xử lý (301 về URL không có dấu /).
++    # /contact/ và /for-workers/ vẫn đi một bước tới đích. Các URL có dấu / cuối khác bỏ dấu /.
++    rewrite ^/(?!faq/$|news/$|contact/$|for-workers/$)(.+)/$ /$1 permanent;
++
++    # /faq là trang tĩnh (faq.html). /faq.html và /faq/ không được 410.
++    # try_files ở location / đã phục vụ /faq từ faq.html. Hai location này chỉ chuẩn hoá canonical.
++    location = /faq/ { return 301 /faq; }
++    location = /faq.html { return 301 /faq; }
+ 
+     location = /disclosure { return 301 /about#disclosure; }
+     location = /privacy.html { return 301 /privacy; }
+-    location = /news { return 301 /#news; }
+-    location = /news/ { return 301 /#news; }
++    # /news phục vụ news.html. Không còn 301 về /#news.
++    location = /news {
++        include /etc/nginx/snippets/solutioncoop-security-headers.conf;
++        add_header Cache-Control "no-cache" always;
++        try_files /news.html =404;
++    }
++    location = /news/ { return 301 /news; }
++    location = /news.html { return 301 /news; }
+     location = /contact { return 301 "/#contact"; }
+     location = /contact/ { return 301 "/#contact"; }
+     location = /for-workers { return 301 "/#for-workers"; }
+     location = /for-workers/ { return 301 "/#for-workers"; }
+-    location = /news.html { return 301 /; }
+     location = /index.html { return 301 /; }
+     location = /gino-jisshu.html { return 301 /; }
+     location = /support.html { return 301 /; }
+@@ -113,13 +119,21 @@
+         try_files $uri =404;
+     }
+ 
+-    # Ảnh trong /news/ cũng không có hash trên tên file, nên cache 7 ngày. Slug cũ không có file thì về trang chủ.
+-    location ^~ /news/ {
++    # Ảnh trong /news/ không có hash trên tên file, nên cache 7 ngày.
++    # Regex này chạy trước prefix /news/ vì prefix đó không có ^~.
++    location ~* ^/news/.+\.(avif|webp|png|jpe?g|gif|svg)$ {
+         include /etc/nginx/snippets/solutioncoop-security-headers.conf;
+         add_header Cache-Control "public, max-age=604800" always;
+-        try_files $uri @news_gone;
++        try_files $uri =404;
++    }
++    # Bài viết là news/<id>.html. Đường không có file thì 404, không 301 về trang chủ.
++    # Trước đây @news_gone là 301 /, không phải 410. Không có danh sách URL cũ đã cố ý gỡ,
++    # nên 404 (không phải 410).
++    location /news/ {
++        include /etc/nginx/snippets/solutioncoop-security-headers.conf;
++        add_header Cache-Control "no-cache" always;
++        try_files $uri $uri.html =404;
+     }
+-    location @news_gone { return 301 /; }
+ 
+     location ^~ /_next/static/ {
+         include /etc/nginx/snippets/solutioncoop-security-headers.conf;

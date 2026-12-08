@@ -11,7 +11,7 @@ export function pageMeta(path: string, title: string, description: string): Meta
   return {
     title,
     description,
-    alternates: { canonical: path },
+    alternates: { canonical: url },
     openGraph: {
       type: "website",
       locale: "ja_JP",

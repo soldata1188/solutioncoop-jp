@@ -379,3 +379,19 @@ export function relatedTopics(article: TopicArticle, limit = 3): TopicArticle[] 
 export function topicsInOrder(): TopicArticle[] {
   return topicArticles;
 }
+
+/** この欄で最も新しい掲載日。マストヘッドの日付に使う */
+export function topicEditionDate(): string {
+  return topicArticles.reduce((max, item) => (item.publishedAt > max ? item.publishedAt : max), topicArticles[0]?.publishedAt ?? "");
+}
+
+/**
+ * NEW の基準。掲載日が、この欄で最も新しい掲載日から 7 日以内。
+ * ビルド時刻ではなく掲載日同士で比べるので、静的書き出しでも結果が揺れない。
+ */
+export function topicIsNew(article: TopicArticle): boolean {
+  const newest = Date.parse(topicEditionDate());
+  const published = Date.parse(article.publishedAt);
+  if (Number.isNaN(newest) || Number.isNaN(published)) return false;
+  return newest - published <= 7 * 24 * 60 * 60 * 1000;
+}

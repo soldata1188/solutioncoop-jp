@@ -2,18 +2,16 @@ import Link from "next/link";
 import {
   TOPIC_CATEGORIES,
   TOPIC_SECTION,
+  topicAgoLabel,
   topicDateLabel,
-  topicIsNew,
+  topicImageAlt,
+  topicSourceOrg,
   topicsByCategory,
   type TopicArticle,
   type TopicCategory,
 } from "@/lib/topics";
 
-const serif = {
-  fontFamily: '"Yu Mincho", YuMincho, "Hiragino Mincho ProN", "Noto Serif JP", "MS PMincho", serif',
-} as const;
-
-/** 白文字とのコントラストはいずれも 4.5:1 以上。サイトの緑・金・青の系統に揃えた識別色 */
+/** 白文字とのコントラストはいずれも 4.5:1 以上 */
 const CATEGORY_COLOR: Record<TopicCategory, string> = {
   育成就労: "#036C2E",
   特定技能: "#1257B0",
@@ -22,36 +20,31 @@ const CATEGORY_COLOR: Record<TopicCategory, string> = {
   業界動向: "#0F5C5A",
 };
 
-/**
- * 主な出典。OTIT の表示名は 2026-12-08 に https://www.otit.go.jp/ を開き、
- * ページの標題が「外国人技能実習機構」だったため、その名称を使う。
- */
 export const TOPIC_OFFICIAL_SOURCES = [
   { name: "出入国在留管理庁", url: "https://www.moj.go.jp/isa/" },
   { name: "厚生労働省", url: "https://www.mhlw.go.jp/" },
   { name: "外国人技能実習機構", url: "https://www.otit.go.jp/" },
 ] as const;
 
+const AI_CAPTION = "イメージ画像（AI生成）";
+
 export function TopicsMasthead({ date }: { date: string }) {
   return (
-    <header className="border-b-4 border-ink bg-white px-4 py-5 sm:px-6 sm:py-6">
-      <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-3">
+    <header className="bg-white px-4 py-4 sm:px-6">
+      <div className="flex flex-wrap items-end justify-between gap-3">
         <div className="min-w-0">
-          <p className="text-[12px] font-bold tracking-[0.14em] text-primary-dark">公的発表の要約</p>
-          <h1 className="mt-1 text-[36px] leading-none text-ink sm:text-[52px]" style={serif}>
-            {TOPIC_SECTION}
-          </h1>
-          <p className="mt-3 max-w-[40rem] text-[14px] leading-relaxed text-body sm:text-[15px]">
-            育成就労・特定技能・技能実習について、官公庁が公表した内容を分野ごとに整理しています。組合の活動報告は
+          <h1 className="text-[26px] font-bold leading-tight tracking-tight text-ink sm:text-[32px]">{TOPIC_SECTION}</h1>
+          <p className="mt-1 max-w-[40rem] text-[14px] leading-relaxed text-body">
+            官公庁が公表した内容の要約です。組合の活動報告は
             <Link href="/news" className="mx-1 font-bold text-primary-dark underline underline-offset-2">
               活動情報
             </Link>
-            です。
+            に掲載しています。
           </p>
         </div>
-        <p className="text-left sm:text-right">
-          <span className="block text-[12px] font-bold tracking-wide text-muted">掲載日</span>
-          <time dateTime={date} className="mt-1 block text-[22px] leading-none text-ink sm:text-[26px]" style={serif}>
+        <p className="text-[13px] text-muted">
+          掲載日{" "}
+          <time dateTime={date} className="font-bold text-ink">
             {topicDateLabel(date)}
           </time>
         </p>
@@ -62,25 +55,23 @@ export function TopicsMasthead({ date }: { date: string }) {
 
 export function TopicTabs() {
   return (
-    <nav aria-label="カテゴリ" className="border-b border-black/10 bg-white">
+    <nav aria-label="カテゴリ" className="sticky top-[57px] z-30 border-y border-black/10 bg-white/95 backdrop-blur-sm">
       <ul className="flex gap-2 overflow-x-auto px-4 py-2 sm:px-6">
-        {TOPIC_CATEGORIES.map((category) => {
-          const count = topicsByCategory(category).length;
-          const color = CATEGORY_COLOR[category];
-          return (
-            <li key={category} className="shrink-0">
-              <a
-                href={`#topic-${category}`}
-                className="inline-flex min-h-11 items-center gap-2 rounded-full border bg-white px-3 text-[13px] font-bold no-underline hover:bg-strip"
-                style={{ borderColor: color, color }}
-              >
-                <span aria-hidden="true" className="size-2.5 rounded-full" style={{ background: color }} />
-                {category}
-                <span className="text-[12px] font-normal text-muted">{count}</span>
-              </a>
-            </li>
-          );
-        })}
+        <li className="shrink-0">
+          <a href="#top" className="inline-flex min-h-11 items-center rounded-full bg-ink px-3 text-[13px] font-bold text-white no-underline">
+            トップ
+          </a>
+        </li>
+        {TOPIC_CATEGORIES.map((category) => (
+          <li key={category} className="shrink-0">
+            <a
+              href={`#topic-${category}`}
+              className="inline-flex min-h-11 items-center rounded-full bg-strip px-3 text-[13px] font-bold text-ink no-underline hover:bg-black/5"
+            >
+              {category}
+            </a>
+          </li>
+        ))}
       </ul>
     </nav>
   );
@@ -92,7 +83,7 @@ function Pattern({ category }: { category: TopicCategory }) {
     return (
       <g>
         {Array.from({ length: 6 }, (_, i) => (
-          <circle key={i} cx={20 + (i % 3) * 70} cy={24 + Math.floor(i / 3) * 56} r="16" {...common} />
+          <circle key={i} cx={24 + (i % 3) * 64} cy={28 + Math.floor(i / 3) * 52} r="14" {...common} />
         ))}
       </g>
     );
@@ -100,11 +91,8 @@ function Pattern({ category }: { category: TopicCategory }) {
   if (category === "特定技能") {
     return (
       <g>
-        {Array.from({ length: 5 }, (_, i) => (
-          <path key={i} d={`M0 ${18 + i * 22}H200`} {...common} />
-        ))}
         {Array.from({ length: 4 }, (_, i) => (
-          <path key={`v${i}`} d={`M${30 + i * 48} 0V120`} {...common} />
+          <path key={i} d={`M0 ${24 + i * 24}H200`} {...common} />
         ))}
       </g>
     );
@@ -112,8 +100,8 @@ function Pattern({ category }: { category: TopicCategory }) {
   if (category === "技能実習") {
     return (
       <g>
-        {Array.from({ length: 8 }, (_, i) => (
-          <path key={i} d={`M${-20 + i * 28} 0L${20 + i * 28} 120`} {...common} />
+        {Array.from({ length: 7 }, (_, i) => (
+          <path key={i} d={`M${-10 + i * 30} 0L${30 + i * 30} 120`} {...common} />
         ))}
       </g>
     );
@@ -122,202 +110,160 @@ function Pattern({ category }: { category: TopicCategory }) {
     return (
       <g>
         {Array.from({ length: 5 }, (_, i) => (
-          <rect key={i} x={16 + i * 36} y="16" width="14" height="88" fill="#fff" fillOpacity="0.14" />
+          <rect key={i} x={18 + i * 36} y="18" width="12" height="84" fill="#fff" fillOpacity="0.16" />
         ))}
       </g>
     );
   }
   return (
     <g>
-      <circle cx="150" cy="60" r="46" {...common} />
-      <circle cx="150" cy="60" r="28" {...common} />
-      <circle cx="36" cy="28" r="18" {...common} />
+      <circle cx="156" cy="58" r="36" {...common} />
+      <circle cx="156" cy="58" r="18" {...common} />
     </g>
   );
 }
 
-function MarkIcon({ category }: { category: TopicCategory }) {
-  const props = { fill: "none", stroke: "#fff", strokeWidth: 1.6, strokeLinecap: "round" as const, strokeLinejoin: "round" as const };
-  if (category === "育成就労") {
-    return (
-      <g {...props}>
-        <path d="M12 20c0-6 4-10 8-10s8 4 8 10" />
-        <path d="M20 10V4" />
-        <path d="M8 20h24" />
-      </g>
-    );
-  }
-  if (category === "特定技能") {
-    return (
-      <g {...props}>
-        <circle cx="20" cy="14" r="6" />
-        <path d="M8 28c1.5-5 6-7 12-7s10.5 2 12 7" />
-      </g>
-    );
-  }
-  if (category === "技能実習") {
-    return (
-      <g {...props}>
-        <rect x="8" y="8" width="16" height="20" rx="2" />
-        <path d="M12 14h8M12 18h8M12 22h5" />
-      </g>
-    );
-  }
-  if (category === "法改正・行政") {
-    return (
-      <g {...props}>
-        <path d="M8 8h16v20H8z" />
-        <path d="M12 8V6h12v18" />
-      </g>
-    );
-  }
+export function TopicThumb({ category, size }: { category: TopicCategory; size: "wide" | "square" }) {
+  const frame = size === "wide" ? "aspect-video w-full" : "size-[92px]";
   return (
-    <g {...props}>
-      <path d="M6 24l8-8 6 5 10-12" />
-      <path d="M22 9h8v8" />
-    </g>
-  );
-}
-
-export function TopicThumb({ category, size }: { category: TopicCategory; size: "hero" | "card" | "row" }) {
-  const color = CATEGORY_COLOR[category];
-  const frame = size === "hero" ? "min-h-[168px] sm:min-h-[220px]" : size === "card" ? "aspect-[16/9]" : "h-[76px] w-[92px] shrink-0";
-  return (
-    <div className={`relative overflow-hidden ${frame}`} style={{ background: color }} aria-hidden="true">
-      <svg className="absolute inset-0 h-full w-full" viewBox="0 0 200 120" preserveAspectRatio="xMidYMid slice">
+    <div className={`relative overflow-hidden ${frame}`} style={{ background: CATEGORY_COLOR[category] }} aria-hidden="true">
+      <svg className="absolute inset-0 h-full w-full" viewBox="0 0 200 112" preserveAspectRatio="xMidYMid slice">
         <Pattern category={category} />
       </svg>
-      <svg className="absolute right-3 top-3 size-8 opacity-80" viewBox="0 0 40 36">
-        <MarkIcon category={category} />
-      </svg>
-      {size !== "row" ? (
-        <p className="absolute bottom-3 left-4 right-12 text-[20px] font-bold leading-tight text-white sm:text-[24px]" style={serif}>
-          {category}
-        </p>
+      {size === "wide" ? (
+        <p className="absolute bottom-2 left-3 text-[14px] font-bold text-white">{category}</p>
       ) : null}
     </div>
   );
 }
 
-function CategoryPill({ category }: { category: TopicCategory }) {
+export function TopicMedia({
+  article,
+  variant,
+  priority = false,
+  full = false,
+}: {
+  article: TopicArticle;
+  variant: "wide" | "square";
+  priority?: boolean;
+  /** 記事ページでは横幅いっぱいに出す */
+  full?: boolean;
+}) {
+  const src = variant === "square" ? article.imageSquare || article.image : article.image;
+  const squareFromWide = variant === "square" && !article.imageSquare && Boolean(article.image);
+  const objectPosition = squareFromWide ? article.imageSquarePosition || "center" : undefined;
+  const wideBox = full ? "w-full overflow-hidden rounded-xl" : "w-full overflow-hidden rounded-xl md:w-[240px] md:shrink-0";
+  if (!src) {
+    return (
+      <div className={variant === "wide" ? wideBox : "size-[92px] shrink-0 overflow-hidden rounded-xl"}>
+        <TopicThumb category={article.category} size={variant} />
+      </div>
+    );
+  }
+  const wide = variant === "wide";
   return (
-    <span
-      className="inline-flex min-h-6 items-center rounded-full px-2.5 text-[12px] font-bold text-white"
-      style={{ background: CATEGORY_COLOR[category] }}
-    >
-      {category}
-    </span>
+    <figure className={wide ? (full ? "w-full" : "w-full md:w-[240px] md:shrink-0") : "w-[92px] shrink-0"}>
+      <div className={`overflow-hidden rounded-xl bg-strip ${wide ? "aspect-video w-full" : "size-[92px]"}`}>
+        <img
+          src={src}
+          alt={topicImageAlt(article)}
+          width={wide ? 1200 : 800}
+          height={wide ? 675 : 800}
+          loading={priority ? "eager" : "lazy"}
+          fetchPriority={priority ? "high" : "low"}
+          decoding="async"
+          className="h-full w-full object-cover"
+          style={objectPosition ? { objectPosition } : undefined}
+          {...(wide && article.image
+            ? {
+                srcSet: `${article.image.replace(/\.webp$/, "-640.webp")} 640w, ${article.image} 1200w`,
+                sizes: full ? "(min-width: 720px) 680px, 100vw" : "(min-width: 768px) 240px, 100vw",
+              }
+            : {})}
+        />
+      </div>
+      <figcaption className="mt-1 text-[12px] leading-snug text-muted">{AI_CAPTION}</figcaption>
+    </figure>
   );
 }
 
-function NewBadge() {
+export function TopicByline({ article }: { article: TopicArticle }) {
   return (
-    <span className="inline-flex min-h-6 items-center rounded-full bg-ink px-2 text-[11px] font-bold tracking-wide text-white">
-      NEW
-    </span>
-  );
-}
-
-function TopicMeta({ article }: { article: TopicArticle }) {
-  return (
-    <p className="text-[12px] leading-relaxed text-muted">
-      掲載日 <time dateTime={article.publishedAt}>{topicDateLabel(article.publishedAt)}</time>
+    <p className="mt-1 text-[12px] leading-relaxed text-muted">
+      <span className="text-body">{topicSourceOrg(article)}</span>
+      <span aria-hidden="true"> · </span>
+      <time dateTime={article.publishedAt}>{topicDateLabel(article.publishedAt)}</time>
+      <span aria-hidden="true"> · </span>
+      <span data-topic-ago={article.publishedAt}>{topicAgoLabel(article.publishedAt)}</span>
     </p>
   );
 }
 
-const cardClass =
-  "block overflow-hidden rounded-site bg-white text-inherit no-underline shadow-card motion-safe:transition motion-safe:duration-200 motion-safe:hover:-translate-y-0.5 motion-safe:hover:shadow-[0_10px_28px_rgb(0_0_0/0.1)]";
-
-export function TopicHero({ article }: { article: TopicArticle }) {
-  return (
-    <article>
-      <Link href={`/topics/${article.id}`} className={`${cardClass} md:grid md:grid-cols-[minmax(0,42%)_1fr]`}>
-        <TopicThumb category={article.category} size="hero" />
-        <div className="p-5 sm:p-7">
-          <p className="flex flex-wrap items-center gap-2">
-            <CategoryPill category={article.category} />
-            {topicIsNew(article) ? <NewBadge /> : null}
-          </p>
-          <h2 className="mt-3 text-[28px] leading-snug text-ink sm:text-[36px]" style={serif}>
-            {article.title}
-          </h2>
-          <p className="mt-3 line-clamp-3 text-[16px] leading-relaxed text-body">{article.lead}</p>
-          <div className="mt-4">
-            <TopicMeta article={article} />
-          </div>
-        </div>
-      </Link>
-    </article>
-  );
+function isCategoryAnchor(article: TopicArticle): boolean {
+  return topicsByCategory(article.category)[0]?.id === article.id;
 }
 
-export function TopicMediumCard({ article }: { article: TopicArticle }) {
+export function TopicCluster({
+  lead,
+  related,
+  priority = false,
+}: {
+  lead: TopicArticle;
+  related: TopicArticle[];
+  priority?: boolean;
+}) {
   return (
-    <article>
-      <Link href={`/topics/${article.id}`} className={cardClass}>
-        <TopicThumb category={article.category} size="card" />
-        <div className="p-4">
-          <p className="flex flex-wrap items-center gap-2">
-            <CategoryPill category={article.category} />
-            {topicIsNew(article) ? <NewBadge /> : null}
-          </p>
-          <h2 className="mt-2 text-[18px] leading-snug text-ink sm:text-[20px]" style={serif}>
-            {article.title}
-          </h2>
-          <div className="mt-2">
-            <TopicMeta article={article} />
-          </div>
-        </div>
-      </Link>
-    </article>
-  );
-}
-
-export function TopicList({ articles }: { articles: TopicArticle[] }) {
-  return (
-    <ul className="divide-y divide-black/10 overflow-hidden rounded-site bg-white shadow-card">
-      {articles.map((article) => (
-        <li key={article.id}>
-          <Link href={`/topics/${article.id}`} className="flex items-center gap-3 p-3 no-underline hover:bg-strip sm:gap-4 sm:p-4">
-            <TopicThumb category={article.category} size="row" />
-            <span className="min-w-0">
-              <span className="flex flex-wrap items-center gap-2">
-                <CategoryPill category={article.category} />
-                {topicIsNew(article) ? <NewBadge /> : null}
-              </span>
-              <span className="mt-1 block text-[16px] leading-snug text-ink sm:text-[18px]" style={serif}>
-                {article.title}
-              </span>
-              <TopicMeta article={article} />
+    <section className="rounded-2xl bg-white p-4 shadow-sm ring-1 ring-black/[0.06] sm:p-5">
+      <article id={isCategoryAnchor(lead) ? `topic-${lead.category}` : undefined} className="scroll-mt-32">
+        <Link href={`/topics/${lead.id}`} className="flex flex-col gap-3 no-underline md:flex-row md:items-start">
+          <span className="order-2 min-w-0 flex-1 md:order-1">
+            <span className="text-[12px] font-bold" style={{ color: CATEGORY_COLOR[lead.category] }}>
+              {lead.category}
             </span>
-          </Link>
-        </li>
-      ))}
-    </ul>
+            <span className="mt-1 block text-[20px] font-bold leading-snug text-ink sm:text-[22px]">{lead.title}</span>
+            <TopicByline article={lead} />
+          </span>
+          <span className="order-1 md:order-2">
+            <TopicMedia article={lead} variant="wide" priority={priority} />
+          </span>
+        </Link>
+      </article>
+      {related.length > 0 ? (
+        <ul className="mt-2 border-t border-black/10">
+          {related.map((article) => (
+            <li key={article.id} id={isCategoryAnchor(article) ? `topic-${article.category}` : undefined} className="scroll-mt-32 border-b border-black/10 last:border-b-0">
+              <Link href={`/topics/${article.id}`} className="flex items-start gap-3 py-3 no-underline">
+                <span className="min-w-0 flex-1">
+                  <span className="text-[12px] font-bold" style={{ color: CATEGORY_COLOR[article.category] }}>
+                    {article.category}
+                  </span>
+                  <span className="mt-0.5 block text-[15px] font-bold leading-snug text-ink">{article.title}</span>
+                  <TopicByline article={article} />
+                </span>
+                <TopicMedia article={article} variant="square" />
+              </Link>
+            </li>
+          ))}
+        </ul>
+      ) : null}
+    </section>
   );
 }
 
-export function TopicsRankList({ articles }: { articles: TopicArticle[] }) {
+export function TopicsLatest({ articles }: { articles: TopicArticle[] }) {
   return (
-    <section className="rounded-site bg-white p-4 shadow-card" aria-labelledby="topic-latest">
-      <h2 id="topic-latest" className="border-b-2 border-ink pb-2 text-[18px] text-ink" style={serif}>
-        最新ニュース
+    <section className="rounded-2xl bg-white p-4 shadow-sm ring-1 ring-black/[0.06]" aria-labelledby="topic-latest">
+      <h2 id="topic-latest" className="text-[16px] font-bold text-ink">
+        最新
       </h2>
       <ol className="mt-2">
         {articles.map((article, index) => (
           <li key={article.id} className="border-b border-black/10 last:border-b-0">
             <Link href={`/topics/${article.id}`} className="flex min-h-11 items-start gap-3 py-3 no-underline">
-              <span className="w-8 shrink-0 text-[22px] leading-none text-primary-dark" style={serif}>
-                {String(index + 1).padStart(2, "0")}
-              </span>
+              <span className="w-6 shrink-0 text-[14px] font-bold text-muted">{index + 1}</span>
               <span className="min-w-0">
-                <span className="text-[12px] font-bold" style={{ color: CATEGORY_COLOR[article.category] }}>
-                  {article.category}
-                </span>
-                <span className="mt-0.5 block text-[14px] leading-snug text-ink hover:text-primary-dark" style={serif}>
-                  {article.title}
-                </span>
+                <span className="block text-[14px] font-bold leading-snug text-ink">{article.title}</span>
+                <TopicByline article={article} />
               </span>
             </Link>
           </li>
@@ -329,8 +275,8 @@ export function TopicsRankList({ articles }: { articles: TopicArticle[] }) {
 
 export function TopicsSourceBox() {
   return (
-    <section className="rounded-site bg-white p-4 shadow-card" aria-labelledby="topic-sources">
-      <h2 id="topic-sources" className="border-b-2 border-ink pb-2 text-[18px] text-ink" style={serif}>
+    <section className="rounded-2xl bg-white p-4 shadow-sm ring-1 ring-black/[0.06]" aria-labelledby="topic-sources">
+      <h2 id="topic-sources" className="text-[16px] font-bold text-ink">
         主な出典
       </h2>
       <ul className="mt-1">
@@ -351,49 +297,26 @@ export function TopicsSourceBox() {
   );
 }
 
-export function TopicCategorySections() {
-  return (
-    <div className="mt-10 space-y-8">
-      {TOPIC_CATEGORIES.map((category) => {
-        const articles = topicsByCategory(category);
-        return (
-          <section key={category} id={`topic-${category}`} className="scroll-mt-24" aria-labelledby={`topic-h-${category}`}>
-            <h2 id={`topic-h-${category}`} className="flex items-center gap-2 text-[22px] text-ink" style={serif}>
-              <span aria-hidden="true" className="h-6 w-1.5" style={{ background: CATEGORY_COLOR[category] }} />
-              {category}
-            </h2>
-            {articles.length === 0 ? (
-              <p className="mt-3 text-[13px] text-muted">この欄の記事はまだありません。</p>
-            ) : (
-              <ul className="mt-3 grid gap-3 sm:grid-cols-2">
-                {articles.map((article) => (
-                  <li key={article.id}>
-                    <Link href={`/topics/${article.id}`} className={`${cardClass} p-4`}>
-                      <CategoryPill category={article.category} />
-                      <span className="mt-2 block text-[16px] leading-snug text-ink" style={serif}>
-                        {article.title}
-                      </span>
-                      <span className="mt-2 block">
-                        <TopicMeta article={article} />
-                      </span>
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            )}
-          </section>
-        );
-      })}
-    </div>
-  );
-}
-
-export function TopicCategoryPill({ category }: { category: TopicCategory }) {
-  return <CategoryPill category={category} />;
+/** ビルド時の「◯日前」を、開いた日の日本時間で置き換える */
+export function TopicAgoScript() {
+  const code = `(function(){
+    function day(ms){return Math.floor((ms+9*60*60*1000)/86400000)}
+    function label(iso){
+      var published=Date.parse(iso+"T00:00:00+09:00");
+      if(isNaN(published))return "";
+      var days=day(Date.now())-day(published);
+      if(days<=0)return "今日";
+      return days+"日前";
+    }
+    document.querySelectorAll("[data-topic-ago]").forEach(function(el){
+      var iso=el.getAttribute("data-topic-ago");
+      var text=iso?label(iso):"";
+      if(text)el.textContent=text;
+    });
+  })();`;
+  return <script dangerouslySetInnerHTML={{ __html: code }} />;
 }
 
 export function topicCategoryColor(category: TopicCategory): string {
   return CATEGORY_COLOR[category];
 }
-
-export const topicSerif = serif;

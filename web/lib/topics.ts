@@ -12,7 +12,9 @@
  * 2. category は TOPIC_CATEGORIES のどれか一つ。
  * 3. publishedAt は掲載日（YYYY-MM-DD）。sourcePublished は出典の公表日の表記。
  * 4. title、lead、blocks、sources、note は原稿の文言をそのまま入れる。出典URLも原稿のまま。
- * 5. web で npm run build すると、/topics と /topics/<id>、サイトマップに載ります。写真は使いません。
+ * 5. イラストを載せるときは image（16:9 の webp）、imageSquare（正方形の webp、省略可）、imageAlt を足す。
+ *    無い記事はカテゴリの図版に戻る。画像が無いとき JSON-LD と og:image には記事画像を足さない。
+ * 6. web で npm run build すると、/topics と /topics/<id>、サイトマップに載ります。
  */
 
 export const TOPIC_SECTION = "外国人材ニュース";
@@ -40,11 +42,22 @@ export type TopicArticle = {
   blocks: TopicBlock[];
   sources: TopicSource[];
   note: string;
+  /** 16:9 の webp（例: /images/topics/example.webp）。無いときはカテゴリ図版 */
+  image?: string;
+  /** 正方形の webp。無いときは image を正方形に切り抜いて表示 */
+  imageSquare?: string;
+  /** 正方形が無いとき、横長画像のどの位置を見せるか（例: 85% center） */
+  imageSquarePosition?: string;
+  /** image か imageSquare があるときの代替テキスト */
+  imageAlt?: string;
 };
 
 export const topicArticles: TopicArticle[] = [
   {
     id: "agriculture-operation-guidelines",
+    image: "/topics/agriculture-operation-guidelines.webp",
+    imageSquare: "/topics/agriculture-operation-guidelines-sq.webp",
+    imageAlt: "青空の下、田畑とビニールハウスが広がる日本の農村で、麦わら帽子をかぶった農業従事者たちが野菜の手入れや収穫をしているイラスト。",
     title: "育成就労制度「農業分野」の運用要領が公表されました ― 直接雇用・派遣の両形態と、協議会加入などの基準を明示",
     category: "育成就労",
     publishedAt: "2026-12-08",
@@ -101,6 +114,9 @@ export const topicArticles: TopicArticle[] = [
   },
   {
     id: "construction-operation-guidelines",
+    image: "/topics/construction-operation-guidelines.webp",
+    imageSquare: "/topics/construction-operation-guidelines-sq.webp",
+    imageAlt: "タワークレーンと鉄骨の建物が建つ建設現場で、ヘルメットを着けた作業員3人がテーブルの図面を囲んで確認しているイラスト。",
     title: "育成就労制度「建設分野」の運用要領が公表されました ― 建設業許可・CCUS登録・協議会加入などが要件に",
     category: "育成就労",
     publishedAt: "2026-12-08",
@@ -158,6 +174,9 @@ export const topicArticles: TopicArticle[] = [
   },
   {
     id: "training-plan-fee-payment",
+    image: "/topics/training-plan-fee-payment.webp",
+    imageSquarePosition: "85% center",
+    imageAlt: "窓辺の明るいオフィスで、スタッフがノートパソコンでチェックマークの付いた申請フォームを入力し、机の上に払込票のような書類や電卓が置かれているイラスト。",
     title: "技能実習計画の認定申請手数料、払込方法が変更に ― 12月15日以降は「払込票発行入力フォーム」で払込票を取り寄せ",
     category: "技能実習",
     publishedAt: "2026-12-08",
@@ -208,6 +227,9 @@ export const topicArticles: TopicArticle[] = [
   },
   {
     id: "employment-terms-forms",
+    image: "/topics/employment-terms-forms.webp",
+    imageSquare: "/topics/employment-terms-forms-sq.webp",
+    imageAlt: "和の趣のある明るい部屋で、スーツ姿の雇用主と女性が机越しに握手を交わし、机の上に雇用契約書のような書類と万年筆が置かれているイラスト。",
     title: "「雇用契約書及び雇用条件書」の参考様式が改正されました ― 待遇差の説明を求められる旨と窓口の記載を追加",
     category: "法改正・行政",
     publishedAt: "2026-12-08",
@@ -258,6 +280,9 @@ export const topicArticles: TopicArticle[] = [
   },
   {
     id: "field-policy-expert-meeting",
+    image: "/topics/field-policy-expert-meeting.webp",
+    imageSquare: "/topics/field-policy-expert-meeting-sq.webp",
+    imageAlt: "都市の眺望が見える会議室で、有識者たちがマイクの置かれた円卓を囲み、意見を交わしているイラスト。",
     title: "分野別運用方針の改正に向けた有識者会議、「主な御意見と対応等」を公表 ― 受入れ見込数の充足状況は原則毎月更新へ",
     category: "業界動向",
     publishedAt: "2026-12-08",
@@ -308,6 +333,9 @@ export const topicArticles: TopicArticle[] = [
   },
   {
     id: "specified-skill-food-service-review",
+    image: "/topics/specified-skill-food-service-review.webp",
+    imageSquare: "/topics/specified-skill-food-service-review-sq.webp",
+    imageAlt: "明るい飲食店の厨房で、2人のスタッフが鍋をかき混ぜたり料理を盛り付けたりしており、カウンターにラーメンやサラダなどの料理が並んでいるイラスト。",
     title: "特定技能1号（外食業分野）の在留諸申請の審査状況を更新 ― 2026年4月13日以降に受理した認定証明書交付申請は原則不交付",
     category: "特定技能",
     publishedAt: "2026-12-08",
@@ -394,4 +422,25 @@ export function topicIsNew(article: TopicArticle): boolean {
   const published = Date.parse(article.publishedAt);
   if (Number.isNaN(newest) || Number.isNaN(published)) return false;
   return newest - published <= 7 * 24 * 60 * 60 * 1000;
+}
+
+/** 出典欄の先頭にある機関名。原稿の出典名は変えない */
+export function topicSourceOrg(article: TopicArticle): string {
+  const name = article.sources[0]?.name ?? "";
+  const head = name.split("「")[0]?.trim();
+  return head || name;
+}
+
+/** 掲載日からの日数。日本時間の暦日で比べる。0日は「今日」 */
+export function topicAgoLabel(iso: string, now = Date.now()): string {
+  const published = Date.parse(`${iso}T00:00:00+09:00`);
+  if (Number.isNaN(published)) return "";
+  const day = (ms: number) => Math.floor((ms + 9 * 60 * 60 * 1000) / (24 * 60 * 60 * 1000));
+  const days = day(now) - day(published);
+  if (days <= 0) return "今日";
+  return `${days}日前`;
+}
+
+export function topicImageAlt(article: TopicArticle): string {
+  return article.imageAlt?.trim() || article.title;
 }

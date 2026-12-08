@@ -11,13 +11,13 @@ export function TopicsMasthead({ date }: { date: string }) {
       <h1 className="text-center text-[32px] leading-tight text-ink sm:text-[40px]" style={serif}>
         {TOPIC_SECTION}
       </h1>
-      <p className="mt-2 text-center text-[13px] text-muted">最新の出典日 {topicDateLabel(date)}</p>
+      <p className="mt-2 text-center text-[13px] text-muted">掲載日 {topicDateLabel(date)}</p>
       <p className="mt-3 border-t border-line pt-3 text-center text-[13px] leading-relaxed text-body">
-        出入国在留管理庁、厚生労働省、外国人技能実習機構などが公表した内容の要約です。組合の活動報告は
+        公的機関が公表した内容の要約です。組合の活動報告は
         <Link href="/news" className="font-bold text-primary-dark underline underline-offset-2">
           活動情報
         </Link>
-        に掲載しています。育成就労制度に向けて準備中。
+        に掲載しています。
       </p>
     </header>
   );
@@ -25,12 +25,13 @@ export function TopicsMasthead({ date }: { date: string }) {
 
 export function TopicKicker({ article }: { article: TopicArticle }) {
   return (
-    <p className="flex flex-wrap items-baseline gap-x-3 gap-y-1 text-[12px] font-bold">
-      <span className="text-primary-dark">{article.category}</span>
-      <time dateTime={article.publishedAt} className="font-normal text-muted">
-        {topicDateLabel(article.publishedAt)}
-      </time>
-    </p>
+    <div className="space-y-1 text-[12px] leading-relaxed">
+      <p className="font-bold text-primary-dark">{article.category}</p>
+      <p className="text-muted">
+        掲載日 <time dateTime={article.publishedAt}>{topicDateLabel(article.publishedAt)}</time>
+      </p>
+      <p className="text-muted">出典の公表日 {article.sourcePublished}</p>
+    </div>
   );
 }
 
@@ -63,9 +64,9 @@ export function TopicsSidebar({ articles }: { articles: TopicArticle[] }) {
               <span className="mt-1 block text-[15px] leading-snug text-ink group-hover:text-primary-dark" style={serif}>
                 {article.title}
               </span>
-              <time dateTime={article.publishedAt} className="mt-1 block text-[12px] text-muted">
-                {topicDateLabel(article.publishedAt)}
-              </time>
+              <span className="mt-1 block text-[12px] leading-relaxed text-muted">
+                掲載日 <time dateTime={article.publishedAt}>{topicDateLabel(article.publishedAt)}</time>
+              </span>
             </Link>
           </li>
         ))}
@@ -88,9 +89,10 @@ export function TopicCategoryGrid({ groups }: { groups: { category: (typeof TOPI
             <ul className="mt-3 space-y-4">
               {group.articles.map((article) => (
                 <li key={article.id}>
-                  <time dateTime={article.publishedAt} className="text-[12px] text-muted">
-                    {topicDateLabel(article.publishedAt)}
-                  </time>
+                  <p className="text-[12px] leading-relaxed text-muted">
+                    掲載日 <time dateTime={article.publishedAt}>{topicDateLabel(article.publishedAt)}</time>
+                  </p>
+                  <p className="text-[12px] leading-relaxed text-muted">出典の公表日 {article.sourcePublished}</p>
                   <h3 className="mt-1 text-[17px] leading-snug" style={serif}>
                     <Link href={`/topics/${article.id}`} className="text-ink no-underline hover:text-primary-dark">
                       {article.title}

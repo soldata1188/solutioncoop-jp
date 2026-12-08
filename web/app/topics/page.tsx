@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { pageMeta } from "@/lib/meta";
-import { TOPIC_CATEGORIES, TOPIC_SECTION, topicsByCategory, topicsNewestFirst } from "@/lib/topics";
+import { TOPIC_CATEGORIES, TOPIC_SECTION, topicArticles, topicsByCategory } from "@/lib/topics";
 import { TopicCategoryGrid, TopicHeadline, TopicKicker, TopicsMasthead, TopicsSidebar } from "@/components/TopicsPaper";
 
 const description = "出入国在留管理庁、厚生労働省、外国人技能実習機構などが公表した育成就労・特定技能・技能実習のニュースを要約して掲載しています。";
@@ -8,9 +8,8 @@ const description = "出入国在留管理庁、厚生労働省、外国人技�
 export const metadata: Metadata = pageMeta("/topics", TOPIC_SECTION, description);
 
 export default function TopicsPage() {
-  const newest = topicsNewestFirst();
-  const lead = newest[0];
-  const side = newest.slice(1, 5);
+  const lead = topicArticles[0];
+  const side = topicArticles.slice(1);
   const groups = TOPIC_CATEGORIES.map((category) => ({ category, articles: topicsByCategory(category) }));
 
   return (
@@ -21,7 +20,7 @@ export default function TopicsPage() {
           <article className="border border-line bg-white p-4 sm:p-6">
             <TopicKicker article={lead} />
             <TopicHeadline article={lead} size="lead" />
-            <p className="mt-4 text-[15px] leading-relaxed text-body">{lead.summary[0]}</p>
+            <p className="mt-4 text-[15px] leading-relaxed text-body">{lead.lead}</p>
           </article>
           <TopicsSidebar articles={side} />
         </div>

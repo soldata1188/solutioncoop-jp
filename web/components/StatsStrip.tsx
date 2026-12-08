@@ -31,7 +31,7 @@ export function StatsStrip({ children }: { children?: React.ReactNode }) {
               <source type="image/avif" sizes={SDGS_SIZES} srcSet={SDGS_AVIF} />
               <source type="image/webp" sizes={SDGS_SIZES} srcSet={SDGS_WEBP} />
               <img
-                src="/images/sdgs-logo-yoko-880.webp"
+                src="/images/sdgs-logo-yoko-440.webp"
                 alt="SDGs未来都市・堺"
                 width={6579}
                 height={1851}

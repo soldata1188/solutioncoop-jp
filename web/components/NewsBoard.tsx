@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { newsItems, newsSrcSet, type NewsItem } from "@/lib/news";
+import Link from "next/link";
+import { newsCardTitle, newsItems, newsSrcSet, type NewsItem } from "@/lib/news";
 
 /** カードは原文の最初の一文だけ。言い換えない。 */
 function firstSentence(text: string): string {
@@ -94,7 +95,11 @@ export function NewsBoard() {
                 <CardImage item={item} />
               </div>
               <div className="flex flex-1 flex-col px-4 py-4">
-                <h3 className="text-base font-bold leading-snug text-ink">{item.shortTitle}</h3>
+                <h3 className="text-base font-bold leading-snug text-ink">
+                  <Link href={`/news/${item.id}`} prefetch={false} className="text-ink no-underline hover:text-primary-dark">
+                    {newsCardTitle(item)}
+                  </Link>
+                </h3>
                 {firstSentence(item.text).replace(/。$/, "") !== (item.shortTitle ?? "") ? (
                   <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-muted">{firstSentence(item.text)}</p>
                 ) : null}

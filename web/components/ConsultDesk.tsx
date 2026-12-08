@@ -94,7 +94,7 @@ export function ConsultDesk({
       <ul className="mt-8 grid w-full grid-cols-3 gap-x-1 sm:flex sm:w-auto sm:flex-wrap sm:items-start sm:justify-center sm:gap-8">
         {CONSULT_LANGUAGES.map((lang) => (
           <li key={lang.en} className="flex min-w-0 flex-col items-center sm:w-28">
-            <Image src={lang.flag} alt="" width={lang.width} height={lang.height} unoptimized className="h-8 w-12 object-contain ring-1 ring-line sm:w-auto" />
+            <Image src={lang.flag} alt={lang.ja === "ベトナム語" ? "ベトナムの国旗" : lang.ja === "インドネシア語" ? "インドネシアの国旗" : "フィリピンの国旗"} width={lang.width} height={lang.height} unoptimized className="h-8 w-12 object-contain ring-1 ring-line sm:w-auto" />
             <span className="mt-2 text-sm font-bold leading-tight text-ink">{lang.ja}</span>
             <span className="text-xs font-bold leading-tight tracking-normal text-muted sm:tracking-wide">{lang.en}</span>
           </li>

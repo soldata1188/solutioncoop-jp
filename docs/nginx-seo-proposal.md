@@ -1,52 +1,31 @@
-# nginx の提案（未適用）
+# nginx の提案（FAQ と /news を公開ページに戻す）
 
-2026-11-29 に本番 `https://solutioncoop-jp.com` を GET/HEAD だけで確認した内容です。このファイルは提案です。サーバーには入れていません。
+2026-11-29 時点の案は、`/faq` を `410` にすることでした。2026-12-08 の PR #16 で、よくある質問の静的ページと活動情報の個別URLを戻したため、その `410` は使いません。このファイルは提案です。サーバーには入れていません。
 
-## 本番で見えたこと
+## いま本番だと考える設定
 
-- `/faq` と `/faq/` は `301` で `https://solutioncoop-jp.com/` に飛び、よくある質問は出ません。
-- `/faq.html` は `200` で、よくある質問の本文と canonical `https://solutioncoop-jp.com/faq` があります。公開URLの `/faq` とは別物です。
-- 存在しないパス（例: `/this-should-404-xyz`）は `404` で、`404.html`（`noindex`、見出し「お探しのページが見つかりませんでした」）です。ソフト404ではありません。
-- リポジトリの `deploy/sakura/nginx.conf.example` には `/faq` の `301` がありません。本番の振り分けは、この例と違います。
-
-よくある質問の本文は、トップページの節にも別URLにも移していません。`/faq` をトップへ `301` したままにすると、Google は古いサイトリンクを残しやすいです。移す先が無いので、`410` にします。
-
-## 置き換え案
-
-`/faq` をトップへ戻す `return 301` がある場合は、その行を消してから、次を `server` に入れます。`location /` より前に置きます。
+- `deploy/sakura/nginx.conf.example` には `/faq` の `410` はありません。
+- 2026-11-29 の案では、次の3行を `location /` より前に置くことになっていました。Boss の確認では、本番はいまこの `410` を返しています。
 
 ```nginx
-# よくある質問のURLは公開ページが無い。トップへの 301 は使わない。
 location = /faq      { return 410; }
 location = /faq/     { return 410; }
 location = /faq.html { return 410; }
 ```
 
-未知のパスは、今どおり本当の `404` にします。`200` のトップや `index.html` へは戻しません。
+- `/news` と `/news/` は example では `/#news` へ `301` です。`location ^~ /news/` はファイルが無いとき `@news_gone`（`301 /`）です。
 
-```nginx
-error_page 404 /404.html;
-location = /404.html {
-    internal;
-    add_header Cache-Control "no-cache" always;
-}
-location / {
-    try_files $uri.html $uri $uri/ =404;
-}
-```
+## 置き換え後
 
-`410` の本文を `404.html` と同じにする場合だけ、次を足します。ステータスは `410` のままです。
+差分は `deploy/sakura/nginx-faq-news.patch` です。当てる相手は「example に上の3行の `410` を足したもの」です。example ファイル自体は、リポジトリ上ではすでに置き換え後の内容です。
 
-```nginx
-error_page 410 /404.html;
-```
+- `/faq` は `location /` の `try_files $uri.html $uri $uri/ =404` が `faq.html` を出します。`location = /faq` は要りません。
+- `/faq.html` を `try_files` に任せると、そのURLのまま `200` になります。canonical は `/faq` なので、`location = /faq.html { return 301 /faq; }` にします。
+- `/faq/` は、末尾スラッシュを外す rewrite の対象外にして、`location = /faq/ { return 301 /faq; }` にします。
+- `/news` は `news.html` を出します。`/news/` と `/news.html` は `/news` へ `301` です。
+- `/news/<id>` は `news/<id>.html` を出します。画像（avif / webp など）は今までどおり7日キャッシュです。
+- 存在しない `/news/<x>` は `404` です。以前の `@news_gone` は `301 /` であり `410` ではありません。意図して消した旧URLの一覧も無いので、`410` にはしません。
 
-適用後の確認例（サーバー上では実行していません）:
+`location /` の `try_files`、`/privacy.html`、他の `301`、画像キャッシュ、セキュリティヘッダは、この差分以外では変えていません。
 
-```bash
-curl -sI https://solutioncoop-jp.com/faq
-curl -sI https://solutioncoop-jp.com/faq.html
-curl -sI https://solutioncoop-jp.com/this-should-404-xyz
-```
-
-期待は `/faq` と `/faq.html` が `410`、未知のパスが `404` です。
+適用手順は `docs/nginx-faq-news-apply.md` です。

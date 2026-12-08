@@ -71,6 +71,8 @@ export function ClientMarquee() {
           width={120}
           height={120}
           aria-hidden="true"
+          loading="lazy"
+          decoding="async"
           className="mx-auto mb-3 h-24 w-24 md:h-[120px] md:w-[120px]"
         />
         <h2 id="clients-title" className="mx-auto max-w-[40rem] text-balance text-xl font-bold leading-relaxed text-ink [word-break:auto-phrase] md:text-2xl">

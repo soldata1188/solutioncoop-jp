@@ -854,6 +854,14 @@ summary::-webkit-details-marker {
 .topics-page details[open] > summary::before {
   content: "▾ ";
 }
+.topics-page .topic-line {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 1;
+  overflow: hidden;
+  word-break: normal;
+  text-wrap: wrap;
+}
 .topics-page .topic-clamp {
   display: -webkit-box;
   -webkit-box-orient: vertical;

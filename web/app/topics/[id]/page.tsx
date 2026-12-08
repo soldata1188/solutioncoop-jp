@@ -2,10 +2,10 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { JsonLd } from "@/components/JsonLd";
-import { TopicAgoScript, TopicByline, TopicCeoBox, TopicCeoSources, TopicMedia, topicCategoryColor } from "@/components/TopicsPaper";
+import { TopicCeoBox, TopicCeoSources, topicCategoryColor } from "@/components/TopicsPaper";
 import { pageMeta } from "@/lib/meta";
 import { SITE_URL, org } from "@/lib/site";
-import { TOPIC_SECTION, relatedTopics, topicById, topicArticles, topicCeo, topicDateLabel, topicHeadline, topicImageAlt } from "@/lib/topics";
+import { TOPIC_SECTION, relatedTopics, topicById, topicArticles, topicCeo, topicDateLabel, topicHeadline } from "@/lib/topics";
 
 type Params = { id: string };
 
@@ -18,13 +18,9 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   const article = topicById(id);
   if (!article) return {};
   const meta = pageMeta(`/topics/${article.id}`, article.title, article.lead);
-  if (!article.image) return meta;
-  const image = { url: article.image, width: 1200, height: 675, alt: topicImageAlt(article) };
-  return {
-    ...meta,
-    openGraph: { ...meta.openGraph, images: [image] },
-    twitter: { ...meta.twitter, images: [article.image] },
-  };
+  const { images: _openGraphImages, ...openGraph } = meta.openGraph ?? {};
+  const { images: _twitterImages, ...twitter } = meta.twitter ?? {};
+  return { ...meta, openGraph, twitter };
 }
 
 export default async function TopicArticlePage({ params }: { params: Promise<Params> }) {
@@ -48,7 +44,6 @@ export default async function TopicArticlePage({ params }: { params: Promise<Par
     publisher: { "@type": "Organization", name: org.name, url: SITE_URL },
     isBasedOn: article.sources.map((source) => source.url),
     citation: article.sources.map((source) => source.url),
-    ...(article.image ? { image: [`${SITE_URL}${article.image}`] } : {}),
   };
 
   return (
@@ -73,11 +68,10 @@ export default async function TopicArticlePage({ params }: { params: Promise<Par
         </nav>
         <h1 className="mt-4 text-[28px] font-bold leading-snug text-ink [text-wrap:wrap] sm:text-[32px]">{topicHeadline(article)}</h1>
         <div className="mt-3 border-b border-black/10 pb-3">
-          <TopicByline article={article} />
-          <p className="mt-1 text-[12px] leading-relaxed text-muted">出典の公表日 {article.sourcePublished}</p>
-        </div>
-        <div className="mt-5">
-          <TopicMedia article={article} variant="wide" priority full />
+          <p className="text-[13px] leading-[1.8] text-muted">
+            掲載日 <time dateTime={article.publishedAt}>{topicDateLabel(article.publishedAt)}</time>
+          </p>
+          <p className="mt-1 text-[12px] leading-[1.8] text-muted">出典の公表日 {article.sourcePublished}</p>
         </div>
         {ceo ? (
           <div className="mt-6">
@@ -154,24 +148,20 @@ export default async function TopicArticlePage({ params }: { params: Promise<Par
         <ul className="mt-3 grid gap-4">
           {related.map((item) => (
             <li key={item.id} className="rounded-xl border border-black/10 bg-white">
-              <Link href={`/topics/${item.id}`} className="grid grid-cols-[minmax(0,1fr)_92px] items-start gap-4 p-4 no-underline">
-                <span className="min-w-0">
-                  <span className="text-[12px] font-bold" style={{ color: topicCategoryColor(item.category) }}>
-                    {item.category}
-                  </span>
-                  <span className="topic-clamp mt-1 block text-[16px] font-bold leading-snug text-ink">{topicHeadline(item)}</span>
-                  <span className="mt-1 block text-[12px] text-muted">
-                    掲載日 <time dateTime={item.publishedAt}>{topicDateLabel(item.publishedAt)}</time>
-                  </span>
+              <Link href={`/topics/${item.id}`} className="block p-4 no-underline">
+                <span className="text-[12px] font-bold" style={{ color: topicCategoryColor(item.category) }}>
+                  {item.category}
                 </span>
-                <TopicMedia article={item} variant="square" />
+                <span className="mt-1 block text-[16px] font-bold leading-snug text-ink">{topicHeadline(item)}</span>
+                <span className="mt-1 block text-[12px] text-muted">
+                  掲載日 <time dateTime={item.publishedAt}>{topicDateLabel(item.publishedAt)}</time>
+                </span>
               </Link>
             </li>
           ))}
         </ul>
       </section>
       </div>
-      <TopicAgoScript />
     </main>
   );
 }

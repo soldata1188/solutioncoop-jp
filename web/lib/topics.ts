@@ -14,18 +14,13 @@
  * 4. title、lead、blocks、sources、note は原稿の文言をそのまま入れる。出典URLも原稿のまま。
  * 5. イラストを載せるときは image（16:9 の webp）、imageSquare（正方形の webp、省略可）、imageAlt を足す。
  *    無い記事はカテゴリの図版に戻る。画像が無いとき JSON-LD と og:image には記事画像を足さない。
- * 6. 社長向けの短い要約を載せるときは ceo を足す。無い記事ではその枠を出さない。本文は ceo に書かない。
- *    後から入れる JSON は記事 id をキーにし、値は ceo オブジェクトそのもの。
- *    {
- *      "<id>": {
- *        "points": ["要点1", "要点2", "要点3"],
- *        "impact": "企業への影響",
- *        "actions": [{ "text": "対応", "deadline": "2026年12月15日" }]
- *      }
- *    }
- *    points は3つ。actions は0件以上。deadline は任意で、画面では日付として強調する。
+ * 6. 社長向けの短い文は web/lib/topics-ceo.json（配列）に原稿のまま置く。id は記事と同じ。
+ *    各要素: id, title, summary, points（3つ）, impact, action（文字列1つ）, sources[{name,url,date}]。
+ *    date が null の出典に日付は足さない。本文・元の出典は変えない。
  * 7. web で npm run build すると、/topics と /topics/<id>、サイトマップに載ります。
  */
+
+import ceoItemsJson from "./topics-ceo.json";
 
 export const TOPIC_SECTION = "外国人材ニュース";
 
@@ -40,20 +35,21 @@ export type TopicBlock =
 
 export type TopicSource = { name: string; url: string };
 
-/** 社長向けの短い枠。法務の原稿をそのまま入れる。こちらでは文を作らない。 */
-export type TopicCeoAction = {
-  text: string;
-  /** 期限の表記。原稿どおり。画面では強調する */
-  deadline?: string;
+/** 社長向けの短い枠。topics-ceo.json の1件。文言は原稿のまま。 */
+export type TopicCeoSource = {
+  name: string;
+  url: string;
+  date: string | null;
 };
 
 export type TopicCeo = {
-  /** ちょうど3点 */
+  id: string;
+  title: string;
+  summary: string;
   points: [string, string, string];
-  /** 企業への影響 */
   impact: string;
-  /** 対応が必要なこと。期限がある項目だけ deadline を付ける */
-  actions: TopicCeoAction[];
+  action: string;
+  sources: TopicCeoSource[];
 };
 
 export type TopicArticle = {
@@ -76,8 +72,6 @@ export type TopicArticle = {
   imageSquarePosition?: string;
   /** image か imageSquare があるときの代替テキスト */
   imageAlt?: string;
-  /** 社長向けの要点。無いときは枠を出さない */
-  ceo?: TopicCeo;
 };
 
 export const topicArticles: TopicArticle[] = [
@@ -471,4 +465,13 @@ export function topicAgoLabel(iso: string, now = Date.now()): string {
 
 export function topicImageAlt(article: TopicArticle): string {
   return article.imageAlt?.trim() || article.title;
+}
+
+export function topicCeo(id: string): TopicCeo | undefined {
+  return (ceoItemsJson as TopicCeo[]).find((item) => item.id === id);
+}
+
+/** 画面の見出し。社長向けの title があるときはそれ。SEO の見出しは article.title のまま */
+export function topicHeadline(article: TopicArticle): string {
+  return topicCeo(article.id)?.title ?? article.title;
 }

@@ -2,10 +2,10 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { JsonLd } from "@/components/JsonLd";
-import { TopicAgoScript, TopicByline, TopicCeoBox, TopicMedia, topicCategoryColor } from "@/components/TopicsPaper";
+import { TopicAgoScript, TopicByline, TopicCeoBox, TopicCeoSources, TopicMedia, topicCategoryColor } from "@/components/TopicsPaper";
 import { pageMeta } from "@/lib/meta";
 import { SITE_URL, org } from "@/lib/site";
-import { TOPIC_SECTION, relatedTopics, topicById, topicArticles, topicDateLabel, topicImageAlt } from "@/lib/topics";
+import { TOPIC_SECTION, relatedTopics, topicById, topicArticles, topicCeo, topicDateLabel, topicHeadline, topicImageAlt } from "@/lib/topics";
 
 type Params = { id: string };
 
@@ -32,6 +32,7 @@ export default async function TopicArticlePage({ params }: { params: Promise<Par
   const article = topicById(id);
   if (!article) notFound();
   const related = relatedTopics(article);
+  const ceo = topicCeo(article.id);
   const url = `${SITE_URL}/topics/${article.id}`;
   const jsonLd = {
     "@context": "https://schema.org",
@@ -69,7 +70,7 @@ export default async function TopicArticlePage({ params }: { params: Promise<Par
             </li>
           </ol>
         </nav>
-        <h1 className="mt-4 text-[28px] font-bold leading-snug text-ink [text-wrap:wrap] sm:text-[32px]">{article.title}</h1>
+        <h1 className="mt-4 text-[28px] font-bold leading-snug text-ink [text-wrap:wrap] sm:text-[32px]">{topicHeadline(article)}</h1>
         <div className="mt-3 border-b border-black/10 pb-3">
           <TopicByline article={article} />
           <p className="mt-1 text-[12px] leading-relaxed text-muted">出典の公表日 {article.sourcePublished}</p>
@@ -77,26 +78,33 @@ export default async function TopicArticlePage({ params }: { params: Promise<Par
         <div className="mt-5">
           <TopicMedia article={article} variant="wide" priority full />
         </div>
-        {article.ceo ? (
+        {ceo ? (
           <div className="mt-6">
-            <TopicCeoBox ceo={article.ceo} />
+            <TopicCeoBox ceo={ceo} />
           </div>
         ) : null}
-        <div className="mt-6 rounded-xl border border-black/10 bg-white p-4">
-          <h2 className="text-[16px] font-bold text-ink">出典</h2>
-          <ul className="mt-3 space-y-4 text-[15px] leading-[1.8]">
-            {article.sources.map((source) => (
-              <li key={source.url}>
-                <a href={source.url} className="font-bold text-primary-dark underline underline-offset-2" rel="noopener noreferrer" target="_blank">
-                  {source.name}
-                </a>
-                <span className="topic-url mt-1 block text-[12px] text-muted">{source.url}</span>
-              </li>
-            ))}
-          </ul>
+        <div className="mt-6">
+          {ceo ? (
+            <TopicCeoSources ceo={ceo} />
+          ) : (
+            <div className="rounded-xl border border-black/10 bg-white p-4">
+              <h2 className="text-[16px] font-bold text-ink">出典</h2>
+              <ul className="mt-3 space-y-4 text-[15px] leading-[1.8]">
+                {article.sources.map((source) => (
+                  <li key={source.url}>
+                    <a href={source.url} className="font-bold text-primary-dark underline underline-offset-2" rel="noopener noreferrer" target="_blank">
+                      {source.name}
+                    </a>
+                    <span className="topic-url mt-1 block text-[12px] text-muted">{source.url}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
         </div>
-        <div className="mt-8 max-w-[40em] space-y-4">
-          <h2 className="text-[18px] font-bold text-ink">詳細</h2>
+        <details className="mt-8 max-w-[40em] border-t border-black/10 pt-4">
+          <summary className="cursor-pointer text-[18px] font-bold text-ink">詳細</summary>
+          <div className="mt-4 space-y-4">
           <p className="text-[16px] leading-[1.8] text-body">{article.lead}</p>
           {article.blocks.map((block) => {
             if (block.kind === "h") {
@@ -121,8 +129,22 @@ export default async function TopicArticlePage({ params }: { params: Promise<Par
               </p>
             );
           })}
-        </div>
-        <p className="mt-4 text-[13px] leading-[1.8] text-muted">{article.note}</p>
+          <div>
+            <h3 className="text-[16px] font-bold text-ink">出典</h3>
+            <ul className="mt-3 space-y-4 text-[15px] leading-[1.8]">
+              {article.sources.map((source) => (
+                <li key={source.url}>
+                  <a href={source.url} className="font-bold text-primary-dark underline underline-offset-2" rel="noopener noreferrer" target="_blank">
+                    {source.name}
+                  </a>
+                  <span className="topic-url mt-1 block text-[12px] text-muted">{source.url}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <p className="text-[13px] leading-[1.8] text-muted">{article.note}</p>
+          </div>
+        </details>
       </article>
       <section className="mx-auto max-w-[40em] px-4 pb-10 sm:px-6" aria-labelledby="related-topics">
         <h2 id="related-topics" className="text-[18px] font-bold text-ink">
@@ -136,7 +158,7 @@ export default async function TopicArticlePage({ params }: { params: Promise<Par
                   <span className="text-[12px] font-bold" style={{ color: topicCategoryColor(item.category) }}>
                     {item.category}
                   </span>
-                  <span className="topic-clamp mt-1 block text-[16px] font-bold leading-snug text-ink">{item.title}</span>
+                  <span className="topic-clamp mt-1 block text-[16px] font-bold leading-snug text-ink">{topicHeadline(item)}</span>
                   <span className="mt-1 block text-[12px] text-muted">
                     掲載日 <time dateTime={item.publishedAt}>{topicDateLabel(item.publishedAt)}</time>
                   </span>

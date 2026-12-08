@@ -841,6 +841,13 @@ summary::-webkit-details-marker {
   overflow-wrap: anywhere;
   word-break: break-all;
 }
+.topics-page summary::before {
+  content: "▸ ";
+  color: var(--color-muted);
+}
+.topics-page details[open] > summary::before {
+  content: "▾ ";
+}
 .topics-page .topic-clamp {
   display: -webkit-box;
   -webkit-box-orient: vertical;

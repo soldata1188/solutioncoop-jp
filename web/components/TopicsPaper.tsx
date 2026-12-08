@@ -3,7 +3,9 @@ import {
   TOPIC_CATEGORIES,
   TOPIC_SECTION,
   topicAgoLabel,
+  topicCeo,
   topicDateLabel,
+  topicHeadline,
   topicImageAlt,
   topicSourceOrg,
   topicsByCategory,
@@ -206,6 +208,40 @@ function isCategoryAnchor(article: TopicArticle): boolean {
   return topicsByCategory(article.category)[0]?.id === article.id;
 }
 
+const DATE_PATTERN = /(\d{4}年\d{1,2}月\d{1,2}日|令和\d{1,2}年\d{1,2}月\d{1,2}日|令和\d{1,2}年\d{1,2}月|\d{1,2}月\d{1,2}日)/g;
+
+/** 日付の表記だけを強調する。文字の追加や削除はしない */
+export function TopicMarkedText({ text }: { text: string }) {
+  const parts = text.split(DATE_PATTERN);
+  return (
+    <>
+      {parts.map((part, index) =>
+        index % 2 === 1 ? (
+          <mark key={`${part}-${index}`} className="rounded bg-cta-tint px-0.5 font-bold text-ink">
+            {part}
+          </mark>
+        ) : (
+          part
+        ),
+      )}
+    </>
+  );
+}
+
+function TopicCardText({ article, titleClass }: { article: TopicArticle; titleClass: string }) {
+  const ceo = topicCeo(article.id);
+  return (
+    <>
+      <span className="text-[12px] font-bold" style={{ color: CATEGORY_COLOR[article.category] }}>
+        {article.category}
+      </span>
+      <span className={`mt-1 block ${titleClass}`}>{topicHeadline(article)}</span>
+      {ceo?.summary ? <span className="mt-1 block text-[14px] leading-[1.8] text-body">{ceo.summary}</span> : null}
+      <TopicByline article={article} />
+    </>
+  );
+}
+
 export function TopicCluster({
   lead,
   related,
@@ -220,11 +256,7 @@ export function TopicCluster({
       <article id={isCategoryAnchor(lead) ? `topic-${lead.category}` : undefined} className="scroll-mt-32">
         <Link href={`/topics/${lead.id}`} className="grid grid-cols-1 items-start gap-4 no-underline md:grid-cols-[minmax(0,1fr)_240px]">
           <span className="order-2 min-w-0 md:order-1">
-            <span className="text-[12px] font-bold" style={{ color: CATEGORY_COLOR[lead.category] }}>
-              {lead.category}
-            </span>
-            <span className={`mt-1 block ${leadTitle}`}>{lead.title}</span>
-            <TopicByline article={lead} />
+            <TopicCardText article={lead} titleClass={leadTitle} />
           </span>
           <span className="order-1 md:order-2">
             <TopicMedia article={lead} variant="wide" priority={priority} />
@@ -237,11 +269,7 @@ export function TopicCluster({
             <li key={article.id} id={isCategoryAnchor(article) ? `topic-${article.category}` : undefined} className="scroll-mt-32 border-b border-black/10 last:border-b-0">
               <Link href={`/topics/${article.id}`} className="grid grid-cols-[minmax(0,1fr)_92px] items-start gap-4 py-4 no-underline">
                 <span className="min-w-0">
-                  <span className="text-[12px] font-bold" style={{ color: CATEGORY_COLOR[article.category] }}>
-                    {article.category}
-                  </span>
-                  <span className={`mt-1 block ${cardTitle}`}>{article.title}</span>
-                  <TopicByline article={article} />
+                  <TopicCardText article={article} titleClass={cardTitle} />
                 </span>
                 <TopicMedia article={article} variant="square" />
               </Link>
@@ -265,7 +293,7 @@ export function TopicsLatest({ articles }: { articles: TopicArticle[] }) {
             <Link href={`/topics/${article.id}`} className="grid grid-cols-[1.5rem_minmax(0,1fr)] items-start gap-3 py-3 no-underline">
               <span className="text-[14px] font-bold leading-snug text-muted">{index + 1}</span>
               <span className="min-w-0">
-                <span className={`block ${cardTitle}`}>{article.title}</span>
+                <span className={`block ${cardTitle}`}>{topicHeadline(article)}</span>
                 <TopicByline article={article} />
               </span>
             </Link>
@@ -327,37 +355,43 @@ export function topicCategoryColor(category: TopicCategory): string {
 export function TopicCeoBox({ ceo }: { ceo: TopicCeo }) {
   return (
     <section className="rounded-xl border border-black/10 bg-white p-4" aria-label="社長向けの要点">
-      {ceo.points.length > 0 ? (
-        <div>
-          <h2 className="text-[16px] font-bold text-ink">要点</h2>
-          <ul className="mt-2 list-disc space-y-2 pl-5 text-[16px] leading-[1.8] text-body">
-            {ceo.points.map((point) => (
-              <li key={point}>{point}</li>
-            ))}
-          </ul>
-        </div>
-      ) : null}
-      {ceo.impact ? (
-        <div className="mt-5">
-          <h2 className="text-[16px] font-bold text-ink">企業への影響</h2>
-          <p className="mt-2 text-[16px] leading-[1.8] text-body">{ceo.impact}</p>
-        </div>
-      ) : null}
-      {ceo.actions.length > 0 ? (
-        <div className="mt-5">
-          <h2 className="text-[16px] font-bold text-ink">対応が必要なこと・期限</h2>
-          <ul className="mt-2 space-y-3 text-[16px] leading-[1.8] text-body">
-            {ceo.actions.map((action) => (
-              <li key={`${action.text}-${action.deadline ?? ""}`}>
-                {action.text}
-                {action.deadline ? (
-                  <span className="ml-2 inline-block rounded bg-cta-tint px-1.5 py-0.5 font-bold text-ink">{action.deadline}</span>
-                ) : null}
-              </li>
-            ))}
-          </ul>
-        </div>
-      ) : null}
+      <h2 className="text-[16px] font-bold text-ink">要点</h2>
+      <ul className="mt-2 list-disc space-y-2 pl-5 text-[16px] leading-[1.8] text-body">
+        {ceo.points.map((point) => (
+          <li key={point}>
+            <TopicMarkedText text={point} />
+          </li>
+        ))}
+      </ul>
+      <h2 className="mt-5 text-[16px] font-bold text-ink">企業への影響</h2>
+      <p className="mt-2 text-[16px] leading-[1.8] text-body">{ceo.impact}</p>
+      <h2 className="mt-5 text-[16px] font-bold text-ink">対応が必要なこと・期限</h2>
+      <p className="mt-2 text-[16px] leading-[1.8] text-body">
+        <TopicMarkedText text={ceo.action} />
+      </p>
     </section>
+  );
+}
+
+export function TopicCeoSources({ ceo }: { ceo: TopicCeo }) {
+  return (
+    <div className="rounded-xl border border-black/10 bg-white p-4">
+      <h2 className="text-[16px] font-bold text-ink">出典</h2>
+      <ul className="mt-3 space-y-4 text-[15px] leading-[1.8]">
+        {ceo.sources.map((source) => (
+          <li key={source.url}>
+            <a href={source.url} className="font-bold text-primary-dark underline underline-offset-2" rel="noopener noreferrer" target="_blank">
+              {source.name}
+            </a>
+            {source.date ? (
+              <span className="mt-1 block">
+                <mark className="rounded bg-cta-tint px-0.5 font-bold text-ink">{source.date}</mark>
+              </span>
+            ) : null}
+            <span className="topic-url mt-1 block text-[12px] text-muted">{source.url}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
   );
 }

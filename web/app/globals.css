@@ -844,10 +844,27 @@ summary::-webkit-details-marker {
   word-break: normal;
   overflow-wrap: break-word;
 }
+.topics-page .topic-article {
+  font-size: 16px;
+  line-height: 1.8;
+}
+@media (min-width: 640px) {
+  .topics-page .topic-article {
+    font-size: 17px;
+    line-height: 1.9;
+  }
+}
+.topics-page .topic-ja {
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
 @supports (word-break: auto-phrase) {
-  .topics-page {
+  .topics-page .topic-ja {
     word-break: auto-phrase;
   }
+}
+.topics-page .topic-date-keep {
+  white-space: nowrap;
 }
 .topics-page .topic-meta {
   color: #6b6b6b;
@@ -856,7 +873,7 @@ summary::-webkit-details-marker {
   line-height: 1.7;
 }
 .topics-page .topic-h2 {
-  margin: 0;
+  margin: 40px 0 12px;
   padding: 0;
   background: none;
   border: 0;
@@ -864,6 +881,14 @@ summary::-webkit-details-marker {
   font-size: 16px;
   font-weight: 700;
   line-height: 1.6;
+}
+@media (min-width: 640px) {
+  .topics-page .topic-h2 {
+    margin-top: 48px;
+  }
+}
+.topics-page .topic-h2-follow {
+  margin-top: 0;
 }
 .topics-page .topic-link {
   color: #222;

@@ -13,8 +13,8 @@
  * 3. publishedAt は掲載日（YYYY-MM-DD）。sourcePublished は出典の公表日の表記。
  * 4. title、lead、blocks、sources、note は原稿の文言をそのまま入れる。出典URLも原稿のまま。画像は置かない。
  * 5. 社長向けの短い文は web/lib/topics-ceo.json（配列）に原稿のまま置く。id は記事と同じ。
- *    各要素: id, title, summary, points（3つ）, impact, action（文字列1つ）, sources[{name,url,date}]。
- *    date が null の出典に日付は足さない。本文・元の出典は変えない。
+ *    各要素: id, title, summary, impact, action（文字列の配列。項目は分割せずそのまま出す）, sources[{name,url,date}]。
+ *    date が null の出典に日付は足さない。本文・元の出典は変えない。画面の詳細本文は出さない。
  * 6. web で npm run build すると、/topics と /topics/<id>、サイトマップに載ります。
  */
 
@@ -44,9 +44,9 @@ export type TopicCeo = {
   id: string;
   title: string;
   summary: string;
-  points: [string, string, string];
   impact: string;
-  action: string;
+  /** 対応の箇条書き。原稿の配列を1項目ずつ出す。文の途中では分けない。 */
+  action: readonly string[];
   sources: TopicCeoSource[];
 };
 
@@ -442,9 +442,4 @@ export function topicCeo(id: string): TopicCeo | undefined {
 /** 画面の見出し。社長向けの title があるときはそれ。SEO の見出しは article.title のまま */
 export function topicHeadline(article: TopicArticle): string {
   return topicCeo(article.id)?.title ?? article.title;
-}
-
-/** 要点を文としてつなぐ。文末記号が無い項目にだけ「。」を足す */
-export function topicPointsLead(points: readonly string[]): string {
-  return points.map((point) => (/[。！？]$/.test(point) ? point : `${point}。`)).join("");
 }

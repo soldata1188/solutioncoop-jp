@@ -1,4 +1,6 @@
 import Link from "next/link";
+import type { ReactNode } from "react";
+import { loadDefaultJapaneseParser } from "budoux";
 import {
   TOPIC_CATEGORIES,
   TOPIC_SECTION,
@@ -9,6 +11,48 @@ import {
   type TopicArticle,
   type TopicCeo,
 } from "@/lib/topics";
+
+const jaParser = loadDefaultJapaneseParser();
+
+const DATE_PATTERN = /(令和\d{1,2}年\d{1,2}月\d{1,2}日|\d{4}年\d{1,2}月\d{1,2}日|令和\d{1,2}年\d{1,2}月|\d{4}年\d{1,2}月|\d{1,2}月\d{1,2}日)(まで)?/g;
+
+function phraseSpans(text: string, keyPrefix: string) {
+  if (!text) return null;
+  const chunks = jaParser.parse(text);
+  return chunks.map((chunk, index) => (
+    <span key={`${keyPrefix}-${index}`}>
+      {chunk}
+      {index < chunks.length - 1 ? <wbr /> : null}
+    </span>
+  ));
+}
+
+export function TopicPhrase({ text, emphasizeDates = false }: { text: string; emphasizeDates?: boolean }) {
+  const nodes: ReactNode[] = [];
+  const pattern = new RegExp(DATE_PATTERN.source, "g");
+  let cursor = 0;
+  let index = 0;
+  for (const match of text.matchAll(pattern)) {
+    const start = match.index ?? 0;
+    if (start > cursor) nodes.push(<span key={`t${index}`}>{phraseSpans(text.slice(cursor, start), `t${index}`)}</span>);
+    const date = match[1] ?? "";
+    const suffix = match[2] ?? "";
+    nodes.push(
+      <span key={`d${index}`} className="topic-date-keep">
+        {emphasizeDates ? <strong className="topic-date">{date}</strong> : date}
+        {suffix}
+      </span>,
+    );
+    cursor = start + match[0].length;
+    index += 1;
+  }
+  if (cursor < text.length) nodes.push(<span key={`t${index}`}>{phraseSpans(text.slice(cursor), `t${index}`)}</span>);
+  return (
+    <span className="topic-ja" lang="ja">
+      {nodes}
+    </span>
+  );
+}
 
 export const TOPIC_OFFICIAL_SOURCES = [
   { name: "出入国在留管理庁", url: "https://www.moj.go.jp/isa/" },
@@ -44,12 +88,12 @@ export function TopicIndexList({ articles }: { articles: TopicArticle[] }) {
             </p>
             <h2 className="mt-2 text-[18px] font-bold leading-snug sm:text-[20px]">
               <Link href={`/topics/${article.id}`} className="topic-link">
-                {topicHeadline(article)}
+                <TopicPhrase text={topicHeadline(article)} />
               </Link>
             </h2>
             {ceo?.summary ? (
               <p className="mt-4 max-w-[40em] text-[16px] leading-[1.9] text-[#222]">
-                <TopicMarkedText text={ceo.summary} />
+                <TopicPhrase text={ceo.summary} />
               </p>
             ) : null}
           </li>
@@ -75,59 +119,19 @@ export function TopicCategoryNav() {
   );
 }
 
-const DATE_PATTERN = /(\d{4}年\d{1,2}月\d{1,2}日|令和\d{1,2}年\d{1,2}月\d{1,2}日|令和\d{1,2}年\d{1,2}月|\d{1,2}月\d{1,2}日)/g;
-
-export function TopicMarkedText({ text }: { text: string }) {
-  const parts = text.split(DATE_PATTERN);
-  return (
-    <>
-      {parts.map((part, index) =>
-        index % 2 === 1 ? (
-          <strong key={`${part}-${index}`} className="topic-date">
-            {part}
-          </strong>
-        ) : (
-          part
-        ),
-      )}
-    </>
-  );
-}
-
-export function TopicCeoBox({ ceo }: { ceo: TopicCeo }) {
-  return (
-    <section className="bg-white text-left" aria-label="社長向けの要点">
-      <h2 className="topic-h2">要点</h2>
-      <ul className="mt-4 list-disc space-y-4 pl-5 text-[17px] leading-[1.9] text-[#222]">
-        {ceo.points.map((point) => (
-          <li key={point}>
-            <TopicMarkedText text={point} />
-          </li>
-        ))}
-      </ul>
-      <h2 className="topic-h2 mt-12">企業への影響</h2>
-      <p className="mt-4 text-[17px] leading-[1.9] text-[#222]">{ceo.impact}</p>
-      <h2 className="topic-h2 mt-12">対応が必要なこと・期限</h2>
-      <p className="mt-4 text-[17px] leading-[1.9] text-[#222]">
-        <TopicMarkedText text={ceo.action} />
-      </p>
-    </section>
-  );
-}
-
 export function TopicCeoSources({ ceo }: { ceo: TopicCeo }) {
   return (
     <div className="bg-white text-left">
       <h2 className="topic-h2">出典</h2>
-      <ul className="mt-4 space-y-8 text-[16px] leading-[1.9]">
+      <ul className="space-y-8">
         {ceo.sources.map((source) => (
           <li key={source.url}>
             <a href={source.url} className="topic-link" rel="noopener noreferrer" target="_blank">
-              {source.name}
+              <TopicPhrase text={source.name} />
             </a>
             {source.date ? (
               <span className="mt-2 block text-[#222]">
-                <strong className="topic-date">{source.date}</strong>
+                <strong className="topic-date topic-date-keep">{source.date}</strong>
               </span>
             ) : null}
             <span className="topic-url topic-meta mt-2 block">{source.url}</span>

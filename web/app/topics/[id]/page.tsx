@@ -2,10 +2,10 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { JsonLd } from "@/components/JsonLd";
-import { TopicCeoSources, TopicMarkedText } from "@/components/TopicsPaper";
+import { TopicCeoSources, TopicPhrase } from "@/components/TopicsPaper";
 import { pageMeta } from "@/lib/meta";
 import { SITE_URL, org } from "@/lib/site";
-import { relatedTopics, topicById, topicArticles, topicCeo, topicDateLabel, topicHeadline, topicPointsLead } from "@/lib/topics";
+import { relatedTopics, topicById, topicArticles, topicCeo, topicDateLabel, topicHeadline } from "@/lib/topics";
 
 type Params = { id: string };
 
@@ -47,88 +47,66 @@ export default async function TopicArticlePage({ params }: { params: Promise<Par
   };
 
   return (
-    <main className="topics-page bg-white">
+    <main className="topics-page bg-white" lang="ja">
       <JsonLd data={jsonLd} />
-      <div className="mx-auto max-w-[1120px] bg-white px-6 py-12 text-left sm:px-8 sm:py-16">
+      <div className="topic-article mx-auto max-w-[1120px] bg-white px-6 py-12 text-left sm:px-8 sm:py-16">
         <article className="max-w-[680px] bg-white">
-          <h1 className="text-[26px] font-bold leading-snug text-[#222] sm:text-[32px]">{topicHeadline(article)}</h1>
+          <h1 className="text-[24px] font-bold leading-snug text-[#222] sm:text-[32px]">
+            <TopicPhrase text={topicHeadline(article)} />
+          </h1>
           <p className="topic-meta mt-4">
             <time dateTime={article.publishedAt}>{topicDateLabel(article.publishedAt)}</time>
             <span aria-hidden="true"> · </span>
             <span>{article.category}</span>
           </p>
           {ceo ? (
-            <p className="mt-8 text-[17px] leading-[1.9] text-[#222]">
-              <TopicMarkedText text={topicPointsLead(ceo.points)} />
+            <p className="mt-8 text-[#222]">
+              <TopicPhrase text={ceo.summary} />
             </p>
           ) : null}
           {ceo ? (
             <>
-              <h2 className="topic-h2 mt-12">企業への影響</h2>
-              <p className="mt-4 text-[17px] leading-[1.9] text-[#222]">{ceo.impact}</p>
-              <h2 className="topic-h2 mt-12">対応が必要なこと・期限</h2>
-              <p className="mt-4 text-[17px] leading-[1.9] text-[#222]">
-                <TopicMarkedText text={ceo.action} />
+              <h2 className="topic-h2">企業への影響</h2>
+              <p className="text-[#222]">
+                <TopicPhrase text={ceo.impact} />
               </p>
+              <h2 className="topic-h2">対応が必要なこと・期限</h2>
+              <ul className="list-disc space-y-2 pl-5 text-[#222]">
+                {ceo.action.map((item) => (
+                  <li key={item}>
+                    <TopicPhrase text={item} emphasizeDates />
+                  </li>
+                ))}
+              </ul>
             </>
           ) : null}
-          <h2 className="topic-h2 mt-12">詳細</h2>
-          <div className="mt-4 space-y-4">
-            <p className="text-[17px] leading-[1.9] text-[#222]">{article.lead}</p>
-            {article.blocks.map((block) => {
-              if (block.kind === "h") {
-                return (
-                  <h3 key={block.text} className="pt-4 text-[17px] font-bold leading-snug text-[#222]">
-                    {block.text}
-                  </h3>
-                );
-              }
-              if (block.kind === "ul") {
-                return (
-                  <ul key={block.items[0]} className="list-disc space-y-2 pl-5 text-[17px] leading-[1.9] text-[#222]">
-                    {block.items.map((item) => (
-                      <li key={item}>{item}</li>
-                    ))}
-                  </ul>
-                );
-              }
-              return (
-                <p key={block.text} className="text-[17px] leading-[1.9] text-[#222]">
-                  {block.text}
-                </p>
-              );
-            })}
-            <p className="text-[16px] leading-[1.9] text-[#6b6b6b]">{article.note}</p>
-          </div>
-          <div className="mt-12">
-            {ceo ? (
-              <TopicCeoSources ceo={ceo} />
-            ) : (
-              <div className="text-left">
-                <h2 className="topic-h2">出典</h2>
-                <ul className="mt-4 space-y-8 text-[16px] leading-[1.9]">
-                  {article.sources.map((source) => (
-                    <li key={source.url}>
-                      <a href={source.url} className="topic-link" rel="noopener noreferrer" target="_blank">
-                        {source.name}
-                      </a>
-                      <span className="topic-url topic-meta mt-2 block">{source.url}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            )}
-          </div>
+          {ceo ? (
+            <TopicCeoSources ceo={ceo} />
+          ) : (
+            <div className="text-left">
+              <h2 className="topic-h2">出典</h2>
+              <ul className="space-y-8">
+                {article.sources.map((source) => (
+                  <li key={source.url}>
+                    <a href={source.url} className="topic-link" rel="noopener noreferrer" target="_blank">
+                      <TopicPhrase text={source.name} />
+                    </a>
+                    <span className="topic-url topic-meta mt-2 block">{source.url}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
         </article>
         <section className="mt-16 max-w-[680px] border-t border-[#e8e8e8] bg-white pt-8" aria-labelledby="related-news">
-          <h2 id="related-news" className="topic-h2">
+          <h2 id="related-news" className="topic-h2 topic-h2-follow">
             関連ニュース
           </h2>
-          <ul className="mt-4 divide-y divide-[#e8e8e8]">
+          <ul className="divide-y divide-[#e8e8e8]">
             {related.map((item) => (
               <li key={item.id} className="bg-white py-6">
-                <Link href={`/topics/${item.id}`} className="topic-link text-[16px] font-bold leading-[1.9]">
-                  {topicHeadline(item)}
+                <Link href={`/topics/${item.id}`} className="topic-link font-bold">
+                  <TopicPhrase text={topicHeadline(item)} />
                 </Link>
                 <p className="topic-meta mt-2">
                   <time dateTime={item.publishedAt}>{topicDateLabel(item.publishedAt)}</time>
@@ -137,7 +115,7 @@ export default async function TopicArticlePage({ params }: { params: Promise<Par
             ))}
           </ul>
           <p className="mt-8">
-            <Link href="/topics" className="topic-link text-[16px] leading-[1.9]">
+            <Link href="/topics" className="topic-link">
               ニュース一覧へ戻る
             </Link>
           </p>

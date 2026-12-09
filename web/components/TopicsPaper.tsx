@@ -14,7 +14,11 @@ import {
 
 const jaParser = loadDefaultJapaneseParser();
 
-const DATE_PATTERN = /(令和\d{1,2}年\d{1,2}月\d{1,2}日|\d{4}年\d{1,2}月\d{1,2}日|令和\d{1,2}年\d{1,2}月|\d{4}年\d{1,2}月|\d{1,2}月\d{1,2}日)(まで)?/g;
+const DIGIT = "[0-9０-９]";
+const DATE_PATTERN = new RegExp(
+  `(令和${DIGIT}{1,2}年${DIGIT}{1,2}月${DIGIT}{1,2}日|${DIGIT}{4}年${DIGIT}{1,2}月${DIGIT}{1,2}日|令和${DIGIT}{1,2}年${DIGIT}{1,2}月|${DIGIT}{4}年${DIGIT}{1,2}月|${DIGIT}{1,2}月${DIGIT}{1,2}日|令和${DIGIT}{1,2}年度)(まで)?`,
+  "g",
+);
 
 function phraseSpans(text: string, keyPrefix: string) {
   if (!text) return null;

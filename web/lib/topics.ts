@@ -8,7 +8,8 @@
  * ページの表示は「掲載日」で、「予定」は付けません。出典の公表日は sourcePublished に原稿どおり入れます。
  *
  * 新しい記事の追加手順:
- * 1. 下の topicArticles の先頭に1件追加する。id は英小文字とハイフンのみで、既存と重複させない。
+ * 1. 下の topicArticles に1件追加する。id は英小文字とハイフンのみで、既存と重複させない。
+ *    掲載日が同じときは、先の原稿の並びを崩さず、新しい原稿はその後ろに足す。
  * 2. category は TOPIC_CATEGORIES のどれか一つ。
  * 3. publishedAt は掲載日（YYYY-MM-DD）。sourcePublished は出典の公表日の表記。
  * 4. title、lead、blocks、sources、note は原稿の文言をそのまま入れる。出典URLも原稿のまま。画像は置かない。
@@ -375,7 +376,152 @@ export const topicArticles: TopicArticle[] = [
     ],
     note: "※本記事は公表資料を要約したものです。詳細および最新の内容は、必ず出典をご確認ください。",
   },
+  {
+    id: "industrial-manufacturing-operation-guidelines",
+    title: "育成就労「工業製品製造業分野」の運用要領を改正",
+    category: "育成就労",
+    publishedAt: "2026-12-08",
+    sourcePublished: "2026年12月7日",
+    lead: "育成就労制度の分野別運用要領（工業製品製造業分野）が改正されました。",
+    blocks: [],
+    sources: [
+      {
+        name: "外国人技能実習機構「【育成就労制度】分野別運用要領（工業製品製造業分野）を改正しました」（2026年12月7日）",
+        url: "https://www.otit.go.jp/news/cat2/ff4abb9fd3db463495ad1b17d15d5a8eba43ee1d.html",
+      },
+      {
+        name: "外国人技能実習機構「分野別運用方針・告示・運用要領等」",
+        url: "https://www.otit.go.jp/employment_for_skill_development/category/",
+      },
+    ],
+    note: "",
+  },
+  {
+    id: "vietnam-moc-signing",
+    title: "育成就労、日本とベトナムが協力覚書（MOC）に署名",
+    category: "育成就労",
+    publishedAt: "2026-12-08",
+    sourcePublished: "2026年11月12日",
+    lead: "法務省・外務省・厚生労働省・警察庁とベトナムが、2026年11月9日付けで覚書に署名しました。",
+    blocks: [],
+    sources: [
+      {
+        name: "外国人技能実習機構「【育成就労制度】「日本国法務省、外務省、厚生労働省、警察庁とベトナム社会主義共和国との間の育成就労制度に関する協力覚書（MOC）」の署名について」（2026年11月12日）",
+        url: "https://www.otit.go.jp/news/cat2/4126d44e503ec615025ea3604a3aa4013fc76251.html",
+      },
+      {
+        name: "厚生労働省「育成就労制度」（二国間の協力覚書（MOC）の掲載ページ）",
+        url: "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000180648_00012.html",
+      },
+      {
+        name: "出入国在留管理庁「育成就労に関する二国間の協力覚書」",
+        url: "https://www.moj.go.jp/isa/applications/ssw/nyuukokukanri05_00002.html",
+      },
+    ],
+    note: "",
+  },
+  {
+    id: "minimum-wage-2026",
+    title: "令和8年度の最低賃金、技能実習生にも適用",
+    category: "技能実習",
+    publishedAt: "2026-12-08",
+    sourcePublished: "2026年11月4日",
+    lead: "令和8年度の地域別最低賃金は、全国加重平均1,177円、大阪府は1,231円（令和8年10月1日発効）です。",
+    blocks: [],
+    sources: [
+      {
+        name: "外国人技能実習機構「令和８年度地域別最低賃金について（厚生労働省からのお知らせ）」（2026年11月4日）",
+        url: "https://www.otit.go.jp/news/cat2/faa452c85e17f050cdc3b77256a067dd72d56f32.html",
+      },
+      {
+        name: "厚生労働省「令和８年度地域別最低賃金全国一覧」",
+        url: "https://www.mhlw.go.jp/content/11200000/001753404.pdf",
+      },
+      {
+        name: "厚生労働省「最低賃金特設サイト」",
+        url: "https://saiteichingin.mhlw.go.jp/",
+      },
+    ],
+    note: "",
+  },
+  {
+    id: "intra-company-transferee-2",
+    title: "在留資格「企業内転勤２号」、令和9年4月に施行",
+    category: "法改正・行政",
+    publishedAt: "2026-12-08",
+    sourcePublished: "2026年12月4日",
+    lead: "外国の事業所の職員が、技能等の修得のため日本の事業所へ転勤する在留資格です。",
+    blocks: [],
+    sources: [
+      {
+        name: "出入国在留管理庁「在留資格「企業内転勤２号」※令和９年４月１日施行」（2026年12月4日掲載）",
+        url: "https://www.moj.go.jp/isa/applications/status/intracompanytransfee_2.html",
+      },
+      {
+        name: "出入国在留管理庁「更新情報」",
+        url: "https://www.moj.go.jp/isa/publications/newslist/index.html",
+      },
+    ],
+    note: "",
+  },
+  {
+    id: "otit-to-esdo-reorganization",
+    title: "技能実習機構、令和9年4月に育成就労機構へ",
+    category: "法改正・行政",
+    publishedAt: "2026-12-08",
+    sourcePublished: "2026年11月19日",
+    lead: "外国人技能実習機構は、令和9年4月から外国人育成就労機構（ESDO）に改組されます。",
+    blocks: [],
+    sources: [
+      {
+        name: "外国人技能実習機構「リーフレット「令和９年４月から外国人技能実習機構は外国人育成就労機構に生まれ変わります」の掲載について」（2026年11月19日）",
+        url: "https://www.otit.go.jp/news/cat2/8932472600e12b77c3d490a74b75f5db550af9c3.html",
+      },
+    ],
+    note: "",
+  },
+  {
+    id: "ssw-category1-residents-aug2026",
+    title: "特定技能1号の在留者数は438,128人（速報値・令和8年8月末時点）",
+    category: "特定技能",
+    publishedAt: "2026-12-08",
+    sourcePublished: "2026年11月6日",
+    lead: "出入国在留管理庁が、分野ごとの受入れ見込数や在留者数等を公表しています。",
+    blocks: [],
+    sources: [
+      {
+        name: "出入国在留管理庁「特定技能１号の受入れ見込数及び在留者数について（令和８年８月末時点・速報値）」（特定技能制度のページに2026年11月6日掲載）",
+        url: "https://www.moj.go.jp/isa/content/001472175.pdf",
+      },
+      {
+        name: "出入国在留管理庁「特定技能制度」",
+        url: "https://www.moj.go.jp/isa/applications/ssw/index.html",
+      },
+    ],
+    note: "",
+  },
+  {
+    id: "ssw-category1-total-stay-period",
+    title: "特定技能の通算在留期間、出入国在留管理庁が案内ページを更新（12月7日）",
+    category: "特定技能",
+    publishedAt: "2026-12-08",
+    sourcePublished: "2026年12月7日",
+    lead: "特定技能1号の通算在留期間は原則5年以内で、2号には上限がありません。",
+    blocks: [],
+    sources: [
+      {
+        name: "出入国在留管理庁「通算在留期間」（2026年12月7日更新）",
+        url: "https://www.moj.go.jp/isa/10_00233.html",
+      },
+      {
+        name: "出入国在留管理庁「特定技能制度」",
+        url: "https://www.moj.go.jp/isa/applications/ssw/index.html",
+      },
+    ],
+    note: "",
+  },
 ];
+
 
 export function topicById(id: string): TopicArticle | undefined {
   return topicArticles.find((item) => item.id === id);
@@ -397,7 +543,7 @@ export function relatedTopics(article: TopicArticle, limit = 3): TopicArticle[] 
   return [...same, ...rest].slice(0, limit);
 }
 
-/** 原稿の並び。先頭がトップ記事 */
+/** 原稿の並び。先の6本が先頭で、第2稿の7本はその後ろ。先頭がトップ記事 */
 export function topicsInOrder(): TopicArticle[] {
   return topicArticles;
 }

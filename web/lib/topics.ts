@@ -443,3 +443,8 @@ export function topicCeo(id: string): TopicCeo | undefined {
 export function topicHeadline(article: TopicArticle): string {
   return topicCeo(article.id)?.title ?? article.title;
 }
+
+/** 要点を文としてつなぐ。文末記号が無い項目にだけ「。」を足す */
+export function topicPointsLead(points: readonly string[]): string {
+  return points.map((point) => (/[。！？]$/.test(point) ? point : `${point}。`)).join("");
+}

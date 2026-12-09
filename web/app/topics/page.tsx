@@ -15,10 +15,10 @@ export const metadata: Metadata = (() => {
 export default function TopicsPage() {
   return (
     <main id="top" className="topics-page bg-white">
-      <div className="mx-auto max-w-[1120px] text-left">
+      <div className="mx-auto max-w-[1120px] px-6 text-left sm:px-8">
         <TopicsMasthead date={topicEditionDate()} />
         <TopicCategoryNav />
-        <div className="px-4 py-2 sm:px-6">
+        <div className="bg-white">
           <h2 className="sr-only">トップニュース</h2>
           <TopicIndexList articles={topicArticles} />
         </div>

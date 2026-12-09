@@ -824,16 +824,22 @@ summary::-webkit-details-marker {
   }
 }
 
-/* 外国人材ニュースだけ。日本語はシステム書体。均等割り付けはしない。 */
+/* 外国人材ニュースだけ。白地・左揃え。日本語はシステム書体。 */
 .topics-page,
-.topics-page :where(h1, h2, h3, h4, p, li, figcaption, summary, a, span, time, mark) {
+.topics-page :where(h1, h2, h3, h4, p, li, a, span, time, strong) {
   text-align: left;
 }
 .topics-page :where(h1, h2, h3, h4) {
   text-wrap: wrap;
+  background: none;
+  border: 0;
 }
 .topics-page {
-  font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", Meiryo, sans-serif;
+  background-color: #fff;
+  color: #222;
+  font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans JP", "Yu Gothic", Meiryo, sans-serif;
+  font-size: 17px;
+  line-height: 1.9;
   line-break: strict;
   word-break: normal;
   overflow-wrap: break-word;
@@ -843,31 +849,45 @@ summary::-webkit-details-marker {
     word-break: auto-phrase;
   }
 }
+.topics-page .topic-meta {
+  color: #6b6b6b;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.7;
+}
+.topics-page .topic-h2 {
+  margin: 0;
+  padding: 0;
+  background: none;
+  border: 0;
+  color: #222;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.6;
+}
+.topics-page .topic-link {
+  color: #222;
+  text-decoration: none;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  background: none;
+}
+.topics-page .topic-link:hover {
+  text-decoration: underline;
+}
+.topics-page a:focus-visible {
+  outline: 2px solid #222;
+  outline-offset: 3px;
+  box-shadow: none;
+  background: none;
+}
+.topics-page .topic-date {
+  font-weight: 700;
+  background: none;
+  color: inherit;
+}
 .topics-page .topic-url {
   overflow-wrap: anywhere;
   word-break: break-all;
-}
-.topics-page summary::before {
-  content: "▸ ";
-  color: var(--color-muted);
-}
-.topics-page details[open] > summary::before {
-  content: "▾ ";
-}
-.topics-page .topic-line {
-  display: -webkit-box;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 1;
-  overflow: hidden;
-  word-break: normal;
-  text-wrap: wrap;
-}
-.topics-page .topic-clamp {
-  display: -webkit-box;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
-  overflow: hidden;
-  word-break: normal;
-  text-wrap: wrap;
 }
 

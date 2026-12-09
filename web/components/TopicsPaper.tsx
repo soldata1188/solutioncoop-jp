@@ -7,17 +7,8 @@ import {
   topicHeadline,
   topicsByCategory,
   type TopicArticle,
-  type TopicCategory,
   type TopicCeo,
 } from "@/lib/topics";
-
-const CATEGORY_COLOR: Record<TopicCategory, string> = {
-  育成就労: "#036C2E",
-  特定技能: "#1257B0",
-  技能実習: "#6B5A00",
-  "法改正・行政": "#3D4A6B",
-  業界動向: "#0F5C5A",
-};
 
 export const TOPIC_OFFICIAL_SOURCES = [
   { name: "出入国在留管理庁", url: "https://www.moj.go.jp/isa/" },
@@ -27,14 +18,12 @@ export const TOPIC_OFFICIAL_SOURCES = [
 
 export function TopicsMasthead({ date }: { date: string }) {
   return (
-    <header className="border-b border-black/15 bg-white px-4 py-5 text-left sm:px-6">
-      <h1 className="text-[26px] font-bold leading-tight text-ink sm:text-[32px]">{TOPIC_SECTION}</h1>
-      <p className="mt-2 max-w-[40em] text-[14px] leading-[1.8] text-body">官公庁が公表した内容の要約です。</p>
-      <p className="mt-2 text-[13px] text-muted">
+    <header className="border-b border-[#e8e8e8] bg-white py-8 text-left">
+      <h1 className="text-[24px] font-bold leading-snug text-[#222] sm:text-[28px]">{TOPIC_SECTION}</h1>
+      <p className="mt-4 max-w-[40em] text-[16px] leading-[1.9] text-[#222]">官公庁が公表した内容の要約です。</p>
+      <p className="topic-meta mt-4">
         掲載日{" "}
-        <time dateTime={date} className="font-bold text-ink">
-          {topicDateLabel(date)}
-        </time>
+        <time dateTime={date}>{topicDateLabel(date)}</time>
       </p>
     </header>
   );
@@ -47,20 +36,22 @@ export function TopicIndexList({ articles }: { articles: TopicArticle[] }) {
         const ceo = topicCeo(article.id);
         const anchor = topicsByCategory(article.category)[0]?.id === article.id ? `topic-${article.category}` : undefined;
         return (
-          <li key={article.id} id={anchor} className="scroll-mt-24 border-b border-black/15 py-4 text-left">
-            <p className="text-[12px] leading-relaxed text-muted">
+          <li key={article.id} id={anchor} className="scroll-mt-24 border-b border-[#e8e8e8] bg-white py-8 text-left">
+            <p className="topic-meta">
               <time dateTime={article.publishedAt}>{topicDateLabel(article.publishedAt)}</time>
               <span aria-hidden="true"> · </span>
-              <span className="font-bold" style={{ color: CATEGORY_COLOR[article.category] }}>
-                {article.category}
-              </span>
+              <span>{article.category}</span>
             </p>
-            <h2 className="mt-1 text-[18px] font-bold leading-snug text-ink">
-              <Link href={`/topics/${article.id}`} className="text-ink no-underline hover:text-primary-dark">
+            <h2 className="mt-2 text-[18px] font-bold leading-snug sm:text-[20px]">
+              <Link href={`/topics/${article.id}`} className="topic-link">
                 {topicHeadline(article)}
               </Link>
             </h2>
-            {ceo?.summary ? <p className="topic-line mt-1 max-w-[40em] text-[14px] leading-[1.8] text-body">{ceo.summary}</p> : null}
+            {ceo?.summary ? (
+              <p className="mt-4 max-w-[40em] text-[16px] leading-[1.9] text-[#222]">
+                <TopicMarkedText text={ceo.summary} />
+              </p>
+            ) : null}
           </li>
         );
       })}
@@ -70,11 +61,11 @@ export function TopicIndexList({ articles }: { articles: TopicArticle[] }) {
 
 export function TopicCategoryNav() {
   return (
-    <nav aria-label="カテゴリ" className="border-b border-black/15 bg-white">
-      <ul className="flex gap-x-4 gap-y-2 overflow-x-auto px-4 py-3 text-left sm:px-6">
+    <nav aria-label="カテゴリ" className="border-b border-[#e8e8e8] bg-white">
+      <ul className="flex flex-wrap gap-x-6 gap-y-2 py-4 text-left">
         {TOPIC_CATEGORIES.map((category) => (
-          <li key={category} className="shrink-0">
-            <a href={`#topic-${category}`} className="inline-flex min-h-11 items-center text-[13px] font-bold no-underline hover:underline" style={{ color: CATEGORY_COLOR[category] }}>
+          <li key={category}>
+            <a href={`#topic-${category}`} className="topic-link inline-flex min-h-11 items-center text-[14px]">
               {category}
             </a>
           </li>
@@ -92,9 +83,9 @@ export function TopicMarkedText({ text }: { text: string }) {
     <>
       {parts.map((part, index) =>
         index % 2 === 1 ? (
-          <mark key={`${part}-${index}`} className="rounded bg-cta-tint px-0.5 font-bold text-ink">
+          <strong key={`${part}-${index}`} className="topic-date">
             {part}
-          </mark>
+          </strong>
         ) : (
           part
         ),
@@ -103,25 +94,21 @@ export function TopicMarkedText({ text }: { text: string }) {
   );
 }
 
-export function topicCategoryColor(category: TopicCategory): string {
-  return CATEGORY_COLOR[category];
-}
-
 export function TopicCeoBox({ ceo }: { ceo: TopicCeo }) {
   return (
-    <section className="border border-black/15 bg-white p-4 text-left" aria-label="社長向けの要点">
-      <h2 className="text-[16px] font-bold text-ink">要点</h2>
-      <ul className="mt-2 list-disc space-y-2 pl-5 text-[16px] leading-[1.8] text-body">
+    <section className="bg-white text-left" aria-label="社長向けの要点">
+      <h2 className="topic-h2">要点</h2>
+      <ul className="mt-4 list-disc space-y-4 pl-5 text-[17px] leading-[1.9] text-[#222]">
         {ceo.points.map((point) => (
           <li key={point}>
             <TopicMarkedText text={point} />
           </li>
         ))}
       </ul>
-      <h2 className="mt-5 text-[16px] font-bold text-ink">企業への影響</h2>
-      <p className="mt-2 text-[16px] leading-[1.8] text-body">{ceo.impact}</p>
-      <h2 className="mt-5 text-[16px] font-bold text-ink">対応が必要なこと・期限</h2>
-      <p className="mt-2 text-[16px] leading-[1.8] text-body">
+      <h2 className="topic-h2 mt-12">企業への影響</h2>
+      <p className="mt-4 text-[17px] leading-[1.9] text-[#222]">{ceo.impact}</p>
+      <h2 className="topic-h2 mt-12">対応が必要なこと・期限</h2>
+      <p className="mt-4 text-[17px] leading-[1.9] text-[#222]">
         <TopicMarkedText text={ceo.action} />
       </p>
     </section>
@@ -130,20 +117,20 @@ export function TopicCeoBox({ ceo }: { ceo: TopicCeo }) {
 
 export function TopicCeoSources({ ceo }: { ceo: TopicCeo }) {
   return (
-    <div className="border border-black/15 bg-white p-4 text-left">
-      <h2 className="text-[16px] font-bold text-ink">出典</h2>
-      <ul className="mt-3 space-y-4 text-[15px] leading-[1.8]">
+    <div className="bg-white text-left">
+      <h2 className="topic-h2">出典</h2>
+      <ul className="mt-4 space-y-8 text-[16px] leading-[1.9]">
         {ceo.sources.map((source) => (
           <li key={source.url}>
-            <a href={source.url} className="font-bold text-primary-dark underline underline-offset-2" rel="noopener noreferrer" target="_blank">
+            <a href={source.url} className="topic-link" rel="noopener noreferrer" target="_blank">
               {source.name}
             </a>
             {source.date ? (
-              <span className="mt-1 block">
-                <mark className="rounded bg-cta-tint px-0.5 font-bold text-ink">{source.date}</mark>
+              <span className="mt-2 block text-[#222]">
+                <strong className="topic-date">{source.date}</strong>
               </span>
             ) : null}
-            <span className="topic-url mt-1 block text-[12px] text-muted">{source.url}</span>
+            <span className="topic-url topic-meta mt-2 block">{source.url}</span>
           </li>
         ))}
       </ul>

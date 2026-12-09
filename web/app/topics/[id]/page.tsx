@@ -2,10 +2,10 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { JsonLd } from "@/components/JsonLd";
-import { TopicCeoSources, TopicPhrase } from "@/components/TopicsPaper";
+import { TopicCeoSources, TopicPhrase, TopicText } from "@/components/TopicsPaper";
 import { pageMeta } from "@/lib/meta";
-import { SITE_URL, org } from "@/lib/site";
-import { relatedTopics, topicById, topicArticles, topicCeo, topicDateLabel, topicHeadline } from "@/lib/topics";
+import { SITE_URL, breadcrumbJsonLd, org } from "@/lib/site";
+import { TOPIC_SECTION, relatedTopics, topicById, topicArticles, topicCeo, topicDateLabel, topicHeadline } from "@/lib/topics";
 
 type Params = { id: string };
 
@@ -46,11 +46,26 @@ export default async function TopicArticlePage({ params }: { params: Promise<Par
     citation: article.sources.map((source) => source.url),
   };
 
+  const crumbLd = breadcrumbJsonLd([
+    { name: TOPIC_SECTION, path: "/topics" },
+    { name: topicHeadline(article), path: `/topics/${article.id}` },
+  ]);
+
   return (
     <main className="topics-page bg-white" lang="ja">
       <JsonLd data={jsonLd} />
-      <div className="topic-article mx-auto max-w-[1120px] bg-white px-6 py-12 text-left sm:px-8 sm:py-16">
+      <JsonLd data={crumbLd} />
+      <div className="topic-article mx-auto max-w-[1120px] bg-white px-6 pb-12 pt-6 text-left sm:px-8 sm:pb-16 sm:pt-8">
         <article className="max-w-[680px] bg-white">
+          <nav aria-label="パンくずリスト" className="mb-6 text-[13px] leading-[1.7] text-primary-dark">
+            <Link href="/" className="topic-link">
+              ホーム
+            </Link>
+            <span aria-hidden="true"> ＞ </span>
+            <Link href="/topics" className="topic-link">
+              {TOPIC_SECTION}
+            </Link>
+          </nav>
           <h1 className="text-[24px] font-bold leading-snug text-[#222] sm:text-[32px]">
             <TopicPhrase text={topicHeadline(article)} />
           </h1>
@@ -60,21 +75,21 @@ export default async function TopicArticlePage({ params }: { params: Promise<Par
             <span>{article.category}</span>
           </p>
           {ceo ? (
-            <p className="mt-8 text-[#222]">
-              <TopicPhrase text={ceo.summary} />
+            <p className="topic-body mt-8 text-[#222]">
+              <TopicText text={ceo.summary} />
             </p>
           ) : null}
           {ceo ? (
             <>
               <h2 className="topic-h2">企業への影響</h2>
-              <p className="text-[#222]">
-                <TopicPhrase text={ceo.impact} />
+              <p className="topic-body text-[#222]">
+                <TopicText text={ceo.impact} />
               </p>
               <h2 className="topic-h2">対応が必要なこと・期限</h2>
-              <ul className="list-disc space-y-2 pl-5 text-[#222]">
+              <ul className="topic-body list-disc space-y-2 pl-5 text-[#222]">
                 {ceo.action.map((item) => (
                   <li key={item}>
-                    <TopicPhrase text={item} emphasizeDates />
+                    <TopicText text={item} emphasizeDates />
                   </li>
                 ))}
               </ul>
@@ -85,11 +100,11 @@ export default async function TopicArticlePage({ params }: { params: Promise<Par
           ) : (
             <div className="text-left">
               <h2 className="topic-h2">出典</h2>
-              <ul className="space-y-8">
+              <ul className="topic-body space-y-8">
                 {article.sources.map((source) => (
                   <li key={source.url}>
                     <a href={source.url} className="topic-link" rel="noopener noreferrer" target="_blank">
-                      <TopicPhrase text={source.name} />
+                      <TopicText text={source.name} />
                     </a>
                     <span className="topic-url topic-meta mt-2 block">{source.url}</span>
                   </li>

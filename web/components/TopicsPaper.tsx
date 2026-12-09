@@ -27,7 +27,7 @@ function phraseSpans(text: string, keyPrefix: string) {
   ));
 }
 
-export function TopicPhrase({ text, emphasizeDates = false }: { text: string; emphasizeDates?: boolean }) {
+export function TopicPhrase({ text }: { text: string }) {
   const nodes: ReactNode[] = [];
   const pattern = new RegExp(DATE_PATTERN.source, "g");
   let cursor = 0;
@@ -39,7 +39,7 @@ export function TopicPhrase({ text, emphasizeDates = false }: { text: string; em
     const suffix = match[2] ?? "";
     nodes.push(
       <span key={`d${index}`} className="topic-date-keep">
-        {emphasizeDates ? <strong className="topic-date">{date}</strong> : date}
+        {date}
         {suffix}
       </span>,
     );
@@ -52,6 +52,34 @@ export function TopicPhrase({ text, emphasizeDates = false }: { text: string; em
       {nodes}
     </span>
   );
+}
+
+function dateNodes(text: string, emphasizeDates: boolean) {
+  const nodes: ReactNode[] = [];
+  const pattern = new RegExp(DATE_PATTERN.source, "g");
+  let cursor = 0;
+  let index = 0;
+  for (const match of text.matchAll(pattern)) {
+    const start = match.index ?? 0;
+    if (start > cursor) nodes.push(<span key={`t${index}`}>{text.slice(cursor, start)}</span>);
+    const date = match[1] ?? "";
+    const suffix = match[2] ?? "";
+    nodes.push(
+      <span key={`d${index}`} className="topic-date-keep">
+        {emphasizeDates ? <strong className="topic-date">{date}</strong> : date}
+        {suffix}
+      </span>,
+    );
+    cursor = start + match[0].length;
+    index += 1;
+  }
+  if (cursor < text.length) nodes.push(<span key={`t${index}`}>{text.slice(cursor)}</span>);
+  return nodes;
+}
+
+/** 本文。通常の日本語の折り返し。日付だけは分割しない。 */
+export function TopicText({ text, emphasizeDates = false }: { text: string; emphasizeDates?: boolean }) {
+  return <>{dateNodes(text, emphasizeDates)}</>;
 }
 
 export const TOPIC_OFFICIAL_SOURCES = [
@@ -92,8 +120,8 @@ export function TopicIndexList({ articles }: { articles: TopicArticle[] }) {
               </Link>
             </h2>
             {ceo?.summary ? (
-              <p className="mt-4 max-w-[40em] text-[16px] leading-[1.9] text-[#222]">
-                <TopicPhrase text={ceo.summary} />
+              <p className="topic-body mt-4 text-[16px] leading-[1.9] text-[#222]">
+                <TopicText text={ceo.summary} />
               </p>
             ) : null}
           </li>
@@ -109,7 +137,7 @@ export function TopicCategoryNav() {
       <ul className="flex flex-wrap gap-x-6 gap-y-2 py-4 text-left">
         {TOPIC_CATEGORIES.map((category) => (
           <li key={category}>
-            <a href={`#topic-${category}`} className="topic-link inline-flex min-h-11 items-center text-[14px]">
+            <a href={`#topic-${category}`} className="topic-nav inline-flex min-h-11 items-center text-[14px]">
               {category}
             </a>
           </li>
@@ -123,14 +151,14 @@ export function TopicCeoSources({ ceo }: { ceo: TopicCeo }) {
   return (
     <div className="bg-white text-left">
       <h2 className="topic-h2">出典</h2>
-      <ul className="space-y-8">
+      <ul className="topic-body space-y-8">
         {ceo.sources.map((source) => (
           <li key={source.url}>
             <a href={source.url} className="topic-link" rel="noopener noreferrer" target="_blank">
-              <TopicPhrase text={source.name} />
+              <TopicText text={source.name} />
             </a>
             {source.date ? (
-              <span className="mt-2 block text-[#222]">
+              <span className="topic-date-line mt-2 block text-[#222]">
                 <strong className="topic-date topic-date-keep">{source.date}</strong>
               </span>
             ) : null}

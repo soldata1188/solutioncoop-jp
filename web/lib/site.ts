@@ -117,7 +117,6 @@ export const nav = [
   { href: "/#reasons", label: "選ばれる理由" },
   { href: "/about#business", label: "事業内容" },
   { href: "/#for-workers", label: "実習生の方へ" },
-  { href: "/#news", label: "活動情報" },
   { href: "/about", label: "組合概要" },
   { href: "/about#disclosure", label: "情報公開" },
   { href: "/topics", label: "制度情報更新" },

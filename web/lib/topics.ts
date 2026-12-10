@@ -70,6 +70,9 @@ export type TopicCeo = {
   commentSubject?: string | null;
 };
 
+/** 組合からのひとこと。false のあいだは出さない。JSON と型はそのまま残す。 */
+export const SHOW_TOPIC_COMMENT = false;
+
 const DEFAULT_COMMENT_SUBJECT = "実習実施者";
 const COMMENT_LABEL = /^【[^】]*】/;
 

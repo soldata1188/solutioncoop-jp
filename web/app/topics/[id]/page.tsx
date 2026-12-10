@@ -5,7 +5,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { TopicCeoSources, TopicComment, TopicPhrase, TopicText } from "@/components/TopicsPaper";
 import { pageMeta } from "@/lib/meta";
 import { CONTACT_HREF, SITE_URL, breadcrumbJsonLd, org } from "@/lib/site";
-import { TOPIC_SECTION, relatedTopics, topicById, topicArticles, topicCeo, topicDateLabel, topicHeadline, topicServiceHref } from "@/lib/topics";
+import { SHOW_TOPIC_COMMENT, TOPIC_SECTION, relatedTopics, topicById, topicArticles, topicCeo, topicDateLabel, topicHeadline, topicServiceHref } from "@/lib/topics";
 
 type Params = { id: string };
 
@@ -95,7 +95,7 @@ export default async function TopicArticlePage({ params }: { params: Promise<Par
               </ul>
             </>
           ) : null}
-          {ceo ? <TopicComment ceo={ceo} /> : null}
+          {SHOW_TOPIC_COMMENT && ceo ? <TopicComment ceo={ceo} /> : null}
           {ceo ? (
             <TopicCeoSources ceo={ceo} />
           ) : (

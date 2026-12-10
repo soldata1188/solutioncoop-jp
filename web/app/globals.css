@@ -824,3 +824,216 @@ summary::-webkit-details-marker {
   }
 }
 
+/* 外国人材ニュースだけ。白地。見出しは左、本文は行末を揃える。日本語はシステム書体。 */
+.topics-page,
+.topics-page :where(h1, h2, h3, h4, p, li, a, span, time, strong, nav) {
+  text-align: left;
+}
+.topics-page :where(h1, h2, h3, h4) {
+  text-wrap: wrap;
+  background: none;
+  border: 0;
+}
+.topics-page {
+  background-color: #fff;
+  color: #222;
+  font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans JP", "Yu Gothic", Meiryo, sans-serif;
+  font-size: 17px;
+  line-height: 1.9;
+  line-break: strict;
+  word-break: normal;
+  overflow-wrap: break-word;
+}
+.topics-page .topic-article {
+  font-size: 16px;
+  line-height: 1.8;
+}
+@media (min-width: 640px) {
+  .topics-page .topic-article {
+    font-size: 17px;
+    line-height: 1.9;
+  }
+}
+.topics-page .topic-ja {
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+@supports (word-break: auto-phrase) {
+  .topics-page .topic-ja {
+    word-break: auto-phrase;
+  }
+}
+.topics-page .topic-body,
+.topics-page .topic-body :where(li) {
+  text-align: justify;
+  text-justify: inter-character;
+  text-align-last: left;
+  line-break: strict;
+  word-break: normal;
+  overflow-wrap: break-word;
+}
+.topics-page .topic-summary {
+  line-clamp: 2;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  text-align: left;
+  text-align-last: auto;
+  text-justify: auto;
+}
+.topics-page .topic-date-keep {
+  white-space: nowrap;
+}
+.topics-page .topic-meta {
+  color: #6b6b6b;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.7;
+}
+.topics-page .topic-comment {
+  margin-top: 32px;
+  background: #fff;
+  border: 0;
+  border-left: 3px solid var(--color-primary-dark);
+  border-radius: 0;
+  box-shadow: none;
+  padding: 12px 16px;
+}
+@media (min-width: 640px) {
+  .topics-page .topic-comment {
+    padding: 16px 20px;
+  }
+}
+.topics-page .topic-comment-heading {
+  margin: 0 0 8px;
+  padding: 0;
+  background: none;
+  border: 0;
+  color: var(--color-primary-dark);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.6;
+  text-align: left;
+  line-break: strict;
+  overflow-wrap: break-word;
+}
+.topics-page .topic-comment-label {
+  color: #222;
+  font-weight: 700;
+}
+.topics-page .topic-comment .topic-body {
+  margin: 0;
+  font-size: 16px;
+  color: #222;
+  line-height: 1.8;
+}
+@media (min-width: 640px) {
+  .topics-page .topic-comment .topic-body {
+    line-height: 1.9;
+  }
+}
+.topics-page .topic-h2 {
+  margin: 40px 0 12px;
+  padding: 0;
+  background: none;
+  border: 0;
+  color: #222;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.6;
+}
+@media (min-width: 640px) {
+  .topics-page .topic-h2 {
+    margin-top: 48px;
+  }
+}
+.topics-page .topic-h2-follow {
+  margin-top: 0;
+}
+.topics-page .topic-link {
+  color: var(--color-primary-dark);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  background: none;
+}
+.topics-page .topic-link:visited {
+  color: var(--color-primary-darker);
+}
+.topics-page .topic-nav {
+  color: #222;
+  text-decoration: none;
+  background: none;
+}
+.topics-page .topic-nav:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+.topics-page a:focus-visible {
+  outline: 2px solid #222;
+  outline-offset: 3px;
+  box-shadow: none;
+  background: none;
+}
+.topics-page .topic-date {
+  font-weight: 700;
+  background: none;
+  color: inherit;
+}
+.topics-page .topic-url,
+.topics-page .topic-date-line {
+  text-align: left;
+  text-align-last: left;
+  text-justify: auto;
+}
+.topics-page .topic-url {
+  overflow-wrap: anywhere;
+  word-break: break-all;
+}
+.topics-page .topic-cta {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 32px;
+}
+@media (min-width: 640px) {
+  .topics-page .topic-cta {
+    flex-direction: row;
+    align-items: stretch;
+  }
+}
+.topics-page .topic-cta a {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 8px 16px;
+  border-radius: var(--radius-control);
+  font-weight: 700;
+  line-height: 1.4;
+  text-align: center;
+  text-decoration: none;
+  background-image: none;
+}
+.topics-page .topic-cta-service,
+.topics-page .topic-cta-service:visited {
+  border: 1px solid var(--color-primary-dark);
+  background-color: #fff;
+  color: var(--color-primary-dark);
+}
+.topics-page .topic-cta-service:hover {
+  background-color: var(--color-pale);
+}
+.topics-page .topic-cta-consult,
+.topics-page .topic-cta-consult:visited {
+  border: 1px solid var(--color-primary-dark);
+  background-color: var(--color-primary-dark);
+  color: #fff;
+}
+.topics-page .topic-cta-consult:hover {
+  background-color: var(--color-primary-darker);
+}
+

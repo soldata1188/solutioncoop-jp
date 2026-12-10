@@ -115,7 +115,7 @@ export function Footer() {
 
           <nav aria-label="フッターメニュー" className="min-w-0 lg:w-[40%]">
             <ul className="grid grid-flow-col grid-cols-2 grid-rows-3 gap-x-6">
-              {nav.map((item) => (
+              {nav.filter((item) => item.href !== "/topics").map((item) => (
                 <li key={item.href} className="min-w-0">
                   <Link href={item.href} prefetch={false} className={`-my-2 inline-flex min-h-11 items-center gap-1.5 text-sm leading-none ${textLink}`}>
                     <span aria-hidden="true">›</span>
@@ -124,6 +124,12 @@ export function Footer() {
                 </li>
               ))}
             </ul>
+            {nav.filter((item) => item.href === "/topics").map((item) => (
+              <Link key={item.href} href={item.href} prefetch={false} className={`mt-1 inline-flex min-h-11 items-center gap-1.5 text-sm leading-none ${textLink}`}>
+                <span aria-hidden="true">›</span>
+                {item.label}
+              </Link>
+            ))}
           </nav>
         </div>
       </div>

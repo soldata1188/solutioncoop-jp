@@ -3,7 +3,7 @@ import { pageMeta } from "@/lib/meta";
 import { TOPIC_SECTION, topicArticles, topicEditionDate } from "@/lib/topics";
 import { TopicCategoryNav, TopicIndexList, TopicsMasthead } from "@/components/TopicsPaper";
 
-const description = "出入国在留管理庁、厚生労働省、外国人技能実習機構などが公表した育成就労・特定技能・技能実習のニュースを要約して掲載しています。";
+const description = "技能実習・特定技能・育成就労に関する制度改正や手続きの最新情報を、受入企業向けに要約して掲載しています。";
 
 export const metadata: Metadata = (() => {
   const meta = pageMeta("/topics", TOPIC_SECTION, description);

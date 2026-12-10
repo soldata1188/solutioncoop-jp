@@ -4,8 +4,8 @@ import { notFound } from "next/navigation";
 import { JsonLd } from "@/components/JsonLd";
 import { TopicCeoSources, TopicComment, TopicPhrase, TopicText } from "@/components/TopicsPaper";
 import { pageMeta } from "@/lib/meta";
-import { SITE_URL, breadcrumbJsonLd, org } from "@/lib/site";
-import { TOPIC_SECTION, relatedTopics, topicById, topicArticles, topicCeo, topicDateLabel, topicHeadline } from "@/lib/topics";
+import { CONTACT_HREF, SITE_URL, breadcrumbJsonLd, org } from "@/lib/site";
+import { TOPIC_SECTION, relatedTopics, topicById, topicArticles, topicCeo, topicDateLabel, topicHeadline, topicServiceHref } from "@/lib/topics";
 
 type Params = { id: string };
 
@@ -114,6 +114,14 @@ export default async function TopicArticlePage({ params }: { params: Promise<Par
             </div>
           )}
         </article>
+        <div className="topic-cta max-w-[680px]">
+          <a className="topic-cta-service" href={topicServiceHref[article.category]}>
+            関連サービスを見る
+          </a>
+          <a className="topic-cta-consult" href={CONTACT_HREF}>
+            この件を相談する
+          </a>
+        </div>
         <section className="mt-16 max-w-[680px] border-t border-[#e8e8e8] bg-white pt-8" aria-labelledby="related-news">
           <h2 id="related-news" className="topic-h2 topic-h2-follow">
             関連ニュース

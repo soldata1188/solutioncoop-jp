@@ -982,4 +982,48 @@ summary::-webkit-details-marker {
   overflow-wrap: anywhere;
   word-break: break-all;
 }
+.topics-page .topic-cta {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 32px;
+}
+@media (min-width: 640px) {
+  .topics-page .topic-cta {
+    flex-direction: row;
+    align-items: stretch;
+  }
+}
+.topics-page .topic-cta a {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 8px 16px;
+  border-radius: var(--radius-control);
+  font-weight: 700;
+  line-height: 1.4;
+  text-align: center;
+  text-decoration: none;
+  background-image: none;
+}
+.topics-page .topic-cta-service,
+.topics-page .topic-cta-service:visited {
+  border: 1px solid var(--color-primary-dark);
+  background-color: #fff;
+  color: var(--color-primary-dark);
+}
+.topics-page .topic-cta-service:hover {
+  background-color: var(--color-pale);
+}
+.topics-page .topic-cta-consult,
+.topics-page .topic-cta-consult:visited {
+  border: 1px solid var(--color-primary-dark);
+  background-color: var(--color-primary-dark);
+  color: #fff;
+}
+.topics-page .topic-cta-consult:hover {
+  background-color: var(--color-primary-darker);
+}
 

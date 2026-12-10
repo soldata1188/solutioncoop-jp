@@ -25,6 +25,21 @@ export const TOPIC_SECTION = "外国人材ニュース";
 
 export const TOPIC_CATEGORIES = ["育成就労", "特定技能", "技能実習", "法改正・行政", "業界動向"] as const;
 
+/**
+ * 関連サービスのリンク。実在する /about#business（事業内容）だけを使う。
+ * 技能実習と特定技能の専用ページや専用アンカーは無い。
+ * この節は技能実習と特定技能を現行の事業として書いており、育成就労を実施中のサービスとしては書いていない。
+ */
+const TOPIC_SERVICE_OVERVIEW = "/about#business";
+
+export const topicServiceHref: Record<TopicCategory, string> = {
+  技能実習: TOPIC_SERVICE_OVERVIEW,
+  特定技能: TOPIC_SERVICE_OVERVIEW,
+  育成就労: TOPIC_SERVICE_OVERVIEW,
+  "法改正・行政": TOPIC_SERVICE_OVERVIEW,
+  業界動向: TOPIC_SERVICE_OVERVIEW,
+};
+
 export type TopicCategory = (typeof TOPIC_CATEGORIES)[number];
 
 export type TopicBlock =

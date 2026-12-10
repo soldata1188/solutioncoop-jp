@@ -125,7 +125,7 @@ export function TopicIndexList({ articles }: { articles: TopicArticle[] }) {
               </Link>
             </h2>
             {ceo?.summary ? (
-              <p className="topic-body mt-4 text-[16px] leading-[1.9] text-[#222]">
+              <p className="topic-body topic-summary mt-4 text-[16px] leading-[1.9] text-[#222]">
                 <TopicText text={ceo.summary} />
               </p>
             ) : null}

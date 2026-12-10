@@ -824,7 +824,7 @@ summary::-webkit-details-marker {
   }
 }
 
-/* 外国人材ニュースだけ。白地。見出しは左、本文は行末を揃える。日本語はシステム書体。 */
+/* 制度情報更新だけ。白地。見出しは左、本文は行末を揃える。日本語はシステム書体。 */
 .topics-page,
 .topics-page :where(h1, h2, h3, h4, p, li, a, span, time, strong, nav) {
   text-align: left;

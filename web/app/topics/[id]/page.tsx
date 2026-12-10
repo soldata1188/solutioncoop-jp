@@ -124,7 +124,7 @@ export default async function TopicArticlePage({ params }: { params: Promise<Par
         </div>
         <section className="mt-16 max-w-[680px] border-t border-[#e8e8e8] bg-white pt-8" aria-labelledby="related-news">
           <h2 id="related-news" className="topic-h2 topic-h2-follow">
-            関連ニュース
+            関連する制度情報
           </h2>
           <ul className="divide-y divide-[#e8e8e8]">
             {related.map((item) => (
@@ -140,7 +140,7 @@ export default async function TopicArticlePage({ params }: { params: Promise<Par
           </ul>
           <p className="mt-8">
             <Link href="/topics" className="topic-link">
-              ニュース一覧へ戻る
+              制度情報更新の一覧へ戻る
             </Link>
           </p>
         </section>

@@ -120,7 +120,7 @@ export const nav = [
   { href: "/#news", label: "活動情報" },
   { href: "/about", label: "組合概要" },
   { href: "/about#disclosure", label: "情報公開" },
-  { href: "/topics", label: "外国人材ニュース" },
+  { href: "/topics", label: "制度情報更新" },
 ];
 
 /** モバイルメニューはヘッダーと同じ順 */

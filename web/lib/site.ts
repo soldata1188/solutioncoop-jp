@@ -154,8 +154,8 @@ export function consultMessengerHref(messenger = MESSENGER_URL, facebook = FACEB
 export const repoFacts = {
   /** 代表者様に確認済み（2026年11月1日） */
   established: "2012年3月",
-  /** 代表者様に確認済み（2026年11月9日） */
-  hours: "平日 9:00〜18:00（土日祝休み）",
+  /** 代表者様に確認済み（2026年12月10日）。平日 9:00〜17:00 */
+  hours: "平日 9:00〜17:00（土日祝休み）",
   /** 沿革（index16.html の記載。年表の各項目は要確認） */
   history: [
     { year: "2012年（平成24年）3月", text: "設立", confirmed: true },
@@ -172,14 +172,14 @@ export const CONTACT_LABEL = "メールでのお問い合わせ";
 /** 電話ボタンの読み上げ名（アイコンのみのボタン用） */
 export const TEL_ARIA = "お電話でのご相談";
 
-/** Organization / LocalBusiness（確認済みの情報のみ。営業時間は平日 9:00〜18:00） */
+/** Organization / LocalBusiness。営業時間は平日 9:00〜17:00（画面の受付時間と同じ） */
 export const organizationJsonLd = {
   "@context": "https://schema.org",
   "@type": ["Organization", "LocalBusiness"],
   "@id": `${SITE_URL}/#organization`,
   name: org.name,
   url: SITE_URL,
-  sameAs: [FACEBOOK_URL],
+  sameAs: [FACEBOOK_URL, LINE_URL],
   logo: `${SITE_URL}/brand/SOL_Solution_Coop_official_2026-11-19.jpg`,
   image: `${SITE_URL}/brand/SOL_Solution_Coop_official_2026-11-19.jpg`,
   openingHoursSpecification: [
@@ -187,7 +187,7 @@ export const organizationJsonLd = {
       "@type": "OpeningHoursSpecification",
       dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
       opens: "09:00",
-      closes: "18:00",
+      closes: "17:00",
     },
   ],
   areaServed: { "@type": "AdministrativeArea", name: "大阪府" },

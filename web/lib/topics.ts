@@ -1,5 +1,5 @@
 /**
- * 外国人材ニュース（/topics）の記事。
+ * 制度情報更新（/topics）の記事。
  * ホームの活動紹介とは別のデータです。
  *
  * 本文・見出し・出典の文言は承認原稿のままです。直さないでください。
@@ -21,7 +21,7 @@
 
 import ceoItemsJson from "./topics-ceo.json";
 
-export const TOPIC_SECTION = "外国人材ニュース";
+export const TOPIC_SECTION = "制度情報更新";
 
 export const TOPIC_CATEGORIES = ["育成就労", "特定技能", "技能実習", "法改正・行政", "業界動向"] as const;
 

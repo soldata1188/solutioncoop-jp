@@ -154,8 +154,8 @@ export function consultMessengerHref(messenger = MESSENGER_URL, facebook = FACEB
 export const repoFacts = {
   /** 代表者様に確認済み（2026年11月1日） */
   established: "2012年3月",
-  /** 代表者様に確認済み（2026年11月9日） */
-  hours: "平日 9:00〜18:00（土日祝休み）",
+  /** 代表者様に確認済み（2026年12月10日）。平日 9:00〜17:00 */
+  hours: "平日 9:00〜17:00（土日祝休み）",
   /** 沿革（index16.html の記載。年表の各項目は要確認） */
   history: [
     { year: "2012年（平成24年）3月", text: "設立", confirmed: true },
@@ -172,7 +172,7 @@ export const CONTACT_LABEL = "メールでのお問い合わせ";
 /** 電話ボタンの読み上げ名（アイコンのみのボタン用） */
 export const TEL_ARIA = "お電話でのご相談";
 
-/** Organization / LocalBusiness。営業時間の構造化データは Google ビジネスプロフィールの平日 9:00〜17:00。画面の受付時間は別フィールド。 */
+/** Organization / LocalBusiness。営業時間は平日 9:00〜17:00（画面の受付時間と同じ） */
 export const organizationJsonLd = {
   "@context": "https://schema.org",
   "@type": ["Organization", "LocalBusiness"],

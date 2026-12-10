@@ -881,6 +881,48 @@ summary::-webkit-details-marker {
   font-weight: 400;
   line-height: 1.7;
 }
+.topics-page .topic-comment {
+  margin-top: 32px;
+  background: #fff;
+  border: 0;
+  border-left: 3px solid var(--color-primary-dark);
+  border-radius: 0;
+  box-shadow: none;
+  padding: 12px 16px;
+}
+@media (min-width: 640px) {
+  .topics-page .topic-comment {
+    padding: 16px 20px;
+  }
+}
+.topics-page .topic-comment-heading {
+  margin: 0 0 8px;
+  padding: 0;
+  background: none;
+  border: 0;
+  color: var(--color-primary-dark);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.6;
+  text-align: left;
+  line-break: strict;
+  overflow-wrap: break-word;
+}
+.topics-page .topic-comment-label {
+  color: #222;
+  font-weight: 700;
+}
+.topics-page .topic-comment .topic-body {
+  margin: 0;
+  font-size: 16px;
+  color: #222;
+  line-height: 1.8;
+}
+@media (min-width: 640px) {
+  .topics-page .topic-comment .topic-body {
+    line-height: 1.9;
+  }
+}
 .topics-page .topic-h2 {
   margin: 40px 0 12px;
   padding: 0;

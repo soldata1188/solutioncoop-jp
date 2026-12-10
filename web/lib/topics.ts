@@ -49,7 +49,33 @@ export type TopicCeo = {
   /** 対応の箇条書き。原稿の配列を1項目ずつ出す。文の途中では分けない。 */
   action: readonly string[];
   sources: TopicCeoSource[];
+  /** 無い、null、空白だけのときは画面に出さない。 */
+  comment?: string | null;
+  /** 見出しの主語。無い、空白だけなら「実習実施者」。 */
+  commentSubject?: string | null;
 };
+
+const DEFAULT_COMMENT_SUBJECT = "実習実施者";
+const COMMENT_LABEL = /^【[^】]*】/;
+
+function presentText(value: unknown): string | null {
+  if (typeof value !== "string") return null;
+  if (value.trim() === "") return null;
+  return value;
+}
+
+/** 画面に出すひとこと。出さないときは null。本文は原稿のまま。 */
+export function topicCommentView(ceo: Pick<TopicCeo, "comment" | "commentSubject">): { heading: string; text: string; label: string | null } | null {
+  const text = presentText(ceo.comment);
+  if (!text) return null;
+  const subject = presentText(ceo.commentSubject) ?? DEFAULT_COMMENT_SUBJECT;
+  const matched = text.match(COMMENT_LABEL);
+  return {
+    heading: `組合からのひとこと｜${subject}として確認すべき点`,
+    text,
+    label: matched ? matched[0] : null,
+  };
+}
 
 export type TopicArticle = {
   id: string;

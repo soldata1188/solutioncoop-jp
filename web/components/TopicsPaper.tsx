@@ -5,6 +5,7 @@ import {
   TOPIC_CATEGORIES,
   TOPIC_SECTION,
   topicCeo,
+  topicCommentView,
   topicDateLabel,
   topicHeadline,
   topicsByCategory,
@@ -148,6 +149,28 @@ export function TopicCategoryNav() {
         ))}
       </ul>
     </nav>
+  );
+}
+
+export function TopicComment({ ceo }: { ceo: TopicCeo }) {
+  const view = topicCommentView(ceo);
+  if (!view) return null;
+  const rest = view.label ? view.text.slice(view.label.length) : view.text;
+  return (
+    <aside className="topic-comment" aria-label={view.heading}>
+      <p className="topic-comment-heading">{view.heading}</p>
+      <p className="topic-body">
+        {view.label ? (
+          <>
+            <strong className="topic-comment-label">{view.label}</strong>
+            <br />
+            <TopicText text={rest} />
+          </>
+        ) : (
+          <TopicText text={view.text} />
+        )}
+      </p>
+    </aside>
   );
 }
 

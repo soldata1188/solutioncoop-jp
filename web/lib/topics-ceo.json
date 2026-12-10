@@ -23,7 +23,9 @@
         "url": "https://www.moj.go.jp/isa/applications/index_00005.html",
         "date": null
       }
-    ]
+    ],
+    "comment": "見落としやすい点として、育成就労計画の認定申請の前に、分野別協議会への加入が済んでいるかをご確認ください。",
+    "commentSubject": "実習実施者"
   },
   {
     "id": "construction-operation-guidelines",
@@ -49,7 +51,9 @@
         "url": "https://www.otit.go.jp/employment_for_skill_development/category/",
         "date": null
       }
-    ]
+    ],
+    "comment": "見落としやすい点として、建設業許可やCCUS登録の状況を、計画認定の申請前にご確認ください。",
+    "commentSubject": "実習実施者"
   },
   {
     "id": "training-plan-fee-payment",
@@ -71,7 +75,9 @@
         "url": "https://www.otit.go.jp/implementer/procedure/license/",
         "date": null
       }
-    ]
+    ],
+    "comment": "手数料の払込方法が変わるため、手元の専用振込用紙の使用期限を含め、切替の時期をご確認ください。",
+    "commentSubject": "実習実施者"
   },
   {
     "id": "employment-terms-forms",
@@ -92,7 +98,9 @@
         "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000144972.html",
         "date": null
       }
-    ]
+    ],
+    "comment": "改正前の様式で契約済みの場合、差替え等を求められる可能性があるため、使用する様式をご確認ください。",
+    "commentSubject": "実習実施者"
   },
   {
     "id": "field-policy-expert-meeting",
@@ -113,7 +121,9 @@
         "url": "https://www.moj.go.jp/isa/03_00207.html",
         "date": null
       }
-    ]
+    ],
+    "comment": "各分野の受入れ見込数の充足状況は、原則として毎月更新されますので、受入れを検討する分野の最新の状況をご確認ください。",
+    "commentSubject": "外国人材を雇用する企業"
   },
   {
     "id": "specified-skill-food-service-review",
@@ -135,7 +145,9 @@
         "url": "https://www.moj.go.jp/isa/publications/newslist/index.html",
         "date": null
       }
-    ]
+    ],
+    "comment": "外食業分野は、申請の受付日により交付・許可の扱いが異なるため、申請時期を早めにご確認ください。",
+    "commentSubject": "受入れ企業"
   },
   {
     "id": "industrial-manufacturing-operation-guidelines",
@@ -156,7 +168,9 @@
         "url": "https://www.otit.go.jp/employment_for_skill_development/category/",
         "date": null
       }
-    ]
+    ],
+    "comment": "運用要領が改正されたため、受入れを検討する際は、改正後の内容をご確認ください。",
+    "commentSubject": "実習実施者"
   },
   {
     "id": "vietnam-moc-signing",
@@ -182,7 +196,9 @@
         "url": "https://www.moj.go.jp/isa/applications/ssw/nyuukokukanri05_00002.html",
         "date": null
       }
-    ]
+    ],
+    "comment": "ベトナムからの受入れを検討する際は、協力覚書の和文仮訳で内容をご確認ください。",
+    "commentSubject": "実習実施者"
   },
   {
     "id": "minimum-wage-2026",
@@ -208,7 +224,9 @@
         "url": "https://saiteichingin.mhlw.go.jp/",
         "date": null
       }
-    ]
+    ],
+    "comment": "最低賃金は技能実習生にも適用されるため、所在地の最低賃金額と発効日を確認し、技能実習生への周知漏れがないかをご確認ください。",
+    "commentSubject": "実習実施者"
   },
   {
     "id": "intra-company-transferee-2",
@@ -229,7 +247,9 @@
         "url": "https://www.moj.go.jp/isa/publications/newslist/index.html",
         "date": null
       }
-    ]
+    ],
+    "comment": "認定証明書の交付を受けても、上陸が許可されるのは令和9年4月1日以降である点をご確認ください。",
+    "commentSubject": "外国人材を雇用する企業"
   },
   {
     "id": "otit-to-esdo-reorganization",
@@ -245,7 +265,9 @@
         "url": "https://www.otit.go.jp/news/cat2/8932472600e12b77c3d490a74b75f5db550af9c3.html",
         "date": "2026年11月19日"
       }
-    ]
+    ],
+    "comment": "令和9年4月から技能実習制度が育成就労制度へ移行するため、受入れ準備のスケジュールを早めにご確認ください。",
+    "commentSubject": "実習実施者"
   },
   {
     "id": "ssw-category1-residents-aug2026",
@@ -266,7 +288,9 @@
         "url": "https://www.moj.go.jp/isa/applications/ssw/index.html",
         "date": null
       }
-    ]
+    ],
+    "comment": "分野ごとに受入れ見込数の充足率が異なるため、速報値である点に留意し、受入れ予定の分野の資料をご確認ください。",
+    "commentSubject": "受入れ企業"
   },
   {
     "id": "ssw-category1-total-stay-period",
@@ -287,6 +311,8 @@
         "url": "https://www.moj.go.jp/isa/applications/ssw/index.html",
         "date": null
       }
-    ]
+    ],
+    "comment": "見落としやすい点として、出入国記録は通算在留期間の算定結果を記載したものではないため、通算期間の把握方法をご確認ください。",
+    "commentSubject": "受入れ企業"
   }
 ]

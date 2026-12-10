@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { JsonLd } from "@/components/JsonLd";
-import { TopicCeoSources, TopicPhrase, TopicText } from "@/components/TopicsPaper";
+import { TopicCeoSources, TopicComment, TopicPhrase, TopicText } from "@/components/TopicsPaper";
 import { pageMeta } from "@/lib/meta";
 import { SITE_URL, breadcrumbJsonLd, org } from "@/lib/site";
 import { TOPIC_SECTION, relatedTopics, topicById, topicArticles, topicCeo, topicDateLabel, topicHeadline } from "@/lib/topics";
@@ -95,6 +95,7 @@ export default async function TopicArticlePage({ params }: { params: Promise<Par
               </ul>
             </>
           ) : null}
+          {ceo ? <TopicComment ceo={ceo} /> : null}
           {ceo ? (
             <TopicCeoSources ceo={ceo} />
           ) : (

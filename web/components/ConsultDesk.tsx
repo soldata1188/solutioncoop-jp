@@ -178,7 +178,11 @@ export function ConsultDesk({
             <p className="text-xs font-bold italic tracking-wide text-primary-dark">CONSULT BY PHONE</p>
             <p className="mt-4 text-sm font-bold leading-relaxed text-ink">急いで話したいときは、この番号に電話してください。</p>
             <p className="mt-1 text-sm leading-relaxed text-muted">If you need to talk right away, please call this number.</p>
-            <p className={`mt-5 flex items-center justify-center text-3xl font-bold tracking-wide text-primary-dark ${showQr ? "min-h-40" : ""}`}>{org.tel}</p>
+            <p className={`mt-5 flex items-center justify-center text-3xl font-bold tracking-wide ${showQr ? "min-h-40" : ""}`}>
+              <a href={TEL_HREF} className="text-primary-dark no-underline hover:underline">
+                {org.tel}
+              </a>
+            </p>
             <div className="mt-auto pt-5">
               <a href={TEL_HREF} className={`${btn} bg-primary-dark text-white hover:bg-primary-darker`}>
                 <span>今すぐ発信する</span>

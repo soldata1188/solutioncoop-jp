@@ -172,14 +172,14 @@ export const CONTACT_LABEL = "メールでのお問い合わせ";
 /** 電話ボタンの読み上げ名（アイコンのみのボタン用） */
 export const TEL_ARIA = "お電話でのご相談";
 
-/** Organization / LocalBusiness（確認済みの情報のみ。営業時間は平日 9:00〜18:00） */
+/** Organization / LocalBusiness。営業時間の構造化データは Google ビジネスプロフィールの平日 9:00〜17:00。画面の受付時間は別フィールド。 */
 export const organizationJsonLd = {
   "@context": "https://schema.org",
   "@type": ["Organization", "LocalBusiness"],
   "@id": `${SITE_URL}/#organization`,
   name: org.name,
   url: SITE_URL,
-  sameAs: [FACEBOOK_URL],
+  sameAs: [FACEBOOK_URL, LINE_URL],
   logo: `${SITE_URL}/brand/SOL_Solution_Coop_official_2026-11-19.jpg`,
   image: `${SITE_URL}/brand/SOL_Solution_Coop_official_2026-11-19.jpg`,
   openingHoursSpecification: [
@@ -187,7 +187,7 @@ export const organizationJsonLd = {
       "@type": "OpeningHoursSpecification",
       dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
       opens: "09:00",
-      closes: "18:00",
+      closes: "17:00",
     },
   ],
   areaServed: { "@type": "AdministrativeArea", name: "大阪府" },

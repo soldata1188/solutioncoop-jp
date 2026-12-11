@@ -5,13 +5,12 @@ import {
   TOPIC_CATEGORIES,
   TOPIC_SECTION,
   topicCeo,
-  topicCommentView,
   topicDateLabel,
   topicHeadline,
   topicsByCategory,
   type TopicArticle,
-  type TopicCeo,
 } from "@/lib/topics";
+import { topicSourceViews, type TopicSourceInput } from "@/lib/topics-view";
 
 const jaParser = loadDefaultJapaneseParser();
 
@@ -152,44 +151,27 @@ export function TopicCategoryNav() {
   );
 }
 
-export function TopicComment({ ceo }: { ceo: TopicCeo }) {
-  const view = topicCommentView(ceo);
-  if (!view) return null;
-  const rest = view.label ? view.text.slice(view.label.length) : view.text;
-  return (
-    <aside className="topic-comment" aria-label={view.heading}>
-      <p className="topic-comment-heading">{view.heading}</p>
-      <p className="topic-body">
-        {view.label ? (
-          <>
-            <strong className="topic-comment-label">{view.label}</strong>
-            <br />
-            <TopicText text={rest} />
-          </>
-        ) : (
-          <TopicText text={view.text} />
-        )}
-      </p>
-    </aside>
-  );
-}
-
-export function TopicCeoSources({ ceo }: { ceo: TopicCeo }) {
+export function TopicSources({
+  sources,
+  fallbackTitle,
+  known,
+}: {
+  sources: readonly TopicSourceInput[];
+  fallbackTitle: string;
+  known?: readonly TopicSourceInput[];
+}) {
+  const views = topicSourceViews(sources, { fallbackTitle, known });
+  if (views.length === 0) return null;
   return (
     <div className="bg-white text-left">
       <h2 className="topic-h2">出典</h2>
-      <ul className="topic-body space-y-8">
-        {ceo.sources.map((source) => (
-          <li key={source.url}>
-            <a href={source.url} className="topic-link" rel="noopener noreferrer" target="_blank">
-              <TopicText text={source.name} />
+      <ul className="topic-sources">
+        {views.map((source, index) => (
+          <li key={`${source.url}-${index}`}>
+            <a href={source.url} className="topic-link topic-source-name" rel="noopener noreferrer" target="_blank">
+              {source.label}
             </a>
-            {source.date ? (
-              <span className="topic-date-line mt-2 block text-[#222]">
-                <strong className="topic-date topic-date-keep">{source.date}</strong>
-              </span>
-            ) : null}
-            <span className="topic-url topic-meta mt-2 block">{source.url}</span>
+            {source.date ? <span className="topic-source-date">{source.date}</span> : null}
           </li>
         ))}
       </ul>

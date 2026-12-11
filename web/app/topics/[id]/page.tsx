@@ -2,10 +2,21 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { JsonLd } from "@/components/JsonLd";
-import { TopicCeoSources, TopicComment, TopicPhrase, TopicText } from "@/components/TopicsPaper";
+import { TopicSources, TopicText } from "@/components/TopicsPaper";
 import { pageMeta } from "@/lib/meta";
 import { CONTACT_HREF, SITE_URL, breadcrumbJsonLd, org } from "@/lib/site";
-import { SHOW_TOPIC_COMMENT, TOPIC_SECTION, relatedTopics, topicById, topicArticles, topicCeo, topicDateLabel, topicHeadline, topicServiceHref } from "@/lib/topics";
+import {
+  TOPIC_SECTION,
+  relatedTopics,
+  topicById,
+  topicArticles,
+  topicCeo,
+  topicDateLabel,
+  topicHeadline,
+  topicServiceHref,
+  topicSourceCatalog,
+} from "@/lib/topics";
+import { isTopicListBlock, topicBodyBlocks } from "@/lib/topics-view";
 
 type Params = { id: string };
 
@@ -27,8 +38,11 @@ export default async function TopicArticlePage({ params }: { params: Promise<Par
   const { id } = await params;
   const article = topicById(id);
   if (!article) notFound();
-  const related = relatedTopics(article);
   const ceo = topicCeo(article.id);
+  const headline = topicHeadline(article);
+  const body = topicBodyBlocks(ceo?.body);
+  const sources = ceo?.sources ?? article.sources;
+  const related = relatedTopics(article);
   const url = `${SITE_URL}/topics/${article.id}`;
   const jsonLd = {
     "@context": "https://schema.org",
@@ -52,99 +66,74 @@ export default async function TopicArticlePage({ params }: { params: Promise<Par
   ]);
 
   return (
-    <main className="topics-page bg-white" lang="ja">
+    <div className="topics-page bg-white" lang="ja">
       <JsonLd data={jsonLd} />
       <JsonLd data={crumbLd} />
-      <div className="topic-article mx-auto max-w-[1120px] bg-white px-6 pb-12 pt-6 text-left sm:px-8 sm:pb-16 sm:pt-8">
-        <article className="max-w-[680px] bg-white">
-          <nav aria-label="パンくずリスト" className="mb-6 text-[13px] leading-[1.7] text-primary-dark">
-            <Link href="/" className="topic-link">
-              ホーム
-            </Link>
-            <span aria-hidden="true"> ＞ </span>
-            <Link href="/topics" className="topic-link">
-              {TOPIC_SECTION}
-            </Link>
-          </nav>
-          <h1 className="text-[24px] font-bold leading-snug text-[#222] sm:text-[32px]">
-            <TopicPhrase text={topicHeadline(article)} />
-          </h1>
-          <p className="topic-meta mt-4">
-            <time dateTime={article.publishedAt}>{topicDateLabel(article.publishedAt)}</time>
-            <span aria-hidden="true"> · </span>
-            <span>{article.category}</span>
-          </p>
-          {ceo ? (
-            <p className="topic-body mt-8 text-[#222]">
-              <TopicText text={ceo.summary} />
+      <div className="topic-article mx-auto max-w-[1120px] bg-white px-4 pb-12 pt-6 text-left sm:px-8 sm:pb-16 sm:pt-8">
+        <article className="topic-column">
+          <header>
+            <p className="topic-kicker">
+              <span className="topic-chip">{article.category}</span>
+              <time className="topic-published" dateTime={article.publishedAt}>
+                {topicDateLabel(article.publishedAt)}
+              </time>
             </p>
-          ) : null}
-          {ceo ? (
-            <>
-              <h2 className="topic-h2">企業への影響</h2>
-              <p className="topic-body text-[#222]">
-                <TopicText text={ceo.impact} />
-              </p>
-              <h2 className="topic-h2">対応が必要なこと・期限</h2>
-              <ul className="topic-body list-disc space-y-2 pl-5 text-[#222]">
-                {ceo.action.map((item) => (
-                  <li key={item}>
-                    <TopicText text={item} emphasizeDates />
-                  </li>
-                ))}
-              </ul>
-            </>
-          ) : null}
-          {SHOW_TOPIC_COMMENT && ceo ? <TopicComment ceo={ceo} /> : null}
-          {ceo ? (
-            <TopicCeoSources ceo={ceo} />
-          ) : (
-            <div className="text-left">
-              <h2 className="topic-h2">出典</h2>
-              <ul className="topic-body space-y-8">
-                {article.sources.map((source) => (
-                  <li key={source.url}>
-                    <a href={source.url} className="topic-link" rel="noopener noreferrer" target="_blank">
-                      <TopicText text={source.name} />
-                    </a>
-                    <span className="topic-url topic-meta mt-2 block">{source.url}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          )}
-        </article>
-        <div className="topic-cta max-w-[680px]">
-          <a className="topic-cta-service" href={topicServiceHref[article.category]}>
-            関連サービスを見る
-          </a>
-          <a className="topic-cta-consult" href={CONTACT_HREF}>
-            この件を相談する
-          </a>
-        </div>
-        <section className="mt-16 max-w-[680px] border-t border-[#e8e8e8] bg-white pt-8" aria-labelledby="related-news">
-          <h2 id="related-news" className="topic-h2 topic-h2-follow">
-            関連する制度情報
-          </h2>
-          <ul className="divide-y divide-[#e8e8e8]">
-            {related.map((item) => (
-              <li key={item.id} className="bg-white py-6">
-                <Link href={`/topics/${item.id}`} className="topic-link font-bold">
-                  <TopicPhrase text={topicHeadline(item)} />
-                </Link>
-                <p className="topic-meta mt-2">
-                  <time dateTime={item.publishedAt}>{topicDateLabel(item.publishedAt)}</time>
+            <h1 className="topic-h1">{headline}</h1>
+          </header>
+          <div className="topic-prose">
+            {body.map((block, index) =>
+              isTopicListBlock(block) ? (
+                <ul key={index} className="topic-body">
+                  {block.list.map((item, itemIndex) => (
+                    <li key={itemIndex}>
+                      <TopicText text={item} />
+                    </li>
+                  ))}
+                </ul>
+              ) : (
+                <p key={index} className="topic-body">
+                  <TopicText text={block} />
                 </p>
-              </li>
-            ))}
-          </ul>
-          <p className="mt-8">
+              ),
+            )}
+          </div>
+          <TopicSources sources={sources} fallbackTitle={headline} known={topicSourceCatalog()} />
+        </article>
+        <div className="topic-column">
+          <div className="topic-cta">
+            <a className="topic-cta-service" href={topicServiceHref[article.category]}>
+              関連サービスを見る
+            </a>
+            <a className="topic-cta-consult" href={CONTACT_HREF}>
+              この件を相談する
+            </a>
+          </div>
+          <p className="topic-back">
             <Link href="/topics" className="topic-link">
-              制度情報更新の一覧へ戻る
+              一覧へ戻る
             </Link>
           </p>
-        </section>
+          {related.length > 0 ? (
+            <section className="topic-related" aria-labelledby="related-news">
+              <h2 id="related-news" className="topic-h2 topic-h2-follow">
+                関連する制度情報
+              </h2>
+              <ul className="topic-related-list">
+                {related.map((item) => (
+                  <li key={item.id}>
+                    <Link href={`/topics/${item.id}`} className="topic-link topic-related-title">
+                      {topicHeadline(item)}
+                    </Link>
+                    <p className="topic-meta">
+                      <time dateTime={item.publishedAt}>{topicDateLabel(item.publishedAt)}</time>
+                    </p>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          ) : null}
+        </div>
       </div>
-    </main>
+    </div>
   );
 }

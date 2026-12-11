@@ -3,6 +3,9 @@ import { traineePhotos, traineeStripHeading, type TraineeSlot } from "@/lib/trai
 /** 写真が無い枠の代替テキスト。見本であると分かる文言にする。 */
 const samplePhotoAlt = "サンプルの実習生の写真";
 
+/** 画像は実在の人物ではない。代替テキストに氏名は入れない。 */
+const imageAlt = "実習生のイメージイラスト";
+
 /** 1列が画面より狭いと、半分だけ動かすループの端が空く。1920px まで埋まるよう同じ列を繰り返す。 */
 const LOOP_COPIES = 2;
 
@@ -63,7 +66,7 @@ function Frame({ slot, decorative }: { slot: TraineeSlot; decorative?: boolean }
       <span className={frameClass}>
         <img
           src={slot.photo}
-          alt={decorative ? "" : "実習生の写真"}
+          alt={decorative ? "" : imageAlt}
           width={96}
           height={96}
           loading="lazy"
@@ -133,7 +136,7 @@ export function TraineeMarquee() {
           {headingLines(traineeStripHeading)}
         </h2>
       </div>
-      <div className="trainee-marquee mt-8 pb-8 outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary md:pb-6" tabIndex={0}>
+      <div className="trainee-marquee mt-8 outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary" tabIndex={0}>
         <div className="trainee-track">
           {Array.from({ length: LOOP_COPIES }, (_, copy) => (
             <Slots key={copy} photos={traineePhotos} hidden={copy > 0} />
@@ -143,6 +146,7 @@ export function TraineeMarquee() {
           ))}
         </div>
       </div>
+      <p className="px-4 pb-8 pt-3 text-center text-[11px] leading-snug text-muted sm:text-xs md:pb-6">※画像・氏名はイメージです</p>
     </section>
   );
 }

@@ -1,4 +1,7 @@
-import { traineePhotos, traineeStripHeading, type TraineePhoto } from "@/lib/trainees";
+import { traineePhotos, traineeStripHeading, type TraineeSlot } from "@/lib/trainees";
+
+/** 写真が無い枠の代替テキスト。見本であると分かる文言にする。 */
+const samplePhotoAlt = "サンプルの実習生の写真";
 
 /** 1列が画面より狭いと、半分だけ動かすループの端が空く。1920px まで埋まるよう同じ列を繰り返す。 */
 const LOOP_COPIES = 2;
@@ -45,13 +48,22 @@ function PersonGlyph({ className }: { className?: string }) {
   );
 }
 
-function Frame({ photo, decorative }: { photo: TraineePhoto; decorative?: boolean }) {
-  if (photo.src) {
+/** 敬称はデータに入れず、ここで付ける。年齢が無いときは歳を出さない。 */
+function nameLine(slot: TraineeSlot) {
+  const named = `${slot.name}さん`;
+  return slot.age == null ? named : `${named}（${slot.age}歳）`;
+}
+
+function Frame({ slot, decorative }: { slot: TraineeSlot; decorative?: boolean }) {
+  const frameClass =
+    "mx-auto flex size-[4.25rem] items-center justify-center overflow-hidden rounded-full border border-[#d5d8dc] bg-[#e8eaed] sm:size-[5.5rem] md:size-24";
+
+  if (slot.photo) {
     return (
-      <span className="flex size-[4.25rem] shrink-0 items-center justify-center overflow-hidden rounded-full border border-[#d5d8dc] bg-[#e8eaed] sm:size-[5.5rem] md:size-24">
+      <span className={frameClass}>
         <img
-          src={photo.src}
-          alt={decorative ? "" : photo.alt}
+          src={slot.photo}
+          alt={decorative ? "" : "実習生の写真"}
           width={96}
           height={96}
           loading="lazy"
@@ -64,21 +76,35 @@ function Frame({ photo, decorative }: { photo: TraineePhoto; decorative?: boolea
 
   return (
     <span
-      className="flex size-[4.25rem] shrink-0 items-center justify-center overflow-hidden rounded-full border border-[#d5d8dc] bg-[#e8eaed] text-gray-ref sm:size-[5.5rem] md:size-24"
+      className={`${frameClass} text-gray-ref`}
       role={decorative ? undefined : "img"}
-      aria-label={decorative ? undefined : photo.alt}
+      aria-label={decorative ? undefined : samplePhotoAlt}
     >
       <PersonGlyph className="size-7 sm:size-9" />
     </span>
   );
 }
 
-function Slots({ photos, hidden }: { photos: readonly TraineePhoto[]; hidden?: boolean }) {
+function Caption({ slot }: { slot: TraineeSlot }) {
+  return (
+    <figcaption className="mt-2 w-full text-center break-words">
+      <p className="text-[13px] font-semibold leading-snug text-ink sm:text-sm">{nameLine(slot)}</p>
+      <p className="mt-0.5 text-[11px] leading-snug text-muted sm:text-xs">{slot.nationality}</p>
+      <p className="text-[11px] leading-snug text-muted sm:text-xs">{slot.job}</p>
+      <p className="text-[11px] leading-snug text-muted sm:text-xs">{slot.location}</p>
+    </figcaption>
+  );
+}
+
+function Slots({ photos, hidden }: { photos: readonly TraineeSlot[]; hidden?: boolean }) {
   return (
     <ul className={`trainee-marquee-list${hidden ? " trainee-marquee-clone" : ""}`} aria-hidden={hidden || undefined}>
-      {photos.map((photo, index) => (
-        <li key={index} className="shrink-0">
-          <Frame photo={photo} decorative={hidden} />
+      {photos.map((slot, index) => (
+        <li key={index} className="w-[9.5rem] shrink-0 sm:w-[11rem]">
+          <figure className="flex flex-col items-center">
+            <Frame slot={slot} decorative={hidden} />
+            <Caption slot={slot} />
+          </figure>
         </li>
       ))}
     </ul>

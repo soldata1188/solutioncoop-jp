@@ -56,7 +56,7 @@ function nameLine(slot: TraineeSlot) {
 
 function Frame({ slot, decorative }: { slot: TraineeSlot; decorative?: boolean }) {
   const frameClass =
-    "mx-auto flex size-[4.25rem] items-center justify-center overflow-hidden rounded-full border border-[#d5d8dc] bg-[#e8eaed] sm:size-[5.5rem] md:size-24";
+    "mx-auto flex aspect-square size-[4.25rem] items-center justify-center overflow-hidden rounded-[14px] border border-[#d5d8dc] bg-[#e8eaed] sm:size-[5.5rem] md:size-24";
 
   if (slot.photo) {
     return (

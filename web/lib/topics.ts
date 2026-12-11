@@ -13,13 +13,20 @@
  * 2. category は TOPIC_CATEGORIES のどれか一つ。
  * 3. publishedAt は掲載日（YYYY-MM-DD）。sourcePublished は出典の公表日の表記。
  * 4. title、lead、blocks、sources、note は原稿の文言をそのまま入れる。出典URLも原稿のまま。画像は置かない。
- * 5. 社長向けの短い文は web/lib/topics-ceo.json（配列）に原稿のまま置く。id は記事と同じ。
- *    各要素: id, title, summary, impact, action（文字列の配列。項目は分割せずそのまま出す）, sources[{name,url,date}]。
- *    date が null の出典に日付は足さない。本文・元の出典は変えない。画面の詳細本文は出さない。
+ * 5. 画面用の原稿は web/lib/topics-ceo.json（配列）。id は記事と同じ。並びも記事と同じ。
+ *    各要素: id, title, summary, body, sources[{name,url,date}], comment, commentSubject。
+ *    summary は一覧の1文。詳細ページには出さない。
+ *    body は詳細ページの本文。文字列は段落、{ "list": ["..."] } はその位置の箇条書き。
+ *    comment と commentSubject はデータに残すが、画面・メタデータ・JSON-LD には出さない。
+ *    date が null の出典に日付は足さない。名前に同じ日付があるときは日付を重ねない。URLの文字列は出さない。
+ *    文言は原稿のまま。id、title、category、publishedAt、sources、並びは変えない。
  * 6. web で npm run build すると、/topics と /topics/<id>、サイトマップに載ります。
  */
 
 import ceoItemsJson from "./topics-ceo.json";
+import type { TopicBodyBlock } from "./topics-view";
+
+export type { TopicBodyBlock } from "./topics-view";
 
 export const TOPIC_SECTION = "制度情報更新";
 
@@ -59,41 +66,16 @@ export type TopicCeoSource = {
 export type TopicCeo = {
   id: string;
   title: string;
+  /** 一覧だけに出す1文。詳細ページには出さない。 */
   summary: string;
-  impact: string;
-  /** 対応の箇条書き。原稿の配列を1項目ずつ出す。文の途中では分けない。 */
-  action: readonly string[];
+  /** 詳細ページの本文。文字列は段落、list はその位置の箇条書き。 */
+  body: readonly TopicBodyBlock[];
   sources: TopicCeoSource[];
-  /** 無い、null、空白だけのときは画面に出さない。 */
+  /** データに残すだけ。画面にもメタデータにも出さない。 */
   comment?: string | null;
-  /** 見出しの主語。無い、空白だけなら「実習実施者」。 */
+  /** データに残すだけ。画面にもメタデータにも出さない。 */
   commentSubject?: string | null;
 };
-
-/** 組合からのひとこと。false のあいだは出さない。JSON と型はそのまま残す。 */
-export const SHOW_TOPIC_COMMENT = false;
-
-const DEFAULT_COMMENT_SUBJECT = "実習実施者";
-const COMMENT_LABEL = /^【[^】]*】/;
-
-function presentText(value: unknown): string | null {
-  if (typeof value !== "string") return null;
-  if (value.trim() === "") return null;
-  return value;
-}
-
-/** 画面に出すひとこと。出さないときは null。本文は原稿のまま。 */
-export function topicCommentView(ceo: Pick<TopicCeo, "comment" | "commentSubject">): { heading: string; text: string; label: string | null } | null {
-  const text = presentText(ceo.comment);
-  if (!text) return null;
-  const subject = presentText(ceo.commentSubject) ?? DEFAULT_COMMENT_SUBJECT;
-  const matched = text.match(COMMENT_LABEL);
-  return {
-    heading: `組合からのひとこと｜${subject}として確認すべき点`,
-    text,
-    label: matched ? matched[0] : null,
-  };
-}
 
 export type TopicArticle = {
   id: string;
@@ -581,10 +563,9 @@ export function topicsByCategory(category: TopicCategory): TopicArticle[] {
   return topicArticles.filter((item) => item.category === category);
 }
 
+/** 同じカテゴリの他の記事。最大 limit 件。無ければ空。他のカテゴリでは埋めない。 */
 export function relatedTopics(article: TopicArticle, limit = 3): TopicArticle[] {
-  const same = topicArticles.filter((item) => item.id !== article.id && item.category === article.category);
-  const rest = topicArticles.filter((item) => item.id !== article.id && item.category !== article.category);
-  return [...same, ...rest].slice(0, limit);
+  return topicArticles.filter((item) => item.id !== article.id && item.category === article.category).slice(0, limit);
 }
 
 /** 原稿の並び。先の6本が先頭で、第2稿の7本はその後ろ。先頭がトップ記事 */
@@ -627,6 +608,22 @@ export function topicAgoLabel(iso: string, now = Date.now()): string {
 
 export function topicCeo(id: string): TopicCeo | undefined {
   return (ceoItemsJson as TopicCeo[]).find((item) => item.id === id);
+}
+
+/** 出典の名前を決めるとき、原稿に既にある機関名だけを候補にする。 */
+export function topicSourceCatalog(): { name: string; url: string }[] {
+  const rows: { name: string; url: string }[] = [];
+  for (const article of topicArticles) {
+    for (const source of article.sources) {
+      if (source.name && source.url) rows.push({ name: source.name, url: source.url });
+    }
+  }
+  for (const item of ceoItemsJson as TopicCeo[]) {
+    for (const source of item.sources) {
+      if (source.name && source.url) rows.push({ name: source.name, url: source.url });
+    }
+  }
+  return rows;
 }
 
 /** 画面の見出し。社長向けの title があるときはそれ。SEO の見出しは article.title のまま */

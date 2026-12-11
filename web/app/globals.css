@@ -146,6 +146,66 @@ html {
   }
 }
 
+/* 実習生のポートレート。受入れ企業の帯と同じく、同じ列を2つ並べて半分だけ動かす。 */
+.trainee-marquee {
+  overflow: hidden;
+  max-width: 100%;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+.trainee-track {
+  display: flex;
+  width: max-content;
+  animation: trainee-marquee 52s linear infinite;
+}
+.trainee-marquee-list {
+  --trainee-gap: 20px;
+  display: flex;
+  gap: var(--trainee-gap);
+  margin: 0;
+  padding: 0 var(--trainee-gap) 0 0;
+  list-style: none;
+}
+@media (min-width: 640px) {
+  .trainee-marquee-list {
+    --trainee-gap: 32px;
+  }
+}
+.trainee-marquee:hover .trainee-track,
+.trainee-marquee:focus-within .trainee-track {
+  animation-play-state: paused;
+}
+@keyframes trainee-marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .trainee-marquee {
+    -webkit-mask-image: none;
+    mask-image: none;
+    /* 動きは止める。折り返し、はみ出すときだけ帯の中で横にスクロールする。 */
+    overflow-x: auto;
+    overflow-y: hidden;
+  }
+  .trainee-track {
+    animation: none;
+    width: 100%;
+    transform: none;
+    justify-content: center;
+  }
+  .trainee-marquee-clone {
+    display: none;
+  }
+  .trainee-marquee-list {
+    flex-wrap: wrap;
+    justify-content: center;
+    width: 100%;
+    max-width: 100%;
+    padding-right: 16px;
+    padding-left: 16px;
+  }
+}
+
 /* 許可証枠。幅に対して高さ 141.4%（A4 縦）。aspect-ratio 対応時はそちらを使う */
 .license-frame {
   position: relative;

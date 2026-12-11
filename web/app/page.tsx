@@ -9,6 +9,7 @@ import { NewsBoard } from "@/components/NewsBoard";
 import { CasesBoard } from "@/components/CasesBoard";
 import { ContactMethods } from "@/components/ContactSection";
 import { ClientMarquee } from "@/components/ClientMarquee";
+import { TraineeMarquee } from "@/components/TraineeMarquee";
 import { AwardsBoard } from "@/components/AwardsBoard";
 import { pageMeta } from "@/lib/meta";
 
@@ -100,6 +101,8 @@ export default function Home() {
       </Section>
 
       <ClientMarquee />
+
+      <TraineeMarquee />
 
       <section aria-labelledby="awards" className="bg-strip">
         <div className="mx-auto max-w-[932px] px-4 py-14 md:py-[72px]">

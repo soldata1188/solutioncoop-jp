@@ -123,7 +123,7 @@ function headingLines(text: string) {
   );
 }
 
-/** ホームの実習生ポートレート。受入れ企業の帯の直後に置く。 */
+/** ホームの実習生ポートレート。受入れ事例の直後、選ばれ続ける理由の直前に置く。 */
 export function TraineeMarquee() {
   return (
     <section aria-labelledby="trainees-title" className="overflow-x-hidden bg-white">
@@ -133,7 +133,7 @@ export function TraineeMarquee() {
           {headingLines(traineeStripHeading)}
         </h2>
       </div>
-      <div className="trainee-marquee mt-8 pb-14 outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary md:pb-[72px]" tabIndex={0}>
+      <div className="trainee-marquee mt-8 pb-8 outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary md:pb-6" tabIndex={0}>
         <div className="trainee-track">
           {Array.from({ length: LOOP_COPIES }, (_, copy) => (
             <Slots key={copy} photos={traineePhotos} hidden={copy > 0} />

@@ -71,6 +71,8 @@ export default function Home() {
         </div>
       </section>
 
+      <TraineeMarquee />
+
       {/* 選ばれ続ける理由（代表者様ご提供の文言）。見出し横のイラストは外し、見出しは中央。 */}
       <Section
         id="reasons"
@@ -101,8 +103,6 @@ export default function Home() {
       </Section>
 
       <ClientMarquee />
-
-      <TraineeMarquee />
 
       <section aria-labelledby="awards" className="bg-strip">
         <div className="mx-auto max-w-[932px] px-4 py-14 md:py-[72px]">

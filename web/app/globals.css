@@ -146,7 +146,8 @@ html {
   }
 }
 
-/* 実習生のポートレート。受入れ企業の帯と同じく、同じ列を2つ並べて半分だけ動かす。 */
+/* 実習生のポートレート。受入れ企業の帯と同じく、同じ列を2つ並べて半分だけ動かす。
+   20人分の幅でも、10人・52秒のときと同じ速さになるよう 104秒。 */
 .trainee-marquee {
   overflow: hidden;
   max-width: 100%;
@@ -156,7 +157,7 @@ html {
 .trainee-track {
   display: flex;
   width: max-content;
-  animation: trainee-marquee 52s linear infinite;
+  animation: trainee-marquee 104s linear infinite;
 }
 .trainee-marquee-list {
   --trainee-gap: 20px;

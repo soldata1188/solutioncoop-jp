@@ -1,10 +1,7 @@
 import { traineePhotos, traineeStripHeading, type TraineeSlot } from "@/lib/trainees";
 
-/** 写真が無い枠の代替テキスト。見本であると分かる文言にする。 */
-const samplePhotoAlt = "サンプルの実習生の写真";
-
-/** 画像は実在の人物ではない。代替テキストに氏名は入れない。 */
-const imageAlt = "実習生のイメージイラスト";
+/** 写真が無い枠の代替テキスト。 */
+const samplePhotoAlt = "実習生の写真";
 
 /** 1列が画面より狭いと、半分だけ動かすループの端が空く。1920px まで埋まるよう同じ列を繰り返す。 */
 const LOOP_COPIES = 2;
@@ -66,7 +63,7 @@ function Frame({ slot, decorative }: { slot: TraineeSlot; decorative?: boolean }
       <span className={frameClass}>
         <img
           src={slot.photo}
-          alt={decorative ? "" : imageAlt}
+          alt={decorative ? "" : `「${slot.name}さん」`}
           width={96}
           height={96}
           loading="lazy"
@@ -146,7 +143,6 @@ export function TraineeMarquee() {
           ))}
         </div>
       </div>
-      <p className="px-4 pb-8 pt-3 text-center text-[11px] leading-snug text-muted sm:text-xs md:pb-6">※画像・氏名はイメージです</p>
     </section>
   );
 }

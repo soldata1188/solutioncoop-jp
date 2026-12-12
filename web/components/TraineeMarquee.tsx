@@ -63,7 +63,7 @@ function Frame({ slot, decorative }: { slot: TraineeSlot; decorative?: boolean }
       <span className={frameClass}>
         <img
           src={slot.photo}
-          alt={decorative ? "" : `「${slot.name}さん」`}
+          alt={decorative ? "" : `${slot.name}さん`}
           width={96}
           height={96}
           loading="lazy"
